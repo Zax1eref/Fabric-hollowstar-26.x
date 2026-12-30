@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "end=false": {
+      "model": "hollowstar:block/hive_tendril"
+    },
+    "end=true": {
+      "model": "hollowstar:block/hive_tendril_end"
+    }
+  }
+}

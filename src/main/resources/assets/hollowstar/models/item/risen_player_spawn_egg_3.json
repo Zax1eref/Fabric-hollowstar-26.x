@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hollowstar:item/risen_player_spawn_egg_3"
+  }
+}

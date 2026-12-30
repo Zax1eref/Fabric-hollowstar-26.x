@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "hollowstar:larva_sample",
+    "hollowstar:venom_sac",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "hollowstar:vaccine"
+  },
+  "category": "misc"
+}

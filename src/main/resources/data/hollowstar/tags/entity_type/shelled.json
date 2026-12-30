@@ -1,0 +1,19 @@
+{
+  "values": [
+    "hollowstar:apex_water",
+    "hollowstar:apex_things",
+    "hollowstar:bulwark",
+    "hollowstar:tendril",
+    "minecraft:armadillo",
+    "minecraft:turtle",
+    "minecraft:shulker",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
+    "minecraft:nautilus",
+    "minecraft:zombie_nautilus",
+    "minecraft:silverfish",
+    "minecraft:endermite",
+    "minecraft:iron_golem",
+    "minecraft:ender_dragon"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "C C"
+  ],
+  "key": {
+    "C": "hollowstar:chitin_plate"
+  },
+  "result": {
+    "id": "hollowstar:chitin_helmet"
+  },
+  "category": "equipment"
+}

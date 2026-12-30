@@ -1,0 +1,308 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 90,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 90,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 90,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 180,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 180,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 180,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 270,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 270,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_0",
+        "x": 270,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 90,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 90,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 90,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 180,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 180,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 180,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 270,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 270,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_1",
+        "x": 270,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 90,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 90,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 90,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 180,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 180,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 180,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 270,
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 270,
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_2",
+        "x": 270,
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_eye",
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_eye",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_eye",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_eye",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_mouth",
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_mouth",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_mouth",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "hollowstar:block/hive_flesh_mouth",
+        "y": 270,
+        "weight": 3
+      }
+    ]
+  }
+}

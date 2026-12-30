@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hollowstar:block/hive_flesh_0",
+    "down": "hollowstar:block/hive_flesh_0",
+    "up": "hollowstar:block/hive_flesh_1",
+    "south": "hollowstar:block/hive_flesh_2",
+    "west": "hollowstar:block/hive_flesh_0",
+    "east": "hollowstar:block/hive_flesh_1",
+    "north": "hollowstar:block/hive_flesh_mouth"
+  }
+}

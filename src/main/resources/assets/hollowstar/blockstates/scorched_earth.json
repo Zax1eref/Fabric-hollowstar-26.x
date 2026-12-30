@@ -1,0 +1,78 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowstar:block/scorched_earth"
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 90
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 180
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 270
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/scorched_earth",
+        "x": 270,
+        "y": 270
+      }
+    ]
+  }
+}

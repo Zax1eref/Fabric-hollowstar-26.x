@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "group": "netherite_scrap",
+  "ingredient": "hollowstar:old_vertebra",
+  "result": {
+    "id": "minecraft:netherite_scrap"
+  },
+  "experience": 2,
+  "cookingtime": 200,
+  "category": "misc"
+}

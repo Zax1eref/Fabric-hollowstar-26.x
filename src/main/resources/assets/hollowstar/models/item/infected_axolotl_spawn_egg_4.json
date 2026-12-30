@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/axolotl_spawn_egg",
+    "layer1": "hollowstar:item/infected_axolotl_spawn_egg_4"
+  }
+}

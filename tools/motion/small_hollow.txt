@@ -1,0 +1,15 @@
+# scene | first | last | times | caption | tick:sound:volume ...
+face | 0 | 118 | 1 | The small Hollow: Face Hugger. You see through its eyes while it feeds | 2:voice/hugger/idle1:.6 10:voice/hugger/cry1:.7 24:grab1:.9 42:eat1:.8 62:eat2:.8 82:eat3:.8 88:struggle1:.8 96:struggle2:.8 104:struggle3:.8 110:tear1:.9
+second_face_hugger | 0 | 60 | 1 | Animals and villagers do not pull it off | 6:voice/hugger/cry1:.8 19:grab2:.9 38:eat4:.8
+from_below_burrower | 0 | 72 | 1 | Burrower. Leave the spot when the ground moves | 4:burrow_in1:.8 20:burrow1:.9 32:hands1:.9 54:erupt1:1
+bring_up_spitter | 0 | 70 | 1 | Acid Spitter. It eats armor, floors and thin walls | 6:voice/spitter/idle1:.7 24:spit1:1 33:spit2:1 42:spit3:1 40:sizzle1:.7 52:sizzle2:.7
+here_screamer | 0 | 80 | 1 | Screamer. Everything within 64 blocks heard that | 6:inhale1:.7 26:wail1:1 50:wail2:.6
+let_go_bloater | 0 | 58 | 1 | Bloater. The fog stays. Burn it instead | 4:voice/bloater/idle1:.7 36:burst1:1 37:splat1:.8
+walk_stalker | 0 | 60 | 1 | Nerve Stalker. You only see it when you look away | 4:voice/stalker/idle2:1 30:tick1:.6
+find_the_nerve_stalker | 0 | 78 | 1 | It pulls out one of yours and holds on to it | 18:lash1:.9 30:struggle1:.7 42:struggle2:.7 54:struggle3:.7
+shut_in_bulwark | 0 | 66 | 1 | Bulwark. Nothing goes through it from the front | 6:voice/bulwark/idle1:.8 22:step_heavy1:.8 30:step_heavy2:.8 36:slam1:.8
+transfusion_healer | 0 | 90 | 1 | Blood Nurse. It gives its blood to the others | 6:voice/healer/idle1:.8 24:inject1:.8 34:heart1:.8 54:heart2:.8
+fly_through_flyer | 0 | 62 | 1 | Rib Flyer. Something stays behind | 6:voice/flyer/cry1:.9 18:wings1:.8 28:snap1:.8 38:wings2:.7 58:wings3:.7
+walk_queen | 0 | 52 | 1 | Brood Queen. She comes from phase 8 on | 4:step_bone1:.7 14:step_bone2:.7 24:step_bone3:.7 34:step_bone4:.7 44:step_bone5:.7 8:voice/queen/idle1:1
+labour_queen | 0 | 84 | 1 | She never stops giving birth | 30:tear1:.8 44:tear2:.8 58:tear3:.8 36:voice/hugger/idle1:.6 66:voice/hugger/idle2:.6
+hold_tendril | 0 | 88 | 1 | Hive Tendril. An arm of the hive itself | 6:voice/tendril/idle1:.8 22:grab1:1 36:struggle1:.8 50:struggle2:.8 62:throw1:1

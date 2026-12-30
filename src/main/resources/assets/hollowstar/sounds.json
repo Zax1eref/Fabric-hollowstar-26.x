@@ -1,0 +1,7727 @@
+{
+ "voice.cow.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cow/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cow/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cow/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cow.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cow/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cow/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cow.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cow/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.cow.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cow/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.pig.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pig/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pig/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pig/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.pig.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pig/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pig/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.pig.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pig/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.pig.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pig/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.sheep.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sheep/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sheep/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sheep/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.sheep.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sheep/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sheep/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.sheep.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sheep/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.sheep.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sheep/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.mooshroom.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mooshroom/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/mooshroom/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/mooshroom/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.mooshroom.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mooshroom/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/mooshroom/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.mooshroom.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mooshroom/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.mooshroom.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mooshroom/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.goat.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/goat/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/goat/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/goat/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.goat.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/goat/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/goat/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.goat.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/goat/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.goat.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/goat/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.chicken.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/chicken/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/chicken/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/chicken/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.chicken.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/chicken/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/chicken/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.chicken.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/chicken/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.chicken.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/chicken/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.rabbit.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/rabbit/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/rabbit/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/rabbit/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.rabbit.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/rabbit/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/rabbit/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.rabbit.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/rabbit/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.rabbit.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/rabbit/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.horse.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/horse/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/horse/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/horse/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.horse.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/horse/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/horse/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.horse.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/horse/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.horse.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/horse/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.donkey.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/donkey/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/donkey/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/donkey/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.donkey.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/donkey/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/donkey/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.donkey.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/donkey/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.donkey.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/donkey/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.mule.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mule/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/mule/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/mule/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.mule.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mule/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/mule/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.mule.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mule/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.mule.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/mule/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.skeleton_horse.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton_horse/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/skeleton_horse/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/skeleton_horse/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.skeleton_horse.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton_horse/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/skeleton_horse/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.skeleton_horse.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton_horse/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.skeleton_horse.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton_horse/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.zombie_horse.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_horse/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_horse/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_horse/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie_horse.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_horse/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_horse/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie_horse.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_horse/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.zombie_horse.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_horse/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.camel.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/camel/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/camel/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.camel.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/camel/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.camel.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.camel.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.camel_husk.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel_husk/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/camel_husk/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/camel_husk/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.camel_husk.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel_husk/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/camel_husk/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.camel_husk.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel_husk/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.camel_husk.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/camel_husk/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.llama.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/llama/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/llama/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/llama/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.llama.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/llama/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/llama/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.llama.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/llama/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.llama.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/llama/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.trader_llama.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/trader_llama/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/trader_llama/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/trader_llama/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.trader_llama.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/trader_llama/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/trader_llama/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.trader_llama.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/trader_llama/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.trader_llama.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/trader_llama/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.strider.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/strider/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/strider/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/strider/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.strider.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/strider/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/strider/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.strider.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/strider/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.strider.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/strider/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.wolf.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wolf/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wolf/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wolf/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wolf.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wolf/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wolf/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wolf.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wolf/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.wolf.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wolf/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.cat.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cat/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cat/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cat/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cat.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cat/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cat/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cat.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cat/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.cat.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cat/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.ocelot.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ocelot/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ocelot/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ocelot/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ocelot.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ocelot/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ocelot/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ocelot.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ocelot/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.ocelot.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ocelot/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.fox.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/fox/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/fox/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/fox/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.fox.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/fox/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/fox/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.fox.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/fox/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.fox.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/fox/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.panda.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/panda/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/panda/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/panda/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.panda.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/panda/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/panda/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.panda.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/panda/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.panda.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/panda/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.polar_bear.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/polar_bear/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/polar_bear/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/polar_bear/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.polar_bear.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/polar_bear/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/polar_bear/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.polar_bear.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/polar_bear/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.polar_bear.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/polar_bear/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.sniffer.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sniffer/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sniffer/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sniffer/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.sniffer.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sniffer/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sniffer/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.sniffer.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sniffer/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.sniffer.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sniffer/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.armadillo.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/armadillo/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/armadillo/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/armadillo/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.armadillo.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/armadillo/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/armadillo/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.armadillo.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/armadillo/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.armadillo.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/armadillo/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.turtle.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/turtle/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/turtle/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/turtle/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.turtle.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/turtle/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/turtle/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.turtle.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/turtle/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.turtle.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/turtle/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.frog.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/frog/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/frog/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/frog/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.frog.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/frog/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/frog/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.frog.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/frog/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.frog.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/frog/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.axolotl.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/axolotl/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/axolotl/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/axolotl/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.axolotl.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/axolotl/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/axolotl/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.axolotl.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/axolotl/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.axolotl.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/axolotl/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.tadpole.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tadpole/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tadpole/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tadpole/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.tadpole.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tadpole/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tadpole/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.tadpole.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tadpole/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.tadpole.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tadpole/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.ravager.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ravager/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ravager/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ravager/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ravager.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ravager/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ravager/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ravager.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ravager/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.ravager.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ravager/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.bee.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bee/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bee/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bee/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bee.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bee/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bee/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bee.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bee/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.bee.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bee/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.parrot.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parrot/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/parrot/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/parrot/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.parrot.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parrot/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/parrot/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.parrot.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parrot/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.parrot.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parrot/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.bat.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bat/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bat/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bat/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bat.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bat/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bat/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bat.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bat/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.bat.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bat/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.spider.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spider/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/spider/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/spider/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.spider.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spider/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/spider/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.spider.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spider/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.spider.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spider/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.cave_spider.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cave_spider/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cave_spider/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cave_spider/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cave_spider.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cave_spider/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cave_spider/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cave_spider.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cave_spider/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.cave_spider.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cave_spider/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.silverfish.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/silverfish/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/silverfish/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/silverfish/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.silverfish.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/silverfish/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/silverfish/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.silverfish.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/silverfish/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.silverfish.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/silverfish/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.endermite.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/endermite/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/endermite/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/endermite/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.endermite.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/endermite/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/endermite/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.endermite.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/endermite/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.endermite.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/endermite/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.phantom.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/phantom/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/phantom/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/phantom/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.phantom.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/phantom/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/phantom/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.phantom.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/phantom/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.phantom.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/phantom/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.vex.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vex/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/vex/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/vex/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.vex.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vex/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/vex/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.vex.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vex/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.vex.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vex/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.allay.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/allay/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/allay/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/allay/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.allay.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/allay/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/allay/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.allay.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/allay/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.allay.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/allay/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.cod.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cod/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cod/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cod/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cod.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cod/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/cod/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.cod.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cod/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.cod.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/cod/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.salmon.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/salmon/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/salmon/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/salmon/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.salmon.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/salmon/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/salmon/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.salmon.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/salmon/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.salmon.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/salmon/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.tropical_fish.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tropical_fish/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tropical_fish/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tropical_fish/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.tropical_fish.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tropical_fish/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tropical_fish/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.tropical_fish.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tropical_fish/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.tropical_fish.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tropical_fish/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.pufferfish.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pufferfish/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pufferfish/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pufferfish/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.pufferfish.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pufferfish/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pufferfish/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.pufferfish.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pufferfish/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.pufferfish.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pufferfish/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.squid.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/squid/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/squid/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/squid/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.squid.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/squid/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/squid/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.squid.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/squid/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.squid.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/squid/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.glow_squid.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/glow_squid/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/glow_squid/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/glow_squid/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.glow_squid.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/glow_squid/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/glow_squid/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.glow_squid.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/glow_squid/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.glow_squid.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/glow_squid/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.dolphin.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/dolphin/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/dolphin/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/dolphin/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.dolphin.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/dolphin/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/dolphin/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.dolphin.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/dolphin/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.dolphin.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/dolphin/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.nautilus.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/nautilus/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/nautilus/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/nautilus/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.nautilus.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/nautilus/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/nautilus/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.nautilus.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/nautilus/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.nautilus.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/nautilus/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.zombie_nautilus.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_nautilus/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_nautilus/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_nautilus/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie_nautilus.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_nautilus/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_nautilus/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie_nautilus.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_nautilus/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.zombie_nautilus.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_nautilus/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.guardian.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/guardian/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/guardian/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/guardian/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.guardian.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/guardian/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/guardian/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.guardian.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/guardian/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.guardian.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/guardian/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.elder_guardian.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/elder_guardian/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/elder_guardian/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/elder_guardian/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.elder_guardian.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/elder_guardian/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/elder_guardian/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.elder_guardian.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/elder_guardian/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.elder_guardian.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/elder_guardian/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.villager.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/villager/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/villager/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/villager/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.villager.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/villager/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/villager/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.villager.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/villager/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.villager.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/villager/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.wandering_trader.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wandering_trader/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wandering_trader/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wandering_trader/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wandering_trader.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wandering_trader/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wandering_trader/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wandering_trader.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wandering_trader/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.wandering_trader.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wandering_trader/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.evoker.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/evoker/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/evoker/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/evoker/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.evoker.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/evoker/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/evoker/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.evoker.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/evoker/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.evoker.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/evoker/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.vindicator.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vindicator/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/vindicator/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/vindicator/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.vindicator.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vindicator/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/vindicator/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.vindicator.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vindicator/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.vindicator.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/vindicator/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.pillager.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pillager/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pillager/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pillager/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.pillager.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pillager/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/pillager/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.pillager.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pillager/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.pillager.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/pillager/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.illusioner.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/illusioner/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/illusioner/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/illusioner/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.illusioner.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/illusioner/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/illusioner/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.illusioner.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/illusioner/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.illusioner.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/illusioner/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.witch.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/witch/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/witch/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/witch/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.witch.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/witch/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/witch/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.witch.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/witch/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.witch.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/witch/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.zombie_villager.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_villager/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_villager/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_villager/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie_villager.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_villager/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie_villager/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie_villager.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_villager/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.zombie_villager.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie_villager/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.risen_player.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/risen_player/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/risen_player/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/risen_player/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.risen_player.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/risen_player/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/risen_player/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.risen_player.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/risen_player/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.risen_player.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/risen_player/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.zombie.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombie/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombie.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.zombie.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombie/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.husk.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/husk/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/husk/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/husk/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.husk.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/husk/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/husk/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.husk.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/husk/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.husk.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/husk/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.drowned.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/drowned/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/drowned/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/drowned/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.drowned.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/drowned/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/drowned/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.drowned.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/drowned/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.drowned.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/drowned/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.giant.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/giant/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/giant/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/giant/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.giant.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/giant/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/giant/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.giant.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/giant/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.giant.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/giant/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.skeleton.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/skeleton/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/skeleton/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.skeleton.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/skeleton/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.skeleton.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.skeleton.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/skeleton/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.stray.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stray/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/stray/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/stray/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.stray.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stray/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/stray/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.stray.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stray/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.stray.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stray/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.bogged.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bogged/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bogged/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bogged/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bogged.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bogged/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bogged/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bogged.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bogged/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.bogged.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bogged/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.parched.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parched/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/parched/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/parched/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.parched.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parched/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/parched/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.parched.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parched/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.parched.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/parched/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.ghast.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ghast/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ghast/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ghast/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ghast.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ghast/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ghast/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ghast.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ghast/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.ghast.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ghast/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.blaze.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/blaze/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/blaze/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/blaze/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.blaze.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/blaze/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/blaze/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.blaze.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/blaze/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.blaze.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/blaze/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.piglin.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/piglin/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/piglin/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.piglin.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/piglin/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.piglin.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.piglin.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.piglin_brute.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin_brute/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/piglin_brute/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/piglin_brute/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.piglin_brute.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin_brute/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/piglin_brute/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.piglin_brute.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin_brute/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.piglin_brute.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/piglin_brute/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.zombified_piglin.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombified_piglin/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombified_piglin/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombified_piglin/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombified_piglin.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombified_piglin/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zombified_piglin/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zombified_piglin.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombified_piglin/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.zombified_piglin.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zombified_piglin/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.hoglin.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hoglin/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hoglin/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hoglin/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.hoglin.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hoglin/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hoglin/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.hoglin.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hoglin/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.hoglin.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hoglin/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.zoglin.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zoglin/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zoglin/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zoglin/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zoglin.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zoglin/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/zoglin/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.zoglin.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zoglin/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.zoglin.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/zoglin/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.wither_skeleton.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither_skeleton/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wither_skeleton/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wither_skeleton/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wither_skeleton.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither_skeleton/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wither_skeleton/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wither_skeleton.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither_skeleton/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.wither_skeleton.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither_skeleton/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.magma_cube.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/magma_cube/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/magma_cube/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/magma_cube/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.magma_cube.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/magma_cube/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/magma_cube/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.magma_cube.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/magma_cube/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.magma_cube.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/magma_cube/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.slime.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/slime/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/slime/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/slime/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.slime.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/slime/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/slime/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.slime.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/slime/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.slime.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/slime/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.sulfur_cube.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sulfur_cube/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sulfur_cube/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sulfur_cube/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.sulfur_cube.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sulfur_cube/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/sulfur_cube/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.sulfur_cube.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sulfur_cube/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.sulfur_cube.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/sulfur_cube/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.enderman.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/enderman/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/enderman/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/enderman/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.enderman.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/enderman/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/enderman/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.enderman.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/enderman/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.enderman.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/enderman/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.shulker.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/shulker/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/shulker/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/shulker/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.shulker.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/shulker/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/shulker/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.shulker.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/shulker/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.shulker.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/shulker/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.ender_dragon.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ender_dragon/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ender_dragon/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ender_dragon/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ender_dragon.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ender_dragon/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/ender_dragon/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.ender_dragon.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ender_dragon/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.ender_dragon.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/ender_dragon/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.wither.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wither/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wither/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wither.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/wither/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.wither.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.wither.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/wither/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.breeze.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/breeze/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/breeze/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/breeze/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.breeze.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/breeze/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/breeze/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.breeze.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/breeze/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.breeze.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/breeze/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.happy_ghast.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/happy_ghast/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/happy_ghast/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/happy_ghast/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.happy_ghast.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/happy_ghast/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/happy_ghast/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.happy_ghast.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/happy_ghast/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.happy_ghast.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/happy_ghast/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.creaking.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creaking/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/creaking/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/creaking/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.creaking.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creaking/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/creaking/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.creaking.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creaking/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.creaking.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creaking/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.creeper.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creeper/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/creeper/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/creeper/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.creeper.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creeper/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/creeper/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.creeper.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creeper/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.creeper.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/creeper/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.iron_golem.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/iron_golem/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/iron_golem/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/iron_golem/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.iron_golem.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/iron_golem/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/iron_golem/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.iron_golem.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/iron_golem/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.iron_golem.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/iron_golem/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.copper_golem.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/copper_golem/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/copper_golem/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/copper_golem/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.copper_golem.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/copper_golem/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/copper_golem/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.copper_golem.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/copper_golem/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.copper_golem.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/copper_golem/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.snow_golem.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/snow_golem/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/snow_golem/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/snow_golem/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.snow_golem.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/snow_golem/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/snow_golem/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.snow_golem.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/snow_golem/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.snow_golem.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/snow_golem/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.warden.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/warden/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/warden/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/warden/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.warden.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/warden/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/warden/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.warden.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/warden/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.warden.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/warden/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.larva.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/larva/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/larva/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/larva/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.larva.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/larva/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/larva/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.larva.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/larva/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.larva.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/larva/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.apex_people.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_people/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_people/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_people/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_people.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_people/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_people/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_people.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_people/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.apex_people.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_people/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.apex_beasts.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_beasts/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_beasts/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_beasts/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_beasts.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_beasts/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_beasts/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_beasts.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_beasts/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.apex_beasts.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_beasts/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.apex_wings.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_wings/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_wings/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_wings/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_wings.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_wings/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_wings/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_wings.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_wings/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.apex_wings.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_wings/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.apex_water.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_water/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_water/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_water/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_water.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_water/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_water/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_water.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_water/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.apex_water.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_water/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.apex_nether.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_nether/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_nether/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_nether/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_nether.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_nether/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_nether/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_nether.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_nether/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.apex_nether.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_nether/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.apex_things.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_things/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_things/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_things/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_things.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_things/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/apex_things/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.apex_things.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_things/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.apex_things.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/apex_things/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.hive_mind.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hive_mind/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hive_mind/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hive_mind/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.hive_mind.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hive_mind/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hive_mind/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.hive_mind.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hive_mind/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.hive_mind.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hive_mind/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.hugger.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hugger/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hugger/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hugger/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.hugger.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hugger/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/hugger/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.hugger.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hugger/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.hugger.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/hugger/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.burrower.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/burrower/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/burrower/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/burrower/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.burrower.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/burrower/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/burrower/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.burrower.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/burrower/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.burrower.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/burrower/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.spitter.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spitter/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/spitter/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/spitter/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.spitter.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spitter/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/spitter/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.spitter.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spitter/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.spitter.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/spitter/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.screamer.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/screamer/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/screamer/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/screamer/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.screamer.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/screamer/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/screamer/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.screamer.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/screamer/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.screamer.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/screamer/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.bloater.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bloater/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bloater/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bloater/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bloater.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bloater/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bloater/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bloater.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bloater/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.bloater.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bloater/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.stalker.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stalker/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/stalker/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/stalker/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.stalker.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stalker/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/stalker/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.stalker.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stalker/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.stalker.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/stalker/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.bulwark.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bulwark/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bulwark/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bulwark/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bulwark.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bulwark/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/bulwark/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.bulwark.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bulwark/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.bulwark.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/bulwark/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.healer.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/healer/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/healer/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/healer/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.healer.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/healer/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/healer/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.healer.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/healer/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.healer.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/healer/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.flyer.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/flyer/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/flyer/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/flyer/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.flyer.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/flyer/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/flyer/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.flyer.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/flyer/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.flyer.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/flyer/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.queen.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/queen/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/queen/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/queen/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.queen.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/queen/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/queen/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.queen.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/queen/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.queen.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/queen/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.tendril.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tendril/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tendril/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tendril/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.tendril.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tendril/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/tendril/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.tendril.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tendril/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.tendril.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/tendril/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "voice.any.idle": {
+  "subtitle": "subtitles.hollowstar.voice.idle",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/any/idle1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/any/idle2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/any/idle3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.any.hurt": {
+  "subtitle": "subtitles.hollowstar.voice.hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/any/hurt1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:voice/any/hurt2",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "voice.any.death": {
+  "subtitle": "subtitles.hollowstar.voice.death",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/any/death1",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "voice.any.cry": {
+  "subtitle": "subtitles.hollowstar.voice.cry",
+  "sounds": [
+   {
+    "name": "hollowstar:voice/any/cry1",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "eat": {
+  "subtitle": "subtitles.hollowstar.eat",
+  "sounds": [
+   {
+    "name": "hollowstar:eat1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eat2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eat3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eat4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eat5",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eat6",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "bite": {
+  "subtitle": "subtitles.hollowstar.bite",
+  "sounds": [
+   {
+    "name": "hollowstar:bite1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bite2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bite3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bite4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bite5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "gulp": {
+  "subtitle": "subtitles.hollowstar.gulp",
+  "sounds": [
+   {
+    "name": "hollowstar:gulp1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:gulp2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:gulp3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "vomit": {
+  "subtitle": "subtitles.hollowstar.vomit",
+  "sounds": [
+   {
+    "name": "hollowstar:vomit1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:vomit2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:vomit3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "tear": {
+  "subtitle": "subtitles.hollowstar.tear",
+  "sounds": [
+   {
+    "name": "hollowstar:tear1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:tear2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:tear3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:tear4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "snap": {
+  "subtitle": "subtitles.hollowstar.snap",
+  "sounds": [
+   {
+    "name": "hollowstar:snap1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:snap2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:snap3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:snap4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "slash": {
+  "subtitle": "subtitles.hollowstar.slash",
+  "sounds": [
+   {
+    "name": "hollowstar:slash1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:slash2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:slash3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:slash4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "step_flesh": {
+  "subtitle": "subtitles.hollowstar.step_flesh",
+  "sounds": [
+   {
+    "name": "hollowstar:step_flesh1",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_flesh2",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_flesh3",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_flesh4",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_flesh5",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_flesh6",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "step_bone": {
+  "subtitle": "subtitles.hollowstar.step_bone",
+  "sounds": [
+   {
+    "name": "hollowstar:step_bone1",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_bone2",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_bone3",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_bone4",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_bone5",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "hollowstar:step_bone6",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "step_heavy": {
+  "subtitle": "subtitles.hollowstar.step_heavy",
+  "sounds": [
+   {
+    "name": "hollowstar:step_heavy1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:step_heavy2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:step_heavy3",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:step_heavy4",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:step_heavy5",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "grab": {
+  "subtitle": "subtitles.hollowstar.grab",
+  "sounds": [
+   {
+    "name": "hollowstar:grab1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:grab2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:grab3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "struggle": {
+  "subtitle": "subtitles.hollowstar.struggle",
+  "sounds": [
+   {
+    "name": "hollowstar:struggle1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:struggle2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:struggle3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:struggle4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "slam": {
+  "subtitle": "subtitles.hollowstar.slam",
+  "sounds": [
+   {
+    "name": "hollowstar:slam1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:slam2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:slam3",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:slam4",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "whoosh": {
+  "subtitle": "subtitles.hollowstar.whoosh",
+  "sounds": [
+   {
+    "name": "hollowstar:whoosh1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whoosh2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whoosh3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "lash": {
+  "subtitle": "subtitles.hollowstar.lash",
+  "sounds": [
+   {
+    "name": "hollowstar:lash1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:lash2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:lash3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "reel": {
+  "subtitle": "subtitles.hollowstar.reel",
+  "sounds": [
+   {
+    "name": "hollowstar:reel1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:reel2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:reel3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "chain": {
+  "subtitle": "subtitles.hollowstar.chain",
+  "sounds": [
+   {
+    "name": "hollowstar:chain1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:chain2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:chain3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "spit": {
+  "subtitle": "subtitles.hollowstar.spit",
+  "sounds": [
+   {
+    "name": "hollowstar:spit1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:spit2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:spit3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:spit4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "throw": {
+  "subtitle": "subtitles.hollowstar.throw",
+  "sounds": [
+   {
+    "name": "hollowstar:throw1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:throw2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:throw3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "bone_shot": {
+  "subtitle": "subtitles.hollowstar.bone_shot",
+  "sounds": [
+   {
+    "name": "hollowstar:bone_shot1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bone_shot2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bone_shot3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bone_shot4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "splat": {
+  "subtitle": "subtitles.hollowstar.splat",
+  "sounds": [
+   {
+    "name": "hollowstar:splat1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:splat2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:splat3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:splat4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:splat5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "bone_hit": {
+  "subtitle": "subtitles.hollowstar.bone_hit",
+  "sounds": [
+   {
+    "name": "hollowstar:bone_hit1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bone_hit2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bone_hit3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:bone_hit4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "rust_hit": {
+  "subtitle": "subtitles.hollowstar.rust_hit",
+  "sounds": [
+   {
+    "name": "hollowstar:rust_hit1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rust_hit2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rust_hit3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "shatter": {
+  "subtitle": "subtitles.hollowstar.shatter",
+  "sounds": [
+   {
+    "name": "hollowstar:shatter1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:shatter2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:shatter3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "burst": {
+  "subtitle": "subtitles.hollowstar.burst",
+  "sounds": [
+   {
+    "name": "hollowstar:burst1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:burst2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:burst3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:burst4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "blast": {
+  "subtitle": "subtitles.hollowstar.blast",
+  "sounds": [
+   {
+    "name": "hollowstar:blast1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:blast2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:blast3",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "fire": {
+  "subtitle": "subtitles.hollowstar.fire",
+  "sounds": [
+   {
+    "name": "hollowstar:fire1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:fire2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:fire3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "whirl": {
+  "subtitle": "subtitles.hollowstar.whirl",
+  "sounds": [
+   {
+    "name": "hollowstar:whirl1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:whirl2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:whirl3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "swarm": {
+  "subtitle": "subtitles.hollowstar.swarm",
+  "sounds": [
+   {
+    "name": "hollowstar:swarm1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:swarm2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:swarm3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "burrow": {
+  "subtitle": "subtitles.hollowstar.burrow",
+  "sounds": [
+   {
+    "name": "hollowstar:burrow1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:burrow2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:burrow3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "hang": {
+  "subtitle": "subtitles.hollowstar.hang",
+  "sounds": [
+   {
+    "name": "hollowstar:hang1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:hang2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:hang3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "wail": {
+  "subtitle": "subtitles.hollowstar.wail",
+  "sounds": [
+   {
+    "name": "hollowstar:wail1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:wail2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:wail3",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:wail4",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "gaze": {
+  "subtitle": "subtitles.hollowstar.gaze",
+  "sounds": [
+   {
+    "name": "hollowstar:gaze1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:gaze2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:gaze3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "lure": {
+  "subtitle": "subtitles.hollowstar.lure",
+  "sounds": [
+   {
+    "name": "hollowstar:lure1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:lure2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:lure3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "sermon": {
+  "subtitle": "subtitles.hollowstar.sermon",
+  "sounds": [
+   {
+    "name": "hollowstar:sermon1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:sermon2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:sermon3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "vanish": {
+  "subtitle": "subtitles.hollowstar.vanish",
+  "sounds": [
+   {
+    "name": "hollowstar:vanish1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:vanish2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:vanish3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "laugh": {
+  "subtitle": "subtitles.hollowstar.laugh",
+  "sounds": [
+   {
+    "name": "hollowstar:laugh1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:laugh2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:laugh3",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:laugh4",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "sob": {
+  "subtitle": "subtitles.hollowstar.sob",
+  "sounds": [
+   {
+    "name": "hollowstar:sob1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:sob2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:sob3",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "tick": {
+  "subtitle": "subtitles.hollowstar.tick",
+  "sounds": [
+   {
+    "name": "hollowstar:tick1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:tick2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:tick3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "toll": {
+  "subtitle": "subtitles.hollowstar.toll",
+  "sounds": [
+   {
+    "name": "hollowstar:toll1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:toll2",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "stun": {
+  "subtitle": "subtitles.hollowstar.stun",
+  "sounds": [
+   {
+    "name": "hollowstar:stun1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:stun2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:stun3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "inhale": {
+  "subtitle": "subtitles.hollowstar.inhale",
+  "sounds": [
+   {
+    "name": "hollowstar:inhale1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:inhale2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:inhale3",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "warn": {
+  "subtitle": "subtitles.hollowstar.warn",
+  "sounds": [
+   {
+    "name": "hollowstar:warn1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:warn2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:warn3",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:warn4",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "erupt": {
+  "subtitle": "subtitles.hollowstar.erupt",
+  "sounds": [
+   {
+    "name": "hollowstar:erupt1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:erupt2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:erupt3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:erupt4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "limb": {
+  "subtitle": "subtitles.hollowstar.limb",
+  "sounds": [
+   {
+    "name": "hollowstar:limb1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:limb2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:limb3",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:limb4",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "maw": {
+  "subtitle": "subtitles.hollowstar.maw",
+  "sounds": [
+   {
+    "name": "hollowstar:maw1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:maw2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:maw3",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:maw4",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "spear": {
+  "subtitle": "subtitles.hollowstar.spear",
+  "sounds": [
+   {
+    "name": "hollowstar:spear1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:spear2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:spear3",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:spear4",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "teeth": {
+  "subtitle": "subtitles.hollowstar.teeth",
+  "sounds": [
+   {
+    "name": "hollowstar:teeth1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:teeth2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:teeth3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:teeth4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "wound": {
+  "subtitle": "subtitles.hollowstar.wound",
+  "sounds": [
+   {
+    "name": "hollowstar:wound1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:wound2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:wound3",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "roots": {
+  "subtitle": "subtitles.hollowstar.roots",
+  "sounds": [
+   {
+    "name": "hollowstar:roots1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:roots2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:roots3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "hands": {
+  "subtitle": "subtitles.hollowstar.hands",
+  "sounds": [
+   {
+    "name": "hollowstar:hands1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:hands2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:hands3",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:hands4",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "stone": {
+  "subtitle": "subtitles.hollowstar.stone",
+  "sounds": [
+   {
+    "name": "hollowstar:stone1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:stone2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:stone3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "stalks": {
+  "subtitle": "subtitles.hollowstar.stalks",
+  "sounds": [
+   {
+    "name": "hollowstar:stalks1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:stalks2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:stalks3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "worm": {
+  "subtitle": "subtitles.hollowstar.worm",
+  "sounds": [
+   {
+    "name": "hollowstar:worm1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:worm2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:worm3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "ice": {
+  "subtitle": "subtitles.hollowstar.ice",
+  "sounds": [
+   {
+    "name": "hollowstar:ice1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:ice2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:ice3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "burrow_in": {
+  "subtitle": "subtitles.hollowstar.burrow_in",
+  "sounds": [
+   {
+    "name": "hollowstar:burrow_in1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:burrow_in2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:burrow_in3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:burrow_in4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "crawl": {
+  "subtitle": "subtitles.hollowstar.crawl",
+  "sounds": [
+   {
+    "name": "hollowstar:crawl1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:crawl2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:crawl3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "sprout": {
+  "subtitle": "subtitles.hollowstar.sprout",
+  "sounds": [
+   {
+    "name": "hollowstar:sprout1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:sprout2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:sprout3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "pulled_up": {
+  "subtitle": "subtitles.hollowstar.pulled_up",
+  "sounds": [
+   {
+    "name": "hollowstar:pulled_up1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:pulled_up2",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "turn": {
+  "subtitle": "subtitles.hollowstar.turn",
+  "sounds": [
+   {
+    "name": "hollowstar:turn1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:turn2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:turn3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "cocoon": {
+  "subtitle": "subtitles.hollowstar.cocoon",
+  "sounds": [
+   {
+    "name": "hollowstar:cocoon1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:cocoon2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "cocoon_beat": {
+  "subtitle": "subtitles.hollowstar.cocoon_beat",
+  "sounds": [
+   {
+    "name": "hollowstar:cocoon_beat1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:cocoon_beat2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:cocoon_beat3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "hatch": {
+  "subtitle": "subtitles.hollowstar.hatch",
+  "sounds": [
+   {
+    "name": "hollowstar:hatch1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:hatch2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:hatch3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "cured": {
+  "subtitle": "subtitles.hollowstar.cured",
+  "sounds": [
+   {
+    "name": "hollowstar:cured1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:cured2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "carve": {
+  "subtitle": "subtitles.hollowstar.carve",
+  "sounds": [
+   {
+    "name": "hollowstar:carve1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:carve2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:carve3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "burn": {
+  "subtitle": "subtitles.hollowstar.burn",
+  "sounds": [
+   {
+    "name": "hollowstar:burn1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:burn2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "egg_crack": {
+  "subtitle": "subtitles.hollowstar.egg_crack",
+  "sounds": [
+   {
+    "name": "hollowstar:egg_crack1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:egg_crack2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:egg_crack3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "egg_hatch": {
+  "subtitle": "subtitles.hollowstar.egg_hatch",
+  "sounds": [
+   {
+    "name": "hollowstar:egg_hatch1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:egg_hatch2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:egg_hatch3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "heart": {
+  "subtitle": "subtitles.hollowstar.heart",
+  "sounds": [
+   {
+    "name": "hollowstar:heart1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:heart2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "cough": {
+  "subtitle": "subtitles.hollowstar.cough",
+  "sounds": [
+   {
+    "name": "hollowstar:cough1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:cough2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:cough3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:cough4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "whisper": {
+  "subtitle": "subtitles.hollowstar.whisper",
+  "sounds": [
+   {
+    "name": "hollowstar:whisper1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper5",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper6",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper7",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:whisper8",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "behind": {
+  "subtitle": "subtitles.hollowstar.behind",
+  "sounds": [
+   {
+    "name": "hollowstar:behind1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:behind2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:behind3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:behind4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:behind5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "far": {
+  "subtitle": "subtitles.hollowstar.far",
+  "sounds": [
+   {
+    "name": "hollowstar:far1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:far2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:far3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:far4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:far5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "transform": {
+  "subtitle": "subtitles.hollowstar.transform",
+  "sounds": [
+   {
+    "name": "hollowstar:transform",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "rise": {
+  "subtitle": "subtitles.hollowstar.rise",
+  "sounds": [
+   {
+    "name": "hollowstar:rise1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:rise2",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "dread": {
+  "subtitle": "subtitles.hollowstar.dread",
+  "sounds": [
+   {
+    "name": "hollowstar:dread1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread5",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread6",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread7",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:dread8",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "star_call": {
+  "subtitle": "subtitles.hollowstar.star_call",
+  "sounds": [
+   {
+    "name": "hollowstar:star_call1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:star_call2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:star_call3",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "star_scream": {
+  "subtitle": "subtitles.hollowstar.star_scream",
+  "sounds": [
+   {
+    "name": "hollowstar:star_scream1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:star_scream2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "pack": {
+  "subtitle": "subtitles.hollowstar.pack",
+  "sounds": [
+   {
+    "name": "hollowstar:pack1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:pack2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:pack3",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:pack4",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "door": {
+  "subtitle": "subtitles.hollowstar.door",
+  "sounds": [
+   {
+    "name": "hollowstar:door1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:door2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:door3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:door4",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "meteor_fall": {
+  "subtitle": "subtitles.hollowstar.meteor_fall",
+  "sounds": [
+   {
+    "name": "hollowstar:meteor_fall",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "meteor_roar": {
+  "subtitle": "subtitles.hollowstar.meteor_roar",
+  "sounds": [
+   {
+    "name": "hollowstar:meteor_roar1",
+    "attenuation_distance": 200
+   },
+   {
+    "name": "hollowstar:meteor_roar2",
+    "attenuation_distance": 200
+   }
+  ]
+ },
+ "meteor_impact": {
+  "subtitle": "subtitles.hollowstar.meteor_impact",
+  "sounds": [
+   {
+    "name": "hollowstar:meteor_impact1",
+    "attenuation_distance": 200
+   },
+   {
+    "name": "hollowstar:meteor_impact2",
+    "attenuation_distance": 200
+   }
+  ]
+ },
+ "core_hum": {
+  "subtitle": "subtitles.hollowstar.core_hum",
+  "sounds": [
+   {
+    "name": "hollowstar:core_hum1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:core_hum2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "hollowstar:core_hum3",
+    "attenuation_distance": 20
+   }
+  ]
+ },
+ "sizzle": {
+  "subtitle": "subtitles.hollowstar.sizzle",
+  "sounds": [
+   {
+    "name": "hollowstar:sizzle1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:sizzle2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:sizzle3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:sizzle4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "rock_break": {
+  "subtitle": "subtitles.hollowstar.rock_break",
+  "sounds": [
+   {
+    "name": "hollowstar:rock_break1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_break2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_break3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_break4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "rock_step": {
+  "subtitle": "subtitles.hollowstar.rock_step",
+  "sounds": [
+   {
+    "name": "hollowstar:rock_step1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_step2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_step3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_step4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rock_step5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "ash_step": {
+  "subtitle": "subtitles.hollowstar.ash_step",
+  "sounds": [
+   {
+    "name": "hollowstar:ash_step1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:ash_step2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:ash_step3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:ash_step4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:ash_step5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "hive_beat": {
+  "subtitle": "subtitles.hollowstar.hive_beat",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_beat1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:hive_beat2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:hive_beat3",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "hive_breath": {
+  "subtitle": "subtitles.hollowstar.hive_breath",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_breath1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:hive_breath2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:hive_breath3",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:hive_breath4",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "hive_hurt": {
+  "subtitle": "subtitles.hollowstar.hive_hurt",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_hurt1",
+    "attenuation_distance": 36
+   },
+   {
+    "name": "hollowstar:hive_hurt2",
+    "attenuation_distance": 36
+   },
+   {
+    "name": "hollowstar:hive_hurt3",
+    "attenuation_distance": 36
+   },
+   {
+    "name": "hollowstar:hive_hurt4",
+    "attenuation_distance": 36
+   }
+  ]
+ },
+ "hive_scream": {
+  "subtitle": "subtitles.hollowstar.hive_scream",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_scream1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:hive_scream2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "hive_call": {
+  "subtitle": "subtitles.hollowstar.hive_call",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_call1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "hollowstar:hive_call2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "hollowstar:hive_call3",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "hive_death": {
+  "subtitle": "subtitles.hollowstar.hive_death",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_death",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "hive_root": {
+  "subtitle": "subtitles.hollowstar.hive_root",
+  "sounds": [
+   {
+    "name": "hollowstar:hive_root1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:hive_root2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:hive_root3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "knot_wake": {
+  "subtitle": "subtitles.hollowstar.knot_wake",
+  "sounds": [
+   {
+    "name": "hollowstar:knot_wake1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:knot_wake2",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:knot_wake3",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "knot_break": {
+  "subtitle": "subtitles.hollowstar.knot_break",
+  "sounds": [
+   {
+    "name": "hollowstar:knot_break1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:knot_break2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "hollowstar:knot_break3",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "flame_start": {
+  "subtitle": "subtitles.hollowstar.flame_start",
+  "sounds": [
+   {
+    "name": "hollowstar:flame_start1",
+    "attenuation_distance": 28
+   },
+   {
+    "name": "hollowstar:flame_start2",
+    "attenuation_distance": 28
+   }
+  ]
+ },
+ "flame": {
+  "subtitle": "subtitles.hollowstar.flame",
+  "sounds": [
+   {
+    "name": "hollowstar:flame1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:flame2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:flame3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "flame_stop": {
+  "subtitle": "subtitles.hollowstar.flame_stop",
+  "sounds": [
+   {
+    "name": "hollowstar:flame_stop1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:flame_stop2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "flame_empty": {
+  "subtitle": "subtitles.hollowstar.flame_empty",
+  "sounds": [
+   {
+    "name": "hollowstar:flame_empty1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:flame_empty2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "reload": {
+  "subtitle": "subtitles.hollowstar.reload",
+  "sounds": [
+   {
+    "name": "hollowstar:reload1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:reload2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "grenade_throw": {
+  "subtitle": "subtitles.hollowstar.grenade_throw",
+  "sounds": [
+   {
+    "name": "hollowstar:grenade_throw1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:grenade_throw2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "grenade_burst": {
+  "subtitle": "subtitles.hollowstar.grenade_burst",
+  "sounds": [
+   {
+    "name": "hollowstar:grenade_burst1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:grenade_burst2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "inferno": {
+  "subtitle": "subtitles.hollowstar.inferno",
+  "sounds": [
+   {
+    "name": "hollowstar:inferno1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:inferno2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:inferno3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "step_giant": {
+  "subtitle": "subtitles.hollowstar.step_giant",
+  "sounds": [
+   {
+    "name": "hollowstar:step_giant1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:step_giant2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:step_giant3",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:step_giant4",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "melt": {
+  "subtitle": "subtitles.hollowstar.melt",
+  "sounds": [
+   {
+    "name": "hollowstar:melt1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:melt2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "apex_rise": {
+  "subtitle": "subtitles.hollowstar.apex_rise",
+  "sounds": [
+   {
+    "name": "hollowstar:apex_rise1",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "hollowstar:apex_rise2",
+    "attenuation_distance": 128
+   }
+  ]
+ },
+ "lord": {
+  "subtitle": "subtitles.hollowstar.lord",
+  "sounds": [
+   {
+    "name": "hollowstar:lord1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "hollowstar:lord2",
+    "attenuation_distance": 160
+   }
+  ]
+ },
+ "cataclysm": {
+  "subtitle": "subtitles.hollowstar.cataclysm",
+  "sounds": [
+   {
+    "name": "hollowstar:cataclysm",
+    "attenuation_distance": 256
+   }
+  ]
+ },
+ "hymn": {
+  "subtitle": "subtitles.hollowstar.hymn",
+  "sounds": [
+   {
+    "name": "hollowstar:hymn1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:hymn2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "march": {
+  "subtitle": "subtitles.hollowstar.march",
+  "sounds": [
+   {
+    "name": "hollowstar:march1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:march2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "whale": {
+  "subtitle": "subtitles.hollowstar.whale",
+  "sounds": [
+   {
+    "name": "hollowstar:whale1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "hollowstar:whale2",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "furnace": {
+  "subtitle": "subtitles.hollowstar.furnace",
+  "sounds": [
+   {
+    "name": "hollowstar:furnace1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:furnace2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "timber": {
+  "subtitle": "subtitles.hollowstar.timber",
+  "sounds": [
+   {
+    "name": "hollowstar:timber1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:timber2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:timber3",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:timber4",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "herd": {
+  "subtitle": "subtitles.hollowstar.herd",
+  "sounds": [
+   {
+    "name": "hollowstar:herd1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:herd2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "wings": {
+  "subtitle": "subtitles.hollowstar.wings",
+  "sounds": [
+   {
+    "name": "hollowstar:wings1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:wings2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "hollowstar:wings3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pearl": {
+  "subtitle": "subtitles.hollowstar.pearl",
+  "sounds": [
+   {
+    "name": "hollowstar:pearl1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:pearl2",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "hollowstar:pearl3",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "mind_fall": {
+  "subtitle": "subtitles.hollowstar.mind_fall",
+  "sounds": [
+   {
+    "name": "hollowstar:mind_fall",
+    "attenuation_distance": 256
+   }
+  ]
+ },
+ "mind_land": {
+  "subtitle": "subtitles.hollowstar.mind_land",
+  "sounds": [
+   {
+    "name": "hollowstar:mind_land",
+    "attenuation_distance": 200
+   }
+  ]
+ },
+ "mind_gaze": {
+  "subtitle": "subtitles.hollowstar.mind_gaze",
+  "sounds": [
+   {
+    "name": "hollowstar:mind_gaze1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "hollowstar:mind_gaze2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "arm_torn": {
+  "subtitle": "subtitles.hollowstar.arm_torn",
+  "sounds": [
+   {
+    "name": "hollowstar:arm_torn1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "hollowstar:arm_torn2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "hollowstar:arm_torn3",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "mind_end": {
+  "subtitle": "subtitles.hollowstar.mind_end",
+  "sounds": [
+   {
+    "name": "hollowstar:mind_end",
+    "attenuation_distance": 256
+   }
+  ]
+ },
+ "mind_bursts": {
+  "subtitle": "subtitles.hollowstar.mind_bursts",
+  "sounds": [
+   {
+    "name": "hollowstar:mind_bursts",
+    "attenuation_distance": 256
+   }
+  ]
+ },
+ "mind_swallows": {
+  "subtitle": "subtitles.hollowstar.mind_swallows",
+  "sounds": [
+   {
+    "name": "hollowstar:mind_swallows",
+    "attenuation_distance": 256
+   }
+  ]
+ },
+ "scan": {
+  "subtitle": "subtitles.hollowstar.scan",
+  "sounds": [
+   {
+    "name": "hollowstar:scan1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:scan2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "inject": {
+  "subtitle": "subtitles.hollowstar.inject",
+  "sounds": [
+   {
+    "name": "hollowstar:inject1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:inject2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "drink": {
+  "subtitle": "subtitles.hollowstar.drink",
+  "sounds": [
+   {
+    "name": "hollowstar:drink1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:drink2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:drink3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "page": {
+  "subtitle": "subtitles.hollowstar.page",
+  "sounds": [
+   {
+    "name": "hollowstar:page1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:page2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:page3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:page4",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "write": {
+  "subtitle": "subtitles.hollowstar.write",
+  "sounds": [
+   {
+    "name": "hollowstar:write1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:write2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:write3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "syringe": {
+  "subtitle": "subtitles.hollowstar.syringe",
+  "sounds": [
+   {
+    "name": "hollowstar:syringe1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:syringe2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "wear": {
+  "subtitle": "subtitles.hollowstar.wear",
+  "sounds": [
+   {
+    "name": "hollowstar:wear1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:wear2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "rot_eat": {
+  "subtitle": "subtitles.hollowstar.rot_eat",
+  "sounds": [
+   {
+    "name": "hollowstar:rot_eat1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rot_eat2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rot_eat3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rot_eat4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:rot_eat5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "gnaw": {
+  "subtitle": "subtitles.hollowstar.gnaw",
+  "sounds": [
+   {
+    "name": "hollowstar:gnaw1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:gnaw2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:gnaw3",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:gnaw4",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:gnaw5",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "lung": {
+  "subtitle": "subtitles.hollowstar.lung",
+  "sounds": [
+   {
+    "name": "hollowstar:lung1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:lung2",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "tongue": {
+  "subtitle": "subtitles.hollowstar.tongue",
+  "sounds": [
+   {
+    "name": "hollowstar:tongue1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:tongue2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "hollowstar:tongue3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "eye_open": {
+  "subtitle": "subtitles.hollowstar.eye_open",
+  "sounds": [
+   {
+    "name": "hollowstar:eye_open1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eye_open2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "hollowstar:eye_open3",
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

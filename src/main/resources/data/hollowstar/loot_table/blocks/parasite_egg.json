@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_tool",
+                "predicate": {
+                  "items": "hollowstar:dissection_knife"
+                }
+              },
+              "name": "hollowstar:larva_sample"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.35
+              },
+              "name": "hollowstar:larva_sample"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0,
+                "max": 2
+              }
+            }
+          ],
+          "name": "hollowstar:infected_tissue"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hollowstar:blocks/parasite_egg"
+}

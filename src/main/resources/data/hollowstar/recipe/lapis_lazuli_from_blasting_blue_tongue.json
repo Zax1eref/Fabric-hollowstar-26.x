@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "group": "lapis_lazuli",
+  "ingredient": "hollowstar:blue_tongue",
+  "result": {
+    "id": "minecraft:lapis_lazuli"
+  },
+  "experience": 0.2,
+  "cookingtime": 200,
+  "category": "misc"
+}

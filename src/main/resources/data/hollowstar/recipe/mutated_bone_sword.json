@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    " B ",
+    "TST"
+  ],
+  "key": {
+    "B": "hollowstar:mutated_bone",
+    "T": "hollowstar:infected_tissue",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "hollowstar:mutated_bone_sword"
+  },
+  "category": "equipment"
+}

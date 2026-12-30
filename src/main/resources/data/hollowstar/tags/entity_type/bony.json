@@ -1,0 +1,13 @@
+{
+  "values": [
+    "hollowstar:apex_people",
+    "hollowstar:apex_beasts",
+    "hollowstar:hugger",
+    "hollowstar:burrower",
+    "hollowstar:flyer",
+    "hollowstar:healer",
+    "#minecraft:skeletons",
+    "minecraft:skeleton_horse",
+    "minecraft:wither"
+  ]
+}

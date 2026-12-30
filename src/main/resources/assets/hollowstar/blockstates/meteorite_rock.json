@@ -1,0 +1,300 @@
+{
+  "variants": {
+    "heat=0": [
+      {
+        "model": "hollowstar:block/meteorite_rock_0"
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_0",
+        "x": 270,
+        "y": 270
+      }
+    ],
+    "heat=1": [
+      {
+        "model": "hollowstar:block/meteorite_rock_1"
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_1",
+        "x": 270,
+        "y": 270
+      }
+    ],
+    "heat=2": [
+      {
+        "model": "hollowstar:block/meteorite_rock_2"
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_2",
+        "x": 270,
+        "y": 270
+      }
+    ],
+    "heat=3": [
+      {
+        "model": "hollowstar:block/meteorite_rock_3"
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 270
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/meteorite_rock_3",
+        "x": 270,
+        "y": 270
+      }
+    ]
+  }
+}

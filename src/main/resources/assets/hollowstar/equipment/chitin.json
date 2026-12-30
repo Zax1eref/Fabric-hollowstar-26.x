@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hollowstar:chitin"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hollowstar:chitin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hollowstar:chitin"
+      }
+    ]
+  }
+}

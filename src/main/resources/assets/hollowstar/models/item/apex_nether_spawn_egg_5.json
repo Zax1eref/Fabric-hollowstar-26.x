@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hollowstar:item/apex_nether_spawn_egg_5"
+  }
+}

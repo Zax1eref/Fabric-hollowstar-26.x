@@ -1,0 +1,7 @@
+# The 20 seconds before stage 1: SHOWCASE=infection-turning SHOWCASE_SCENES=film. The first picture is of tick 6
+# scene | first | last | times | caption | tick:sound:volume ...
+turn0 | 0 | 53 | 1 | The larva is in. They feel it move | 24:crawl1:1 44:cocoon_beat1:.8
+turn0 | 54 | 187 | 1 | They are ill. A serum can still save them | 6:vomit1:1 26:crawl2:1 56:vomit2:1 40:cocoon_beat2:.8 76:crawl3:1 90:cocoon_beat3:.8 104:vomit3:1
+turn0 | 188 | 241 | 1 | Then their legs give way | 6:snap1:1 38:step_heavy1:1 38:splat2:1 34:cocoon_beat1:.8
+turn0 | 242 | 355 | 1 | What they will be breaks out of them, piece by piece | 8:sprout1:1 40:sprout2:1 70:sprout3:1 96:sprout1:1 18:cocoon_beat2:.8 56:cocoon_beat3:.8 94:cocoon_beat1:.8
+turn0 | 356 | 429 | 1 | And something pulls them up again | 4:pulled_up1:1 38:turn1:1

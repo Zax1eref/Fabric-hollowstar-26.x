@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAF",
+    "CTI",
+    "I  "
+  ],
+  "key": {
+    "A": "hollowstar:alien_metal_ingot",
+    "F": "minecraft:flint_and_steel",
+    "C": "minecraft:copper_ingot",
+    "T": "hollowstar:fuel_tank",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "hollowstar:flamethrower"
+  },
+  "category": "equipment"
+}

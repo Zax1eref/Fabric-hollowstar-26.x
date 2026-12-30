@@ -1,0 +1,807 @@
+{
+ "groups": [
+  {
+   "name": "own",
+   "icon": "hollowstar:parasite_egg",
+   "mobs": [
+    {
+     "name": "larva",
+     "first": 1,
+     "last": 1
+    },
+    {
+     "name": "hive_heart"
+    },
+    {
+     "name": "hive_mind",
+     "first": 0,
+     "last": 0
+    }
+   ]
+  },
+  {
+   "name": "pure",
+   "icon": "hollowstar:hugger_spawn_egg",
+   "mobs": [
+    {
+     "name": "hugger",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "burrower",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "spitter",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "screamer",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "bloater",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "stalker",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "bulwark",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "healer",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "flyer",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "queen",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "tendril",
+     "first": 0,
+     "last": 0
+    }
+   ]
+  },
+  {
+   "name": "farm",
+   "icon": "minecraft:wheat",
+   "mobs": [
+    {
+     "name": "cow"
+    },
+    {
+     "name": "pig",
+     "does": [
+      [
+       "2",
+       "3",
+       "4"
+      ]
+     ]
+    },
+    {
+     "name": "sheep"
+    },
+    {
+     "name": "mooshroom"
+    },
+    {
+     "name": "goat"
+    },
+    {
+     "name": "chicken"
+    },
+    {
+     "name": "rabbit"
+    },
+    {
+     "name": "horse",
+     "does": [
+      [
+       "1",
+       "2",
+       "3"
+      ]
+     ]
+    },
+    {
+     "name": "donkey"
+    },
+    {
+     "name": "mule"
+    },
+    {
+     "name": "skeleton_horse",
+     "does": [
+      [
+       "2",
+       "3",
+       "4"
+      ]
+     ]
+    },
+    {
+     "name": "zombie_horse"
+    },
+    {
+     "name": "camel",
+     "does": [
+      [
+       "3",
+       "4",
+       "6"
+      ]
+     ]
+    },
+    {
+     "name": "camel_husk"
+    },
+    {
+     "name": "llama"
+    },
+    {
+     "name": "trader_llama"
+    },
+    {
+     "name": "strider"
+    }
+   ]
+  },
+  {
+   "name": "wild",
+   "icon": "minecraft:oak_sapling",
+   "mobs": [
+    {
+     "name": "wolf",
+     "does": [
+      [
+       "16",
+       "24",
+       "32"
+      ]
+     ]
+    },
+    {
+     "name": "cat"
+    },
+    {
+     "name": "ocelot"
+    },
+    {
+     "name": "fox"
+    },
+    {
+     "name": "panda"
+    },
+    {
+     "name": "polar_bear"
+    },
+    {
+     "name": "sniffer"
+    },
+    {
+     "name": "armadillo"
+    },
+    {
+     "name": "turtle"
+    },
+    {
+     "name": "frog"
+    },
+    {
+     "name": "axolotl"
+    },
+    {
+     "name": "tadpole"
+    },
+    {
+     "name": "ravager"
+    }
+   ]
+  },
+  {
+   "name": "wings",
+   "icon": "minecraft:feather",
+   "mobs": [
+    {
+     "name": "bee",
+     "does": [
+      [
+       "3",
+       "5",
+       "7"
+      ]
+     ]
+    },
+    {
+     "name": "parrot"
+    },
+    {
+     "name": "bat"
+    },
+    {
+     "name": "spider"
+    },
+    {
+     "name": "cave_spider"
+    },
+    {
+     "name": "silverfish"
+    },
+    {
+     "name": "endermite"
+    },
+    {
+     "name": "phantom"
+    },
+    {
+     "name": "vex",
+     "does": [
+      [
+       "3",
+       "5",
+       "7"
+      ]
+     ]
+    },
+    {
+     "name": "allay"
+    }
+   ]
+  },
+  {
+   "name": "water",
+   "icon": "minecraft:cod",
+   "mobs": [
+    {
+     "name": "cod"
+    },
+    {
+     "name": "salmon"
+    },
+    {
+     "name": "tropical_fish"
+    },
+    {
+     "name": "pufferfish"
+    },
+    {
+     "name": "squid"
+    },
+    {
+     "name": "glow_squid"
+    },
+    {
+     "name": "dolphin"
+    },
+    {
+     "name": "nautilus"
+    },
+    {
+     "name": "zombie_nautilus"
+    },
+    {
+     "name": "guardian"
+    },
+    {
+     "name": "elder_guardian"
+    }
+   ]
+  },
+  {
+   "name": "people",
+   "icon": "minecraft:rotten_flesh",
+   "mobs": [
+    {
+     "name": "villager",
+     "does": [
+      [
+       "1",
+       "2",
+       "3"
+      ]
+     ]
+    },
+    {
+     "name": "wandering_trader"
+    },
+    {
+     "name": "evoker"
+    },
+    {
+     "name": "vindicator"
+    },
+    {
+     "name": "pillager"
+    },
+    {
+     "name": "illusioner"
+    },
+    {
+     "name": "witch"
+    },
+    {
+     "name": "zombie_villager"
+    },
+    {
+     "name": "risen_player"
+    },
+    {
+     "name": "zombie"
+    },
+    {
+     "name": "husk"
+    },
+    {
+     "name": "drowned"
+    },
+    {
+     "name": "giant"
+    },
+    {
+     "name": "skeleton"
+    },
+    {
+     "name": "stray"
+    },
+    {
+     "name": "bogged",
+     "does": [
+      [
+       "4",
+       "5",
+       "7"
+      ]
+     ]
+    },
+    {
+     "name": "parched"
+    }
+   ]
+  },
+  {
+   "name": "nether",
+   "icon": "minecraft:netherrack",
+   "mobs": [
+    {
+     "name": "ghast"
+    },
+    {
+     "name": "blaze"
+    },
+    {
+     "name": "piglin"
+    },
+    {
+     "name": "piglin_brute",
+     "does": [
+      [
+       "1",
+       "2",
+       "3"
+      ]
+     ]
+    },
+    {
+     "name": "zombified_piglin"
+    },
+    {
+     "name": "hoglin"
+    },
+    {
+     "name": "zoglin",
+     "does": [
+      [
+       "3",
+       "5",
+       "7"
+      ]
+     ]
+    },
+    {
+     "name": "wither_skeleton"
+    },
+    {
+     "name": "magma_cube"
+    }
+   ]
+  },
+  {
+   "name": "merged",
+   "icon": "hollowstar:apex_core",
+   "mobs": [
+    {
+     "name": "chrysalis",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_people.5",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_people.6",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_people.7",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_beasts.5",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_beasts.6",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_beasts.7",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_wings.5",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_wings.6",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_wings.7",
+     "first": 0,
+     "last": 0
+    }
+   ]
+  },
+  {
+   "name": "merged_too",
+   "icon": "hollowstar:chitin_plate",
+   "mobs": [
+    {
+     "name": "apex_water.5",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_water.6",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_water.7",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_nether.5",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_nether.6",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_nether.7",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_things.5",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_things.6",
+     "first": 0,
+     "last": 0
+    },
+    {
+     "name": "apex_things.7",
+     "first": 0,
+     "last": 0
+    }
+   ]
+  },
+  {
+   "name": "others",
+   "icon": "minecraft:ender_eye",
+   "mobs": [
+    {
+     "name": "slime"
+    },
+    {
+     "name": "sulfur_cube"
+    },
+    {
+     "name": "enderman"
+    },
+    {
+     "name": "shulker",
+     "does": [
+      [
+       "4",
+       "6",
+       "8"
+      ]
+     ]
+    },
+    {
+     "name": "breeze"
+    },
+    {
+     "name": "happy_ghast"
+    },
+    {
+     "name": "creaking"
+    },
+    {
+     "name": "creeper",
+     "does": [
+      [
+       "3",
+       "5",
+       "7"
+      ]
+     ]
+    },
+    {
+     "name": "iron_golem"
+    },
+    {
+     "name": "copper_golem",
+     "counter": [
+      [
+       "4",
+       "5",
+       "6"
+      ]
+     ]
+    },
+    {
+     "name": "snow_golem"
+    },
+    {
+     "name": "warden",
+     "does": [
+      [
+       "1",
+       "2",
+       "3"
+      ]
+     ]
+    },
+    {
+     "name": "wither",
+     "does": [
+      [
+       "2",
+       "3",
+       "4"
+      ]
+     ]
+    },
+    {
+     "name": "ender_dragon"
+    }
+   ]
+  }
+ ],
+ "chapters": {
+  "hives": [
+   {
+    "key": "meteor",
+    "icon": "hollowstar:meteorite_rock",
+    "titled": true
+   },
+   {
+    "key": "eggs",
+    "icon": "hollowstar:parasite_egg",
+    "titled": true
+   },
+   {
+    "key": "born",
+    "icon": "hollowstar:hive_flesh",
+    "titled": true
+   },
+   {
+    "key": "knots",
+    "icon": "hollowstar:hive_knot",
+    "titled": true
+   },
+   {
+    "key": "heart",
+    "icon": "hollowstar:hive_core",
+    "titled": true
+   },
+   {
+    "key": "find",
+    "icon": "hollowstar:infection_scanner",
+    "titled": true
+   },
+   {
+    "key": "ground",
+    "icon": "minecraft:grass_block",
+    "titled": true
+   },
+   {
+    "key": "clean",
+    "icon": "minecraft:campfire",
+    "titled": true
+   },
+   {
+    "key": "plants",
+    "icon": "minecraft:sunflower",
+    "titled": true
+   },
+   {
+    "key": "food",
+    "icon": "minecraft:carrot",
+    "titled": true
+   },
+   {
+    "key": "ores",
+    "icon": "hollowstar:golden_eye",
+    "titled": true
+   }
+  ],
+  "body": [
+   {
+    "key": "how",
+    "icon": "hollowstar:infected_tissue",
+    "titled": true
+   },
+   {
+    "key": "signs",
+    "icon": "hollowstar:venom_sac",
+    "titled": true
+   },
+   {
+    "key": "rise",
+    "icon": "minecraft:totem_of_undying",
+    "titled": true
+   },
+   {
+    "key": "suppressant",
+    "icon": "hollowstar:suppressant"
+   },
+   {
+    "key": "serum",
+    "icon": "hollowstar:curative_serum"
+   },
+   {
+    "key": "vaccine",
+    "icon": "hollowstar:vaccine"
+   },
+   {
+    "key": "mask",
+    "icon": "hollowstar:infection_mask"
+   }
+  ],
+  "tools": [
+   {
+    "key": "stages",
+    "icon": "hollowstar:chitin_plate",
+    "titled": true
+   },
+   {
+    "key": "merged",
+    "icon": "hollowstar:apex_core",
+    "titled": true
+   },
+   {
+    "key": "lure",
+    "icon": "hollowstar:hive_lure"
+   },
+   {
+    "key": "mind_heart",
+    "icon": "hollowstar:hive_mind_heart"
+   },
+   {
+    "key": "pure",
+    "icon": "hollowstar:hugger_spawn_egg",
+    "titled": true
+   },
+   {
+    "key": "carcass",
+    "icon": "minecraft:flint_and_steel",
+    "titled": true
+   },
+   {
+    "key": "scanner",
+    "icon": "hollowstar:infection_scanner"
+   },
+   {
+    "key": "syringe",
+    "icon": "hollowstar:empty_syringe"
+   },
+   {
+    "key": "knife",
+    "icon": "hollowstar:dissection_knife"
+   },
+   {
+    "key": "flamethrower",
+    "icon": "hollowstar:flamethrower"
+   },
+   {
+    "key": "grenade",
+    "icon": "hollowstar:purge_grenade"
+   },
+   {
+    "key": "alien",
+    "icon": "hollowstar:alien_metal_ingot"
+   },
+   {
+    "key": "gnawer",
+    "icon": "hollowstar:gnawer"
+   },
+   {
+    "key": "nerve_lash",
+    "icon": "hollowstar:nerve_lash"
+   },
+   {
+    "key": "spine_blade",
+    "icon": "hollowstar:spine_blade"
+   },
+   {
+    "key": "watching_eye",
+    "icon": "hollowstar:watching_eye"
+   },
+   {
+    "key": "breathing_lung",
+    "icon": "hollowstar:breathing_lung"
+   },
+   {
+    "key": "speaking_tongue",
+    "icon": "hollowstar:speaking_tongue"
+   },
+   {
+    "key": "second_heart",
+    "icon": "hollowstar:second_heart"
+   },
+   {
+    "key": "surrogate",
+    "icon": "hollowstar:surrogate"
+   },
+   {
+    "key": "bitter_gall",
+    "icon": "hollowstar:bitter_gall"
+   }
+  ]
+ },
+ "ribbons": {
+  "world": "minecraft:clock",
+  "parasites": "hollowstar:larva_sample",
+  "hives": "hollowstar:hive_core",
+  "body": "hollowstar:sampling_syringe",
+  "tools": "hollowstar:dissection_knife"
+ }
+}

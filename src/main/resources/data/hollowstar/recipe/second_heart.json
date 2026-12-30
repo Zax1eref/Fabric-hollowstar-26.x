@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CNC",
+    "CAC",
+    " C "
+  ],
+  "key": {
+    "C": "hollowstar:living_clot",
+    "N": "hollowstar:copper_nerve",
+    "A": "hollowstar:apex_core"
+  },
+  "result": {
+    "id": "hollowstar:second_heart"
+  },
+  "category": "equipment"
+}

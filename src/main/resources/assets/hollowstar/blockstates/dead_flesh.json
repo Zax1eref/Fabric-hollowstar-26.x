@@ -1,0 +1,78 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowstar:block/dead_flesh"
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 90
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 180
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 270
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/dead_flesh",
+        "x": 270,
+        "y": 270
+      }
+    ]
+  }
+}

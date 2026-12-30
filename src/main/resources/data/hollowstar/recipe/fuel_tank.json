@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NTN",
+    "TCT",
+    "NTN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "T": "hollowstar:infected_tissue",
+    "C": "#minecraft:coals"
+  },
+  "result": {
+    "id": "hollowstar:fuel_tank",
+    "count": 2
+  },
+  "category": "misc"
+}

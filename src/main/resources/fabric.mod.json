@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "hollowstar",
+  "version": "${version}",
+  "name": "Hollow Star",
+  "description": "Something was incubating inside the star that fell. Parasites from beyond the sky take every body they can reach.",
+  "license": "CC0-1.0",
+  "icon": "assets/hollowstar/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.anas.hollowstar.HollowStar"],
+    "client": ["net.anas.hollowstar.client.HollowStarClient"]
+  },
+  "mixins": ["hollowstar.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

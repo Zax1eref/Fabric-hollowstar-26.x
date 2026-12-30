@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "hatch=0": [
+      {
+        "model": "hollowstar:block/parasite_egg_0"
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_0",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_0",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_0",
+        "y": 270
+      }
+    ],
+    "hatch=1": [
+      {
+        "model": "hollowstar:block/parasite_egg_1"
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_1",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_1",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_1",
+        "y": 270
+      }
+    ],
+    "hatch=2": [
+      {
+        "model": "hollowstar:block/parasite_egg_2"
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_2",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_2",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/parasite_egg_2",
+        "y": 270
+      }
+    ]
+  }
+}

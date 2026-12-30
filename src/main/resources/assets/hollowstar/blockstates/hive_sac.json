@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "full=false": [
+      {
+        "model": "hollowstar:block/hive_sac_0"
+      },
+      {
+        "model": "hollowstar:block/hive_sac_0",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/hive_sac_0",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/hive_sac_0",
+        "y": 270
+      }
+    ],
+    "full=true": [
+      {
+        "model": "hollowstar:block/hive_sac_1"
+      },
+      {
+        "model": "hollowstar:block/hive_sac_1",
+        "y": 90
+      },
+      {
+        "model": "hollowstar:block/hive_sac_1",
+        "y": 180
+      },
+      {
+        "model": "hollowstar:block/hive_sac_1",
+        "y": 270
+      }
+    ]
+  }
+}

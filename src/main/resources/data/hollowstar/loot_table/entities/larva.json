@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hollowstar:larva_sample"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:any_of",
+        "terms": [
+          {
+            "type": "minecraft:all_of",
+            "terms": [
+              {
+                "type": "minecraft:entity_properties",
+                "entity": "direct_attacker",
+                "predicate": {
+                  "minecraft:equipment": {
+                    "mainhand": {
+                      "items": "hollowstar:dissection_knife"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:random_chance",
+                "chance": 0.6
+              }
+            ]
+          },
+          {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "unenchanted_chance": 0.15,
+            "enchantment": "minecraft:looting",
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.2,
+              "per_level_above_first": 0.05
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hollowstar:infected_tissue"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance_with_enchanted_bonus",
+        "unenchanted_chance": 0.3,
+        "enchantment": "minecraft:looting",
+        "enchanted_chance": {
+          "type": "minecraft:linear",
+          "base": 0.36,
+          "per_level_above_first": 0.06
+        }
+      }
+    }
+  ],
+  "random_sequence": "hollowstar:entities/larva"
+}

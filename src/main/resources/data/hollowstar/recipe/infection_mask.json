@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "GIG",
+    "C C"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "C": "#minecraft:coals"
+  },
+  "result": {
+    "id": "hollowstar:infection_mask"
+  },
+  "category": "equipment"
+}

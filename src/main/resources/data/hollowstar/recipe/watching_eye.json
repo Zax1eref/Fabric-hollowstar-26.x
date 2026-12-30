@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "TET",
+    " N "
+  ],
+  "key": {
+    "N": "hollowstar:copper_nerve",
+    "T": "hollowstar:infected_tissue",
+    "E": "hollowstar:golden_eye"
+  },
+  "result": {
+    "id": "hollowstar:watching_eye"
+  },
+  "category": "equipment"
+}

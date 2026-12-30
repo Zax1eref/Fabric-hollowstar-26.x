@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "hollowstar:infected_tissue",
+    "#minecraft:coals",
+    "#minecraft:small_flowers"
+  ],
+  "result": {
+    "id": "hollowstar:suppressant"
+  },
+  "category": "misc"
+}

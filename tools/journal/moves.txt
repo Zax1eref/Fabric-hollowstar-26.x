@@ -1,0 +1,130 @@
+# name | group | what it does | what to do
+# a/b/c is the number for stage 2, 3 and 4
+larva | own | Jumps on a body and digs itself in within 3 seconds. | Kill it before it is inside. Keep it away from animals.
+hive_heart | own | Roots and teeth come up where you stand, and its ribs snap shut on those who come close. | Cut every blood knot first. Then use fire.
+hive_mind | own | Six arms, one for each kin. Its eye makes you ill, and it learns your face. | Look away. Strike the side whose arm you want gone.
+
+# small Hollow
+hugger | pure | Jumps at your face and stays there. You see through its eyes while it feeds. | Tap sneak to pull it off, or let a friend hit it. Animals keep it on.
+burrower | pure | Swims through the ground. Hands come up around you, and then it does. | Leave the spot when the ground moves.
+spitter | pure | Throws up acid that eats armor, floors and thin walls. | Hide behind stone, not wood. Get close: it has nothing else.
+screamer | pure | Screams, and every parasite within 64 blocks comes to you. | Kill it first, before it opens its mouth.
+bloater | pure | Bursts next to you. The fog that comes out makes you ill. | Shoot it from far away, or burn it: then there is no fog.
+stalker | pure | You hardly see it when you look at it. It waits behind you, then holds you by a nerve. | Keep turning around. Put your back to a wall.
+bulwark | pure | Nothing goes through its wall from the front. It runs you over and falls on you. | Get behind it. Let it run into a wall.
+healer | pure | Heals the others through a vein and throws needles. | Kill it before you hurt anything else.
+flyer | pure | Dives through you and drops face huggers. Shoots its own ribs. | Stand under a roof. Use a bow when it turns.
+queen | pure | Gives birth all the time, and sweeps everything behind her away. | Fire. Kill her first, the young never end.
+tendril | pure | An arm of an old hive. It comes out of the ground, holds you and throws you. | Walk 9 blocks around it. It dies with the heart.
+cow | farm | Charges in a straight line, straight through doors. | Step aside, or let it run into a wall.
+pig | farm | Its belly swells and bursts, and 2/3/4 larvae come out. | Get 5 blocks away.
+sheep | farm | The bone wool stands up and flies off as a fan of spines. | Stand behind something.
+mooshroom | farm | Shoots mushrooms into the sky that come down as clouds of spores. | Walk out of the clouds.
+goat | farm | Jumps higher than a house and comes down head first. | Leave the blood stain on the ground.
+chicken | farm | Backs away and throws eggs that hatch into larvae. | Kill the larvae first.
+rabbit | farm | Zigzags through you with ears like blades. | Keep moving. Never stand still.
+horse | farm | Runs you down, turns round and does it again, 1/2/3 times. | Dodge each pass, or use a wall.
+donkey | farm | Kicks you far away, then the larvae under its saddle fly out. | Do not come close while it winds up.
+mule | farm | Four heads breathe in and drag everyone into their mouths. | Run sideways, not straight back.
+skeleton_horse | farm | Calls whole spines down from the sky, 2/3/4 of them. | Watch for the shadow of a hand and keep walking.
+zombie_horse | farm | Bites, shakes and does not let go. | Struggle.
+camel | farm | The craters on its back fire rocks that have eyes, 3/4/6 of them. | Leave the shadows on the ground.
+camel_husk | farm | The worm in its hump shoots out, bites and pulls you in. | Dodge before it bites. Struggle if it did.
+llama | farm | Sprays acid from left to right. | Get close, or run against the sweep.
+trader_llama | farm | Throws what is in its crates: bombs, fire, gas, eggs or rotten meat. | Get away from where it lands.
+strider | farm | Stamps until the ground breaks in waves. | Jump over the wave.
+wolf | wild | Howls for every parasite within 16/24/32 blocks, then leaps. | Knock it over before the howl ends.
+cat | wild | A scorpion tail stings over its own head. Poison and weakness. | Stay more than 5 blocks away.
+ocelot | wild | Spins after you like a top made of blades. | Run until it stops.
+fox | wild | Its buried siblings push their heads out and bite, closer and closer. One gap stays open. | Find the gap in the ring.
+panda | wild | Sucks you in, swallows you whole and spits you out. | Struggle.
+polar_bear | wild | Beats the ground with both fists. Ice breaks out in a line. | Leave the straight line.
+sniffer | wild | Roots stab from below. They follow your smell, even behind walls. | Keep walking.
+armadillo | wild | Rolls up and bounces off the walls back at you. | Fight it in the open.
+turtle | wild | The volcano on its back erupts. | Get out of reach of the fireballs.
+frog | wild | A tongue with claws pulls you into its mouth. | Step aside before the tongue comes out.
+axolotl | wild | Grows new organs and heals. What falls off becomes a larva. | Hurt it faster than it heals.
+tadpole | wild | Nerves shoot out of its eyes and hold on to you. You cannot move. | Stay out of its sight.
+ravager | wild | Runs through everything three times, stamping as it goes. | Lead it into a thick wall.
+bee | wings | Stings that follow you, 3/5/7 of them. | Get behind a wall.
+parrot | wings | Three beaks scream. It pushes you away and makes you dizzy. | Leave the side it faces.
+bat | wings | First it gets dark. Then it swoops from every side and drinks. | Listen, and dodge each swoop.
+spider | wings | Spits webs and leaps on whoever is stuck. | Do not step on the webs.
+cave_spider | wings | The bottles of venom on its back burst all around. | Back off.
+silverfish | wings | Digs in and comes up right under your feet. | Leave the blood stain on the ground.
+endermite | wings | Bites, vanishes and bites again from somewhere else. | Turn towards the sound.
+phantom | wings | Snatches you, climbs and lets go. | Struggle before it is high.
+vex | wings | 3/5/7 swords line up in the air before they fly. | Wait until they fly, then dodge.
+allay | wings | Calls its mother. Pale arms without an end reach down from the sky, ahead of where you walk. | Change direction often.
+cod | water | Sings you closer, then bites. | Swim away before the song ends.
+salmon | water | Shoots through you again and again and leaves larvae behind. | Dodge sideways.
+tropical_fish | water | Stalks with mouths grow into a cage around you, then one comes up in the middle. | Get out before the cage closes.
+pufferfish | water | Swells and sheds its spines in every direction. | Keep your distance.
+squid | water | Its arms pull you in and crush you in a cloud of ink. | Struggle.
+glow_squid | water | Hums a lullaby. Whoever hears it swims into its arms. | Swim the other way.
+dolphin | water | Circles you, then cuts through the middle. | Dodge when it turns in.
+nautilus | water | A whirlpool with a mouth in its middle. | Swim out at an angle.
+zombie_nautilus | water | Rams you on a jet of foul water. Its shell bursts when it stops. | Let it hit a wall.
+guardian | water | A vessel behind its eye bursts and sprays blood from one side to the other. | Dive under it or swim over it.
+elder_guardian | water | The floor under everyone it sees becomes a jaw and closes. | Leave the middle through the gap.
+villager | people | Preaches. Parasites come, and 1/2/3 healthy mobs are infected. | Knock it over before the sermon ends.
+wandering_trader | people | Swaps places with you and leaves you a bomb. | Run the moment you are swapped.
+evoker | people | Hands come out of the ground and hold your legs. | Keep walking.
+vindicator | people | Jumps, and its axe splits the earth in a line. | Step aside.
+pillager | people | A thin line, then the bolt of a huge crossbow. | Leave the line before it fires.
+illusioner | people | Laughs, vanishes and fires from another place. | Look for the dark shadow it leaves.
+witch | people | Her cauldron boils over. Nobody knows what is in the puddles. | Do not stand in them.
+zombie_villager | people | Meat hooks on chains, one for each of you. | Step aside before the swing.
+risen_player | people | A few cuts with the sword, then a leap. With a bow or crossbow it fires without a pause. | Use a shield, or back off when the cuts end.
+zombie | people | Hugs you and coughs in your face. The infection climbs fast. | Struggle at once.
+husk | people | Falls apart into a swarm of sand that blows through you. Nothing hits it. | Run until it is one body again.
+drowned | people | Throws an anchor on a chain and drags you back. | Dodge before the anchor arrives.
+giant | people | Stamps, and the earth shakes in waves. | Jump over the waves.
+skeleton | people | Fires its own ribs into the sky. They come down as rain. | Leave the shadows on the ground.
+stray | people | Breathes snow. The floor turns to ice. | Get behind it. It turns slowly.
+bogged | people | Plants 4/5/7 mushrooms that explode. | Do not walk near the mushrooms.
+parched | people | Calls a sand worm from under your feet, even behind walls. | Keep walking.
+ghast | nether | Weeps acid. | Get under a roof.
+blaze | nether | Breathes in and becomes an explosion of fire. | Get more than 5 blocks away.
+piglin | nether | Its hollow arm fires gold teeth like a shotgun. | Stay more than 9 blocks away.
+piglin_brute | nether | 1/2/3 axes that come back. | Mind the way back.
+zombified_piglin | nether | When one is angry, all within 40 blocks are. | Do not fight near the herd.
+hoglin | nether | Throws you up and keeps you in the air. | Do not let the first blow land.
+zoglin | nether | Rages at everything 3/5/7 times, then it is spent. | Wait until it is spent, then strike.
+wither_skeleton | nether | Cuts the air, and the cuts fly on as blades of soot. | Slip between the blades.
+magma_cube | nether | Jumps high and comes down as breaking lava. | Leave the blood stain on the ground.
+slime | others | Jumps over you and keeps you inside. | Struggle.
+sulfur_cube | others | Lets go of suns of sulphur that leave gas behind. | Walk out of the gas.
+enderman | others | Tears a wound into the air beside you, with teeth and hands, even in your house. Larvae come out of it, and then it does. | Leave the blood stain and be ready.
+shulker | others | 4/6/8 shells follow you while it closes its lid. | Put a wall between you.
+breeze | others | A storm of bones carries you round and round. | Back off before it spins.
+happy_ghast | others | Laughs like a child. Then nerves pull you close enough to see its teeth. | Stay out of its sight, or struggle.
+creaking | others | A forest of roots closes in ring by ring. | Leave when you see the first ring.
+creeper | others | Throws 3/5/7 bags of gunpowder that stick and explode. | Get away from bags that blink.
+iron_golem | others | Picks you up and throws you far away. | Struggle before it throws.
+copper_golem | others | Counts down. Then the faces inside it scream in every direction. | Be 4/5/6 blocks away before it is done counting.
+snow_golem | others | Throws needles of ice without a pause. | Run circles around it.
+warden | others | Dead faces fly out of its mouth and through walls, 1/2/3 times. | Leave the line it faces.
+wither | others | Spins and spits skulls in spirals with 2/3/4 arms. | Walk with the spiral.
+ender_dragon | others | Calls a rain of rocks with eyes down on you. | Leave the shadows on the ground.
+
+# the Hollow: name of the kin, then which of its three
+chrysalis | merged | Three stage 4 bodies melt into one in here. Then it walks out. | Break or burn it open first. You only meet three wounded ones.
+apex_people.5 | merged | Its hymn drags all who hear it to its mouths. Hands come out of the ground. | Keep walking away.
+apex_people.6 | merged | Its heart beats waves of blood. It walks over everything and leaves hives behind. | Jump over the waves. Step aside.
+apex_people.7 | merged | A hand as large as a house comes down three times. It sheds the dead. | Watch the ground. Kill what falls off first.
+apex_beasts.5 | merged | Rolls over everything in a straight line and spits its ribs. | Let it hit obsidian or iron. That stuns it.
+apex_beasts.6 | merged | Gives birth to taken animals, gores all around its front and charges. | Stay 6 blocks away. Kill its young first.
+apex_beasts.7 | merged | Breaks like a wave. Horns and mouths run at you below the ground. | Jump over the wave. Run between the rows.
+apex_wings.5 | merged | Drops on people, wraps itself round them and chews. Feathers fall like rain. | Struggle. Find a roof.
+apex_wings.6 | merged | Drops birds, bees and eggs. Its wings blow everyone away. | Get behind a wall. Use a bow.
+apex_wings.7 | merged | Shuts the sky. Spears fall everywhere. It pulls people up and drops them. | Never stop walking. Keep a water bucket.
+apex_water.5 | merged_too | It calls for help and snaps shut on those who come. It digs below your feet. | Do not help it. Shoot from far away.
+apex_water.6 | merged_too | The shell slams shut and sends out two waves. It spits pearls. | Jump over both waves. Keep moving.
+apex_water.7 | merged_too | Leaps on people, swallows them, and reels them in with harpoons. | Leave the mark on the ground. Stay 9 blocks away.
+apex_nether.5 | merged_too | Breathes fire out of its doors. Skulls hang in the air, then fly at you. | Drink fire resistance. Fire is no help here.
+apex_nether.6 | merged_too | Makes everybody kneel, and spears fall where they are. | Stay 18 blocks away and keep walking.
+apex_nether.7 | merged_too | Erupts, then runs and leaves pools of fire behind. | Drink fire resistance. Do not follow its trail.
+apex_things.5 | merged_too | Opens its door, breathes people in and chews. It throws furniture. | Never stand in front of the door.
+apex_things.6 | merged_too | The bell tolls three waves that leave you sick and weak. Then it swings. | Jump at each stroke. Stay 7 blocks away.
+apex_things.7 | merged_too | Houses rise in two rows and it runs down between them. People come out. | Climb out of the street in time.

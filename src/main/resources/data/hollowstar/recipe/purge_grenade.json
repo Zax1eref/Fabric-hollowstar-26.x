@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "hollowstar:venom_sac",
+    "minecraft:gunpowder",
+    "#minecraft:coals"
+  ],
+  "result": {
+    "id": "hollowstar:purge_grenade",
+    "count": 2
+  },
+  "category": "equipment"
+}

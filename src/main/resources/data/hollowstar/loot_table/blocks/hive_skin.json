@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": "minecraft:tool/can_silk_touch",
+          "name": "hollowstar:hive_skin"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hollowstar:blocks/hive_skin"
+}

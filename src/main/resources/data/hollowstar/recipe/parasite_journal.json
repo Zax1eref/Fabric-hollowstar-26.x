@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "hollowstar:infected_tissue",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "hollowstar:parasite_journal"
+  },
+  "category": "misc"
+}

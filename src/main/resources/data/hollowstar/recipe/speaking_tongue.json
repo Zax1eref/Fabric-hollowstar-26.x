@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "UUU",
+    "UCU",
+    " V "
+  ],
+  "key": {
+    "U": "hollowstar:blue_tongue",
+    "C": "hollowstar:living_clot",
+    "V": "hollowstar:venom_sac"
+  },
+  "result": {
+    "id": "hollowstar:speaking_tongue"
+  },
+  "category": "equipment"
+}

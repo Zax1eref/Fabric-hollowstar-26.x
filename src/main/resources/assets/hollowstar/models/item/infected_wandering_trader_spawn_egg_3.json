@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/wandering_trader_spawn_egg",
+    "layer1": "hollowstar:item/infected_wandering_trader_spawn_egg_3"
+  }
+}

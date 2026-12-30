@@ -1,0 +1,112 @@
+{
+  "variants": {
+    "axis=y,size=0": [
+      {
+        "model": "hollowstar:block/hive_bone_thin",
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_thin_stained",
+        "weight": 2
+      }
+    ],
+    "axis=y,size=1": [
+      {
+        "model": "hollowstar:block/hive_bone",
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_stained",
+        "weight": 2
+      }
+    ],
+    "axis=y,size=2": [
+      {
+        "model": "hollowstar:block/hive_bone_thick",
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_thick_stained",
+        "weight": 2
+      }
+    ],
+    "axis=z,size=0": [
+      {
+        "model": "hollowstar:block/hive_bone_thin",
+        "x": 90,
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_thin_stained",
+        "x": 90,
+        "weight": 2
+      }
+    ],
+    "axis=z,size=1": [
+      {
+        "model": "hollowstar:block/hive_bone",
+        "x": 90,
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_stained",
+        "x": 90,
+        "weight": 2
+      }
+    ],
+    "axis=z,size=2": [
+      {
+        "model": "hollowstar:block/hive_bone_thick",
+        "x": 90,
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_thick_stained",
+        "x": 90,
+        "weight": 2
+      }
+    ],
+    "axis=x,size=0": [
+      {
+        "model": "hollowstar:block/hive_bone_thin",
+        "x": 90,
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_thin_stained",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "axis=x,size=1": [
+      {
+        "model": "hollowstar:block/hive_bone",
+        "x": 90,
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_stained",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "axis=x,size=2": [
+      {
+        "model": "hollowstar:block/hive_bone_thick",
+        "x": 90,
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "hollowstar:block/hive_bone_thick_stained",
+        "x": 90,
+        "y": 90,
+        "weight": 2
+      }
+    ]
+  }
+}

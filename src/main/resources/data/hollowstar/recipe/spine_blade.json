@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " V ",
+    " V ",
+    "TST"
+  ],
+  "key": {
+    "V": "hollowstar:old_vertebra",
+    "T": "hollowstar:infected_tissue",
+    "S": "hollowstar:mutated_bone_sword"
+  },
+  "result": {
+    "id": "hollowstar:spine_blade"
+  },
+  "category": "equipment"
+}

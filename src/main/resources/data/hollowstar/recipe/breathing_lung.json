@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LNL",
+    "LCL"
+  ],
+  "key": {
+    "L": "hollowstar:black_lung",
+    "N": "hollowstar:copper_nerve",
+    "C": "hollowstar:living_clot"
+  },
+  "result": {
+    "id": "hollowstar:breathing_lung"
+  },
+  "category": "equipment"
+}

@@ -1,0 +1,14 @@
+# scene | first | last | times | caption | tick:sound:volume ...
+merge | 0 | 7 | 5 | Three stage 4 bodies that have eaten their fill | 4:step_heavy1:.6 16:step_heavy3:.6
+merge | 8 | 105 | 1 | They become one of the Hollow (shown three times faster) | 0:melt1:1 4:wound1:.7 16:cocoon_beat1:1 30:cocoon_beat2:1 34:struggle1:.7 44:cocoon_beat3:1 50:struggle2:.7 57:cocoon_beat1:1 65:cocoon_beat2:1 72:hatch1:1 76:apex_rise1:1
+walk_people_5 | 0 | 54 | 1 | The Choir. Every one of them was somebody | 4:step_heavy1:.7 16:step_heavy2:.7 28:step_heavy3:.7 40:step_heavy4:.7 10:voice/apex_people/idle1:1
+hymn_people_5 | 0 | 84 | 1 | It sings, and you walk towards it | 6:inhale1:.8 40:hymn1:1
+walk_beasts_5 | 0 | 42 | 1 | The Wheel. A herd that found a way to run forever | 2:step_heavy2:.7 11:step_heavy4:.7 20:step_heavy1:.7 29:step_heavy3:.7 5:voice/apex_beasts/idle1:1
+roll_over_beasts_5 | 0 | 42 | 1 | It rolls through whatever is in the way | 6:voice/apex_beasts/idle2:.8 30:herd1:1 34:rock_break1:.7
+gust_wings_6 | 0 | 64 | 1 | The Nest. There is something in every egg | 4:voice/apex_wings/idle1:.8 24:wings1:1 36:wings2:1 48:wings3:1
+walk_water_7 | 0 | 62 | 1 | The Walking Sea. It brought the sea along | 6:step_giant1:.9 32:step_giant2:.9 58:step_giant3:.9 14:voice/apex_water/idle1:1
+kneel_nether_6 | 0 | 78 | 1 | The Burning King. It kneels, and so do you | 6:voice/apex_nether/idle1:.8 32:sermon1:1 58:slam1:1
+toll_things_6 | 0 | 62 | 1 | The Belfry. The bell is somebody | 8:voice/apex_things/idle1:.7 32:toll1:1 54:toll2:1
+walk_things_7 | 0 | 66 | 1 | The Village. The houses walk, and somebody is home | 6:step_giant1:.9 34:step_giant2:.9 62:step_giant3:.9 12:voice/apex_things/idle2:1 50:timber1:.6
+breaker_beasts_7 | 0 | 62 | 1 | The Tide of Beasts. It comes down on everything | 6:voice/apex_beasts/cry1:1 40:slam2:1 42:slam3:1 46:rock_break2:.7 50:rock_break3:.7
+fall_people_7 | 0 | 70 | 1 | When a Giant dies, what it was made of falls apart | 5:voice/apex_people/death1:1 16:tear1:.8 26:splat1:.8 34:splat2:.8 42:slam1:1

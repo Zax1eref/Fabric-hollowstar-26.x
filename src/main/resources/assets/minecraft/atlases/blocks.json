@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "type": "hollowstar:infected",
+      "prefixes": [
+        "block/",
+        "entity/conduit/",
+        "entity/bell/",
+        "entity/enchantment/"
+      ]
+    }
+  ]
+}

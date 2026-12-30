@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MTM",
+    " B ",
+    " B "
+  ],
+  "key": {
+    "M": "hollowstar:iron_molar",
+    "T": "hollowstar:milk_teeth",
+    "B": "hollowstar:mutated_bone"
+  },
+  "result": {
+    "id": "hollowstar:gnawer"
+  },
+  "category": "equipment"
+}

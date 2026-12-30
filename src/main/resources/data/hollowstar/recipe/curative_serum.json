@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "hollowstar:sampling_syringe",
+    "hollowstar:venom_sac",
+    "minecraft:golden_carrot"
+  ],
+  "result": {
+    "id": "hollowstar:curative_serum"
+  },
+  "category": "misc"
+}

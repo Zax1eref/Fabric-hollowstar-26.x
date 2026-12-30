@@ -1,0 +1,16 @@
+# scene | first | last | times | caption | tick:sound:volume ...
+falls | 0 | 150 | 1 | It has been looking at you since the first day | 8:mind_fall:1 146:mind_land:1
+falls | 151 | 229 | 1 | The Xenyx | 10:voice/hive_mind/idle1:1
+every_hand | 0 | 88 | 1 | Six arms, one for each kin. These were people | 8:voice/hive_mind/cry1:.8 30:limb1:1 50:limb2:1 70:limb1:1 36:whisper1:.6 58:whisper4:.6
+herd_without_end | 0 | 98 | 1 | These were beasts. The herd runs below the ground | 32:herd1:1 38:erupt1:.7 50:erupt2:.7 62:erupt3:.7 74:erupt4:.7
+black_wind | 0 | 80 | 1 | These had wings | 28:wings1:1 46:wings2:1 64:wings3:1
+undertow | 0 | 100 | 1 | These lived in the sea. It goes out, and takes you along | 32:whale1:1 46:erupt2:.6 67:erupt3:.6 88:erupt1:.6
+burning_sky | 0 | 92 | 1 | These burned. Now the sky does | 30:furnace1:1 40:fire1:.8 55:fire2:.8 70:fire3:.8 85:fire1:.7
+swing_the_house | 0 | 80 | 1 | These were homes | 32:chain1:1 54:slam1:1 54:timber1:1 60:timber2:.6 72:timber3:.6
+tear_people | 0 | 104 | 1 | Strike the side whose arm you want gone | 8:star_scream1:1 10:tear1:1 40:voice/hive_mind/hurt1:.9
+last_word | 0 | 96 | 1 | Without arms it still has its voice | 32:star_scream2:1 52:wail1:1 72:wail1:.9 40:spear1:.7 56:spear1:.7 72:spear1:.7 88:spear1:.7
+# every picture of this one is two ticks long
+dies | 0 | 56 | 2 | Without arms, it wants to go home | 17:voice/hive_mind/death1:1 17:mind_end:.8 78:snap1:1 85:snap2:1 90:tear2:1
+dies | 57 | 127 | 2 | The dead it is made of let go of it, and it looks for you | 1:mind_land:1 29:bone_hit1:.7 74:bone_hit2:.7 119:bone_hit3:.7 110:bone_hit2:.7 47:bone_hit3:.7 92:bone_hit4:.7
+dies | 128 | 158 | 2 | The eye gives way | 1:mind_bursts:1
+dies | 159 | 214 | 2 | And swallows itself | 0:mind_swallows:1 70:slam1:1

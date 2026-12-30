@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TAT",
+    "HCH",
+    "TAT"
+  ],
+  "key": {
+    "T": "hollowstar:infected_tissue",
+    "A": "hollowstar:apex_core",
+    "H": "hollowstar:hive_core",
+    "C": "hollowstar:alien_metal_ingot"
+  },
+  "result": {
+    "id": "hollowstar:hive_lure"
+  },
+  "category": "misc"
+}

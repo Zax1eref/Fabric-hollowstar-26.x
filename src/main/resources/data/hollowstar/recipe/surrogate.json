@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GSG",
+    "GDG",
+    "GTG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "S": "hollowstar:suppressant",
+    "D": "hollowstar:unborn_diamond",
+    "T": "hollowstar:infected_tissue"
+  },
+  "result": {
+    "id": "hollowstar:surrogate"
+  },
+  "category": "equipment"
+}

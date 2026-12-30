@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "hollowstar-test",
+  "version": "1.0.0",
+  "name": "Hollow Star screenshots",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "net.anas.hollowstar.test.ItemShowcaseTest",
+      "net.anas.hollowstar.test.MobShowcaseTest",
+      "net.anas.hollowstar.test.InfectionTest",
+      "net.anas.hollowstar.test.VexTest",
+      "net.anas.hollowstar.test.EggTest",
+      "net.anas.hollowstar.test.MeteorTest",
+      "net.anas.hollowstar.test.PhaseTest",
+      "net.anas.hollowstar.test.HiveTest",
+      "net.anas.hollowstar.test.ApexTest",
+      "net.anas.hollowstar.test.BroodTest",
+      "net.anas.hollowstar.test.MindTest",
+      "net.anas.hollowstar.test.JournalTest",
+      "net.anas.hollowstar.test.PlayerInfectionTest",
+      "net.anas.hollowstar.test.LootTest",
+      "net.anas.hollowstar.test.MoveTest",
+      "net.anas.hollowstar.test.SoundTest",
+      "net.anas.hollowstar.test.MotionTest",
+      "net.anas.hollowstar.test.SmoothTest",
+      "net.anas.hollowstar.test.ViewTest",
+      "net.anas.hollowstar.test.BlockLookTest",
+      "net.anas.hollowstar.test.PlantLookTest",
+      "net.anas.hollowstar.test.CreepTest",
+      "net.anas.hollowstar.test.HarvestTest",
+      "net.anas.hollowstar.test.SkeletonDump",
+      "net.anas.hollowstar.client.LooseParts"
+    ]
+  }
+}

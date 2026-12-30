@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IEI",
+    "RGR",
+    "IMI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "E": "hollowstar:infected_tissue",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass_pane",
+    "M": "hollowstar:meteorite_shard"
+  },
+  "result": {
+    "id": "hollowstar:infection_scanner"
+  },
+  "category": "equipment"
+}

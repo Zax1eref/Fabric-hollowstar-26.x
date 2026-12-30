@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  N",
+    " N ",
+    "BN "
+  ],
+  "key": {
+    "N": "hollowstar:copper_nerve",
+    "B": "hollowstar:mutated_bone"
+  },
+  "result": {
+    "id": "hollowstar:nerve_lash"
+  },
+  "category": "equipment"
+}

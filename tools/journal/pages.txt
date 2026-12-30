@@ -1,0 +1,54 @@
+# chapter | key | icon | title | text
+# world: the notes of each phase. The title is the name of the phase, which already exists.
+world | visitor |  |  | There is a black speck in the northern sky. It does not move with the other stars.
+world | incubation |  |  | Larvae go hunting on their own at night. Close the door before you sleep.
+world | outbreak |  |  | They hunt in groups now. Some lie down in the woods and become a hive.
+world | packs |  |  | They hunt by day as well. Sunlight no longer burns them.
+world | fallen_villages |  |  | They raid villages in waves. No wooden door holds them.
+world | mass_mutation |  |  | Fresh hosts begin at stage 2. Three old ones can melt into something that was never a mob.
+world | blood_sky |  |  | Meteors fall like rain, and the flying ones come along with the packs.
+world | hive_lords |  |  | The eye in the sky has opened. The packs follow you into the Nether.
+world | cataclysm |  |  | They have reached the End. Even the Wither can be taken. Something as tall as a hill is walking.
+world | doomsday |  |  | There is no more day. It knows where you are.
+
+hives | meteor | hollowstar:meteorite_rock | Meteors | They come down 56 to 112 blocks away from people. Look for tall smoke. There are eggs and larvae in the crater. Get there early: once every egg is gone, that outbreak is over.
+hives | eggs | hollowstar:parasite_egg | Eggs | Burn them and nothing comes out. Break a ripe one by hand and a larva slips free. They do not notice those who sneak.
+hives | born | hollowstar:hive_flesh | Hives | A heart lies in the middle of the flesh and beats every 3 seconds. With each beat the flesh eats more ground. Whatever dies on it feeds it. It has 4 ages.
+hives | knots | hollowstar:hive_knot | Blood knots | As long as one knot is left, the heart hardly feels anything. Cut them all first. Each time one bursts, the heart screams for help.
+hives | heart | hollowstar:hive_core | Killing the heart | It cannot walk, but it sees you. Roots come up where you stand, and its ribs snap shut on those who come too close. Fire hurts it most. When it dies the whole hive withers, and the world gains a day.
+hives | find | hollowstar:infection_scanner | Finding hives | The scanner tells the way to any hive within 200 blocks. Use it on the heart to see its age and how many knots are left.
+hives | ground | minecraft:grass_block | The ground | It leaks out of craters and hives and creeps from block to block. It never stops on its own: 4 blocks a day at first, 100 at the end. On ground that is wholly rotten an infection no longer heals, and animals fall ill.
+hives | clean | minecraft:campfire | Cleaning the ground | Dig it up or burn it. The flamethrower burns only what grows in a block, so your house stays. Nothing takes hold within 3 blocks of a burning campfire. When a heart dies, the land around it gets well.
+hives | plants | minecraft:sunflower | What still grows | Do not pick flowers out there. Grass turns to hair, trees grow ribs and eyes, and the wheat has teeth. Everything you break or pick there brings some of it home.
+hives | food | minecraft:carrot | Food | If it looks back at you, do not eat it. It fills you, but it brings the infection past every mask, and each kind does something worse on top. It ruins food in chests on rotten ground and food that lies there. Bread made of it is no better. Raw food that goes through a fire comes out clean.
+hives | ores | hollowstar:golden_eye | Ores | Rock that is taken has no iron in it any more, it has teeth. Coal coughs, gold looks at you, and something sleeps in the diamonds. A furnace turns every piece back into what it was. Or leave it alive and build with it.
+
+body | how | hollowstar:infected_tissue | How it gets in | Every hit brings 4% or more, and higher stages bring more. A larva that bites may crawl inside. Below 10% the body wins on its own. Above that it grows by itself.
+body | signs | hollowstar:venom_sac | Symptoms | 10% purple veins. 25% blurred sight and a cough. 50% weak and hungry. 75% slow, and there are whispers. 90% bleeding. 100% death.
+body | rise | minecraft:totem_of_undying | After death | Die of it, or be killed by one of them while more than half taken, and the body gets up with everything you own. Kill it to get your things back.
+body | suppressant | hollowstar:suppressant |  | It grows 5 times slower and the symptoms are one step milder, for 5 minutes. It buys time.
+body | serum | hollowstar:curative_serum |  | Clears the infection. Works on friends, and on animals that have not turned yet.
+body | vaccine | hollowstar:vaccine |  | Keeps new infections out for 10 minutes. It does not cure what is already inside.
+body | mask | hollowstar:infection_mask |  | The mask keeps out half of it, and every piece of chitin armor another 10%.
+
+tools | stages | hollowstar:chitin_plate | How they grow | They kill and eat until they are full, spend 10 seconds in a cocoon and come out worse. In the cocoon they take half as much again. Stage 3 breaks wood and glass, stage 4 breaks stone.
+tools | merged | hollowstar:apex_core | The Hollow | Three full stage 4 bodies of one kind melt into one of the Hollow, and nobody is left in it. Break the skin in time and only the three come out. It gets used to a weapon, and its wounds close while it fights. Burn it.
+tools | lure | hollowstar:hive_lure | | A call made of the hearts of hives. Use it under the open sky once three bodies can melt into one, and the star itself comes down. Bring everything you have. Without it, the star comes on its own when the last day has begun.
+tools | mind_heart | hollowstar:hive_mind_heart | | It still beats. While you hold it nothing that belonged to the star touches you, and you do not fall ill. Use it, and the beat throws everything around you off its feet. Sneak and use it, and you give it back to the sky.
+tools | pure | hollowstar:hugger_spawn_egg | The small Hollow | These never had a host. They fall with the meteors, are born in hives and walk with the packs. They do not grow and do not melt together, but the later it is, the stronger they arrive.
+tools | carcass | minecraft:flint_and_steel | Burn the dead | What is left lying around feeds them. Burn it with flint and steel, or cut it open first.
+tools | scanner | hollowstar:infection_scanner |  | Use it in the air to check yourself, or on a creature to check it. What it finds is written into this book.
+tools | syringe | hollowstar:empty_syringe |  | Takes a sample from a parasite or its carcass. Serum is made from it, and this book learns from it.
+tools | knife | hollowstar:dissection_knife |  | Those killed with it give more. Use it on a carcass to cut out what is left.
+tools | flamethrower | hollowstar:flamethrower |  | Hold to spray fire at parasites, carcasses and hives. One tank lasts 20 seconds.
+tools | grenade | hollowstar:purge_grenade |  | Leaves a cloud of fire for 6 seconds. Larvae die, the hive burns, and those that have not turned are cured.
+tools | alien | hollowstar:alien_metal_ingot |  | Metal from the meteors, for the axe and the flamethrower. It never warms up, even if you hold it all night.
+tools | gnawer | hollowstar:gnawer |  | A pickaxe with teeth of its own. It is always hungry, and infected blocks make its teeth grow back.
+tools | nerve_lash | hollowstar:nerve_lash |  | Hit one of them while it gathers for its move, and it forgets what it was going to do. The whip needs 3 seconds of rest after that.
+tools | spine_blade | hollowstar:spine_blade |  | Made of bones that are older than the world above them. They burn where it cuts, and a part of what it drinks is yours.
+tools | watching_eye | hollowstar:watching_eye |  | Keep it with you. As long as it sleeps, you can sleep. When it opens, look where it looks.
+tools | breathing_lung | hollowstar:breathing_lung |  | It breathes for you under water. Better not to think about whose it was.
+tools | speaking_tongue | hollowstar:speaking_tongue |  | It tells them that you are one of them. They walk past you then. Do not strike while it speaks, or they know.
+tools | second_heart | hollowstar:second_heart |  | When yours gives up, this one goes on for both. It takes what you have eaten, and it needs a minute afterwards.
+tools | surrogate | hollowstar:surrogate |  | It falls ill instead of you. Keep an eye on how full it is, because one day it gives birth. The diamond is still good after that.
+tools | bitter_gall | hollowstar:bitter_gall |  | One swallow, and you bring up a fifth of what is in you. And your dinner.

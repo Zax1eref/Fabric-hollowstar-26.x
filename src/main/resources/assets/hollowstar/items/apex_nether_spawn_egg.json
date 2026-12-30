@@ -1,0 +1,33 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "hollowstar:item/apex_nether_spawn_egg_5"
+    },
+    "entries": [
+      {
+        "threshold": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "hollowstar:item/apex_nether_spawn_egg_5"
+        }
+      },
+      {
+        "threshold": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "hollowstar:item/apex_nether_spawn_egg_6"
+        }
+      },
+      {
+        "threshold": 7,
+        "model": {
+          "type": "minecraft:model",
+          "model": "hollowstar:item/apex_nether_spawn_egg_7"
+        }
+      }
+    ]
+  }
+}
