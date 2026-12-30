@@ -514,6 +514,7 @@ def flamethrower():
     d = small(40, gui=(12, 118, 0), fit=1.0)
     d['fixed'].update(rotation=[0, 90, 0], scale=[.42] * 3)
     d['on_shelf'].update(rotation=[0, 90, 0], scale=[.42] * 3)
+    d['ground'] = {'rotation': [0, 180, 0], 'translation': [0, 3, 4], 'scale': [.4] * 3}  # villagers hold it like something that lies there
     d['thirdperson_righthand'] = {'rotation': [90, 0, 0], 'translation': [0, 4.4, 2.6], 'scale': [.42] * 3}
     d['firstperson_righthand'] = {'rotation': [0, 3, 0], 'translation': [.8, 3.0, -.6], 'scale': [.4] * 3}
     return s, d

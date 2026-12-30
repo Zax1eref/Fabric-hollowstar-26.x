@@ -61,6 +61,9 @@ final class Flames {
                 continue;
             }
             if (other instanceof LivingEntity victim) {
+                if (!(user instanceof Player) && !Infection.isParasite(victim)) {
+                    continue; // villagers look out for each other
+                }
                 if (victim.hurtServer(level, fire, Infection.isParasite(victim) ? HURTS_PARASITES : HURTS) || !victim.fireImmune()) {
                     victim.igniteForSeconds(5);
                 }
@@ -93,7 +96,7 @@ final class Flames {
 
     private static void touch(ServerLevel level, LivingEntity user, BlockHitResult hit, RandomSource random) {
         BlockPos pos = hit.getBlockPos();
-        if (!(user instanceof Player player) || !level.mayInteract(player, pos) || !player.mayBuild()) {
+        if (user instanceof Player player && (!level.mayInteract(player, pos) || !player.mayBuild())) {
             return;
         }
         if (!level.getFluidState(pos).isEmpty()) {
@@ -110,7 +113,7 @@ final class Flames {
             CLEANING.put(user, level.getGameTime());
             return;
         }
-        if (level.getGameTime() - CLEANING.getOrDefault(user, -2L * CAREFUL) < CAREFUL) {
+        if (!(user instanceof Player) || level.getGameTime() - CLEANING.getOrDefault(user, -2L * CAREFUL) < CAREFUL) {
             return;
         }
         BlockPos beside = pos.relative(hit.getDirection());

@@ -1346,6 +1346,7 @@ def enderman4():
     # the place between places has a doorkeeper
     m.neck(b, [(0, -8, 2), (0, -22, 8), (0, -42, 7), (0, -58, -2)], 8, 5, void(), 12)
     portal(m, b, (0, -27, -9), 15, 4, 16, eyes_=4, turn=.02)
+    limb(b, 'stem', [(0, -27, 9), (0, -27, -9)], [5], void())  # what holds it, behind it
     for i in range(5):
         for x in SIDES:
             y = -50 + 9 * i

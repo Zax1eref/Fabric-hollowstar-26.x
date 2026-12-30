@@ -45,6 +45,9 @@ public final class ModAttachments {
     public static final AttachmentType<Float> PLAYER_INFECTION = AttachmentRegistry.create(HollowStar.id("player_infection"), b -> b
             .persistent(Codec.FLOAT).syncWith(ByteBufCodecs.FLOAT, AttachmentSyncPredicate.all()));
 
+    /** What a cleric has left of the serum. See {@link net.anas.hollowstar.outbreak.Watch}. */
+    public static final AttachmentType<Integer> SERUM = AttachmentRegistry.create(HollowStar.id("serum"), b -> b.persistent(Codec.INT));
+
     /** The body of this dead player got up. They are told about it when they come back. */
     public static final AttachmentType<Boolean> ROSE = AttachmentRegistry.create(HollowStar.id("rose"), b -> b.persistent(Codec.BOOL));
 

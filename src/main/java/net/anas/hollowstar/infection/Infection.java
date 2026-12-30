@@ -22,6 +22,7 @@ import net.anas.hollowstar.outbreak.March;
 import net.anas.hollowstar.outbreak.Outbreak;
 import net.anas.hollowstar.outbreak.Pace;
 import net.anas.hollowstar.outbreak.Phase;
+import net.anas.hollowstar.outbreak.Watch;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -37,6 +38,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntitySpawnRequest;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -51,6 +54,7 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -265,6 +269,19 @@ public final class Infection {
         return cured;
     }
 
+    /** Whether a serum still helps: something is growing in it, or digging in. */
+    public static boolean isSick(Mob host) {
+        return isTurning(host) || host.getPassengers().stream().anyMatch(Infection::isLarva);
+    }
+
+    /** What a dose of serum does. */
+    public static void treat(Mob host) {
+        cure(host);
+        host.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
+        particles(host, ModParticles.SHADE, 16);
+        sound(host, ModSounds.CURED, 1);
+    }
+
     /** The larva takes over. Returns the parasite, which may be a different entity than the host. */
     public static Mob turn(Mob host, int stage) {
         boolean stays = host.isPersistenceRequired() || !host.removeWhenFarAway(Double.MAX_VALUE);
@@ -450,6 +467,9 @@ public final class Infection {
     public static void tick(Mob mob) {
         if (!(mob.level() instanceof ServerLevel level) || !mob.isAlive()) {
             return;
+        }
+        if (mob instanceof Villager villager) {
+            Watch.tick(level, villager);
         }
         if (Descent.isOver(level)) {
             if (isTurning(mob)) {

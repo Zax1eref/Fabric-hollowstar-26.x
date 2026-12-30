@@ -2,6 +2,15 @@
 
 A cosmic horror mod about parasites from outer space, for Fabric on Minecraft 26.3.
 
+## v0.24.0: villages fight back
+
+- Whoever in a village sees a parasite first runs to the bell and rings it. Everybody who hears it runs into a house and stays there until the last parasite within 32 blocks is gone.
+- One villager in four takes out a flamethrower instead. They burn parasites, and infected ground within 12 blocks of them. Their fire hurts nobody else and sets nothing alight. When there is nothing left to burn, they put it away. You cannot get it from them.
+- A cleric runs to villagers and wandering traders that a larva got into and heals them before they turn. A cleric has 3 doses of serum. Use a curative serum on a healthy cleric to give them one more.
+- A village without a bell has no alarm, so it has guards only for infected ground. Put up a bell.
+- A taken magma cube hops as often as a slime, three times as fast as before.
+- Parts of the mule, enderman, glow squid, tropical fish and endermite that came loose in stage 4 hold on to the body.
+
 ## v0.23.0: run
 
 - Whatever is taken runs as soon as it hunts, about 5.3 blocks per second. Somebody who walks is caught, somebody who sprints just gets away. It leans forward and throws its arms, and what has four legs gallops. Until it has found somebody it walks as before.
@@ -533,6 +542,7 @@ Stage 4 is the last stage of a taken body. Phase 10 ends when the Xenyx is kille
 - From phase 5 on, when you are near a village with at least 3 villagers. About every 2 days at first, later every day.
 - There is a warning 15 seconds before, then 3 waves come. In phase 7 there are 4 waves, in phase 9 there are 5.
 - Kill every wave to become Hero of the Village.
+- Since v0.24.0 the villagers help: they ring the bell, hide, burn what comes near and heal each other.
 
 ### Commands to try it (cheats must be on)
 

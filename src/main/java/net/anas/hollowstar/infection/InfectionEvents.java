@@ -21,6 +21,7 @@ import net.anas.hollowstar.item.ScannerItem;
 import net.anas.hollowstar.journal.Learning;
 import net.anas.hollowstar.moves.Moves;
 import net.anas.hollowstar.outbreak.Outbreak;
+import net.anas.hollowstar.outbreak.Watch;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -39,13 +40,13 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -229,15 +230,20 @@ public final class InfectionEvents {
         if (!serum) {
             return InteractionResult.PASS;
         }
-        boolean sick = Infection.isTurning(mob) || mob.getPassengers().stream().anyMatch(Infection::isLarva);
-        if (!sick) {
-            return InteractionResult.PASS;
+        if (!Infection.isSick(mob)) {
+            if (!(mob instanceof Villager healer) || !Watch.isHealer(healer)) {
+                return InteractionResult.PASS;
+            }
+            if (player.level() instanceof ServerLevel level) { // for the others in the village
+                healer.setAttached(ModAttachments.SERUM, Watch.serum(healer) + 1);
+                level.broadcastEntityEvent(healer, EntityEvent.VILLAGER_HAPPY);
+                player.sendOverlayMessage(Component.translatable("message.hollowstar.stocked", healer.getDisplayName(), Watch.serum(healer)));
+                useUp(player, item);
+            }
+            return InteractionResult.SUCCESS;
         }
         if (!player.level().isClientSide()) {
-            Infection.cure(mob);
-            mob.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
-            Infection.particles(mob, ModParticles.SHADE, 16);
-            Infection.sound(mob, ModSounds.CURED, 1);
+            Infection.treat(mob);
             useUp(player, item);
         }
         return InteractionResult.SUCCESS;

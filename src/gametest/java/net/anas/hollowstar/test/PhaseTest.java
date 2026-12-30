@@ -2,6 +2,7 @@ package net.anas.hollowstar.test;
 
 import net.anas.hollowstar.apex.Apex;
 import net.anas.hollowstar.ModEntities;
+import net.anas.hollowstar.ModItems;
 import net.anas.hollowstar.client.HollowStarSky;
 import net.anas.hollowstar.infection.Infection;
 import net.anas.hollowstar.infection.ModAttachments;
@@ -11,6 +12,9 @@ import net.anas.hollowstar.outbreak.Outbreak;
 import net.anas.hollowstar.outbreak.Phase;
 import net.anas.hollowstar.outbreak.Shower;
 import net.anas.hollowstar.outbreak.Siege;
+import net.anas.hollowstar.outbreak.Watch;
+import net.anas.hollowstar.taint.Taint;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -23,6 +27,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -30,7 +35,13 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -79,7 +90,7 @@ public class PhaseTest implements FabricClientGameTest {
 
     private static void rules(ClientGameTestContext context, String only) {
         TestWorldSave save;
-        try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(ui -> ui.setGenerateStructures("phase-siege".equals(only) || "phase-scenes".equals(only))).create()) {
+        try (TestSingleplayerContext world = context.worldBuilder().adjustSettings(ui -> ui.setGenerateStructures("phase-siege".equals(only) || "phase-watch".equals(only) || "phase-scenes".equals(only))).create()) {
             world.getConnection().waitForChunksRender();
             for (String command : List.of("gamerule spawn_mobs false", "gamerule advance_time false", "gamerule advance_weather false", "gamerule hollowstar:meteors false",
                     "gamerule random_tick_speed 0", "difficulty hard", "time set 6000", "kill @e[type=!player]")) {
@@ -103,6 +114,9 @@ public class PhaseTest implements FabricClientGameTest {
             }
             if (runs(only, "phase-siege")) {
                 siege(context, world);
+            }
+            if ("phase-watch".equals(only)) {
+                watch(context, world);
             }
             if ("phase-scenes".equals(only)) {
                 scenes(context, world);
@@ -588,6 +602,112 @@ public class PhaseTest implements FabricClientGameTest {
                 });
             }
         }
+    }
+
+    /** Whoever sees them rings the bell, the others hide, some burn what came and the ground below it, and a cleric heals. */
+    private static void watch(ClientGameTestContext context, TestSingleplayerContext world) {
+        BlockPos[] at = new BlockPos[2];
+        onLevel(world, level -> at[0] = level.findNearestMapStructure(StructureTags.VILLAGE, BlockPos.ZERO, 100, false).atY(FLAT));
+        world.getServer().runCommand("tp @p " + at[0].getX() + " " + (FLAT + 20) + " " + (at[0].getZ() + 20) + " 180 40");
+        world.getServer().runCommand("gamerule hollowstar:outbreak_speed 0");
+        onLevel(world, level -> {
+            player(level).setGameMode(GameType.SPECTATOR);
+            Outbreak.set(level.getServer(), Phase.OUTBREAK);
+        });
+        context.waitTicks(200);
+        List<Villager> people = new ArrayList<>();
+        onLevel(world, level -> {
+            at[1] = level.getPoiManager().findClosest(type -> type.is(PoiTypes.MEETING), at[0], 80, PoiManager.Occupancy.ANY).orElseThrow();
+            level.getEntitiesOfClass(Mob.class, new AABB(at[1]).inflate(100)).forEach(Entity::discard);
+            for (int i = 0; i < 12; i++) {
+                people.add((Villager) spawn(level, EntityTypes.VILLAGER, level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at[1].offset(i % 4 * 3 - 5, 0, i / 4 * 4 + 3))));
+            }
+            Villager cleric = people.getFirst();
+            cleric.setVillagerData(cleric.getVillagerData().withProfession(level.registryAccess(), VillagerProfession.CLERIC));
+            cleric.setVillagerXp(10);
+        });
+        context.waitTicks(60);
+        onLevel(world, level -> {
+            check(people.stream().noneMatch(Watch::isGuard), "somebody stands guard for nothing");
+            for (int i = 0; i < 3; i++) {
+                Infection.turn(spawn(level, EntityTypes.COW, level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at[1].offset(28, 0, 3 * i))), 2);
+            }
+        });
+        boolean rung = until(context, world, 400, level -> people.stream().filter(one -> one.getBrain().hasMemoryValue(MemoryModuleType.HEARD_BELL_TIME)).count() >= 8);
+        onLevel(world, level -> System.out.println("[watch] rung " + rung + " with the first one " + parasites(level, at[1]).stream().mapToDouble(one -> Math.sqrt(one.blockPosition().distSqr(at[1]))).min() + " blocks from the bell"));
+        check(rung, "nobody rings the bell");
+        check(until(context, world, 60, level -> people.stream().filter(Watch::isGuard).count() == 3), "of twelve people " + people.stream().filter(Watch::isGuard).count() + " stand guard");
+        boolean fire = until(context, world, 300, level -> people.stream().anyMatch(one -> Watch.isGuard(one) && one.isUsingItem()));
+        check(fire, "no guard burns anything");
+        people.stream().filter(Villager::isUsingItem).findFirst().ifPresent(guard -> look(world, guard, 3, 4));
+        for (int i = 0; i < 6; i++) {
+            context.waitTicks(3);
+            shot(context, "watch_fire_" + i);
+        }
+        int[] inside = new int[2];
+        for (int i = 0; i < 40; i++) {
+            context.waitTicks(5);
+            onLevel(world, level -> {
+                inside[0] = Math.max(inside[0], (int) people.stream().filter(one -> !Watch.isGuard(one) && one.isAlive() && !level.canSeeSky(one.blockPosition())).count());
+                inside[1] = Math.max(inside[1], (int) people.stream().filter(one -> !Watch.isGuard(one) && one.isAlive() && one.getBrain().hasMemoryValue(MemoryModuleType.HIDING_PLACE)).count());
+            });
+        }
+        onLevel(world, level -> System.out.println("[watch] " + inside[1] + " on their way to a house, " + inside[0] + " under a roof, " + parasites(level, at[1]).size() + " parasites left, " + people.stream().filter(one -> healthy(one)).count() + " people healthy"));
+        check(inside[1] >= 7 && inside[0] >= 3, "only " + inside[1] + " run to a house and " + inside[0] + " get there"); // the guards are often faster
+        check(until(context, world, 1200, level -> parasites(level, at[1]).isEmpty()), "the guards do not get rid of three cows");
+        onLevel(world, level -> System.out.println("[watch] the end: " + people.stream().filter(one -> healthy(one)).count() + " people healthy, serum " + Watch.serum(people.getFirst())));
+
+        onLevel(world, level -> { // one of them falls ill
+            people.removeIf(one -> !healthy(one));
+            people.getFirst().removeAttached(ModAttachments.SERUM);
+            people.get(1).snapTo(people.getFirst().position().add(9, 0, 0));
+            Infection.infect(people.get(1));
+        });
+        Villager cleric = people.getFirst();
+        check(Watch.isHealer(cleric), "the cleric is gone");
+        look(world, cleric, 2, 3);
+        context.waitTicks(25);
+        shot(context, "watch_cleric");
+        check(until(context, world, 340, level -> !Infection.isTurning(people.get(1)) && people.get(1).isAlive() && Watch.serum(cleric) == Watch.SERUM - 1), "the cleric does not heal: " + people.get(1) + ", serum " + Watch.serum(cleric));
+        onLevel(world, level -> {
+            ServerPlayer player = player(level);
+            player.setGameMode(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CURATIVE_SERUM, 2));
+            UseEntityCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, cleric, null);
+            check(Watch.serum(cleric) == Watch.SERUM && player.getMainHandItem().getCount() == 1, "the cleric took no serum: " + Watch.serum(cleric) + " and " + player.getMainHandItem());
+            player.setGameMode(GameType.SPECTATOR);
+            at[0] = BlockPos.betweenClosedStream(at[1].atY(FLAT - 1).offset(-24, 0, -24), at[1].atY(FLAT - 1).offset(24, 0, 24)).map(BlockPos::immutable).filter(ground -> BlockPos.betweenClosedStream(ground.offset(-3, 0, -3), ground.offset(3, 0, 3))
+                    .allMatch(pos -> level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) == FLAT)).findFirst().orElseThrow();
+            BlockPos.betweenClosed(at[0].offset(-2, 0, -2), at[0].offset(2, 0, 2)).forEach(pos -> Taint.set(level, pos, 1));
+            people.subList(1, 4).forEach(one -> one.snapTo(at[0].getX() + 6, FLAT, at[0].getZ() + 0.5));
+        });
+        check(until(context, world, 200, level -> people.stream().anyMatch(one -> Watch.isGuard(one) && one.isUsingItem())), "nobody burns the ground");
+        people.stream().filter(Watch::isGuard).findFirst().ifPresent(guard -> look(world, guard, 3, 3));
+        for (int i = 0; i < 4; i++) {
+            context.waitTicks(4);
+            shot(context, "watch_burns_" + i);
+        }
+        boolean clean = until(context, world, 1600, level -> BlockPos.betweenClosedStream(at[0].offset(-2, 0, -2), at[0].offset(2, 0, 2)).noneMatch(pos -> Taint.stage(level, pos) > 0));
+        onLevel(world, level -> System.out.println("[watch] infected ground left: " + BlockPos.betweenClosedStream(at[0].offset(-9, -3, -9), at[0].offset(9, 3, 9)).filter(pos -> Taint.stage(level, pos) > 0)
+                .map(pos -> pos.toShortString() + " " + Taint.stage(level, pos)).toList() + ", guards " + people.stream().filter(Watch::isGuard).map(Entity::blockPosition).toList()));
+        check(clean, "infected ground stays in the village");
+        people.stream().filter(Watch::isGuard).findFirst().ifPresent(guard -> look(world, guard, 2, 4));
+        context.waitTicks(20);
+        shot(context, "watch_clean");
+        check(until(context, world, 2400, level -> people.stream().noneMatch(Watch::isGuard)), "they never put the flamethrowers away");
+        onLevel(world, PhaseTest::clear);
+    }
+
+    private static boolean healthy(Villager one) {
+        return one.isAlive() && !Infection.isParasite(one) && !Infection.isTurning(one);
+    }
+
+    private static List<Mob> parasites(ServerLevel level, BlockPos around) {
+        return level.getEntitiesOfClass(Mob.class, new AABB(around).inflate(90), one -> one.isAlive() && Infection.isParasite(one));
+    }
+
+    private static void look(TestSingleplayerContext world, Entity at, int side, int before) {
+        world.getServer().runCommand("execute at " + at.getUUID() + " run tp @p ^" + side + " ^1.5 ^" + before + " facing entity " + at.getUUID() + " eyes");
     }
 
     /** A village under the star, seen by somebody who stands in its street. */

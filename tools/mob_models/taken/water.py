@@ -223,8 +223,8 @@ def coral(b, at, d, length, w, k=0, twigs=3, phase=0):
     side = unit(np.cross(d, V(.3, .2, 1)))
     back = np.cross(d, side)
     P = [at, at + d * length * .5 + side * length * .06, at + d * length]
-    limb(b, 'coral', P, [w, w * .75], skin, sway=2, phase=phase)
-    top = b.child('polyp', P[-1], aim(d))
+    tip = limb(b, 'coral', P, [w, w * .75], skin, sway=2, phase=phase)[-1]
+    top = tip.child('polyp', *seen(tip, b, P[-1], aim(d)))
     r = max(2, int(round(w * 1.3)))
     top.mid(r, 2, r, skin).box(-r / 2 + .5, 1, -r / 2 + .5, r - 1, 0 + 1, r - 1, maw)
     for i in range(4):
@@ -235,8 +235,8 @@ def coral(b, at, d, length, w, k=0, twigs=3, phase=0):
         n = side * np.sin(a) + back * np.cos(a)
         p = at + d * length * (.3 + .5 * i / max(twigs, 1))
         e = p + (n + d * .8) * length * .34
-        limb(b, 'coral', [p, e], [max(1, w * .6)], skin, sway=3, phase=phase + i)
-        b.child('polyp', e, aim(n + d * .8)).mid(max(2, int(w * .9)), 1, max(2, int(w * .9)), skin).mid(max(1, int(w * .9) - 1), 2, max(1, int(w * .9) - 1), maw if i % 2 else core(VENOM))
+        twig = limb(b, 'coral', [p, e], [max(1, w * .6)], skin, sway=3, phase=phase + i)[-1]
+        twig.child('polyp', *seen(twig, b, e, aim(n + d * .8))).mid(max(2, int(w * .9)), 1, max(2, int(w * .9)), skin).mid(max(1, int(w * .9) - 1), 2, max(1, int(w * .9) - 1), maw if i % 2 else core(VENOM))
 
 
 @taken('tropical_fish', 1)
@@ -583,6 +583,7 @@ def glow4():
     bell(m, b, -4, 32, 27, 20, TEAL, own, 11)
     bell(m, b, -29, 20, 17, 14, VIOLET, own, 8, 2)
     bell(m, b, -46, 11, 10, 9, TEAL, own, 5, 4)
+    limb(b, 'stem', [(0, -33, 0), (0, 2, 0)], [6], m.dark)  # the light hangs from it
     c = b.child('star', (0, -9, 0)).spin('y', .035).anim('sway', 'py', 2, .06)
     c.mid(15, 15, 15, sac(v, NECRO, 6)).mid(23, 7, 7, core(TEAL)).mid(7, 23, 7, core(TEAL)).mid(7, 7, 23, core(TEAL)).mid(11, 18, 11, core(v))
     for i in range(10):

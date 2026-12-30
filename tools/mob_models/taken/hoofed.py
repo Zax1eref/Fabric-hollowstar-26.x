@@ -424,6 +424,7 @@ def mule4():
     m.mass(b, (0, 7, 5), 14, 12, 15, phase=2)
     # four heads face each other in the middle, around what they all serve
     c = b.child('star', (0, -13, 0)).anim('sway', 'y', 60, .04).anim('sway', 'py', 1.4, .06)
+    c.box(-1, 2, -1, 2, 14, 2, m.raw)  # it grew out of the back
     c.mid(6, 6, 6, sac(v, NECRO, 5)).mid(3, 9, 3, core(v)).mid(9, 3, 3, core(v)).mid(3, 3, 9, core(v))
     for x in SIDES:
         s = small_head(m, b, [(x * 4, 3, -10), (x * 10, -8, -16), (x * 11, -18, -17), (x * 8, -23, -21)], 6.4, 5, x * -14, 1.25, True, 3)
