@@ -2,6 +2,16 @@
 
 A cosmic horror mod about parasites from outer space, for Fabric on Minecraft 26.3.
 
+## v0.23.0: run
+
+- Whatever is taken runs as soon as it hunts, about 5.3 blocks per second. Somebody who walks is caught, somebody who sprints just gets away. It leans forward and throws its arms, and what has four legs gallops. Until it has found somebody it walks as before.
+- A larva scurries at about 10 blocks per second. Nobody outruns it. Hit it before it jumps.
+- Villagers and wandering traders run from everything that is taken and closer than 12 blocks. They used to stand still, because the game keeps a list of what they are afraid of.
+- Iron golems attack everything that is taken, even what was a cow, a villager or a creeper. When a villager is attacked, those within 32 blocks come to help.
+- The ground below a taken body that lies dead gets infected, in any phase of the world.
+- Infected ground infects whoever stands on it, from its first stage on. An animal or villager has a chance of 10, 20 or 30 percent every second, depending on the stage. In a player it rises until it has taken hold. Chitin boots protect.
+- From phase 3 on nothing healthy is born on infected ground, not even from a spawner.
+
 ## v0.22.2: the ender dragon hunts
 
 - A taken ender dragon looks for prey, people first, and circles above it. From there it dives, bites and throws with its wings, spits fire, and from stage 2 on calls down its rain of rocks. Nobody ever gave it a prey before, so all it did was fly, and its rain was never used.
@@ -216,8 +226,8 @@ The infection no longer stops at craters and hives. It creeps from block to bloc
 
 - Every block of the game that can be infected has an infected look of its own, in 3 stages: stained, half taken, wholly taken. Planks grow gums and teeth, leaves turn to lungs, water turns to blood. Heads look as if their owners had been taken.
 - An infected block stays what it was. Doors open, chests keep what is in them, and you can break it. What you break or build anew is clean.
-- On ground that is wholly taken your body cannot win: an infection in it no longer heals, it slowly rises for as long as you stand there. Clothes that protect against infection protect here too.
-- Animals and villagers that stand on it for long are taken without any larva.
+- Whoever stands on it gets infected, the sooner the further the ground is (since v0.23.0). On ground that is wholly taken an infection never stops to rise. Clothes that protect against infection protect here too.
+- Animals and villagers that stand on it are taken without any larva.
 - Flies hang over rotten ground, and blood drips from rotten ceilings.
 
 ### Where it comes from and how fast it is

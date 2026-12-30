@@ -205,10 +205,12 @@ public class LooseParts implements FabricClientGameTest {
         for (int t = 1; t <= 40; t++) {
             step(mc, mob, out, "stands", t % 13 == 0);
         }
-        mob = body(mc, type, stage);
-        for (int t = 1; t <= 44; t++) {
-            walk(mob, 0.16);
-            step(mc, mob, out, "walks", t > 12 && t % 4 == 0);
+        for (double way : new double[]{0.16, 0.26}) {
+            mob = body(mc, type, stage);
+            for (int t = 1; t <= 44; t++) {
+                walk(mob, way);
+                step(mc, mob, out, way > 0.2 ? "runs" : "walks", t > 12 && t % 4 == 0);
+            }
         }
         mob = body(mc, type, stage);
         mob.setAggressive(true);

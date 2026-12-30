@@ -39,7 +39,7 @@ import static net.anas.hollowstar.test.InfectionTest.*;
  */
 public class MotionTest implements FabricClientGameTest {
     private enum What {
-        STAND, WALK, EAT, FIGHT, TURN
+        STAND, WALK, RUN, EAT, FIGHT, TURN
     }
 
     private record Scene(String name, What what, int stage, int ticks, double distance, boolean water, String... mobs) {
@@ -50,6 +50,8 @@ public class MotionTest implements FabricClientGameTest {
             new Scene("walk_four_legs", What.WALK, 4, 130, 7.5, false, "wolf", "cow", "spider"),
             new Scene("walk_heavy", What.WALK, 4, 90, 9, false, "ravager", "iron_golem"),
             new Scene("walk_hop", What.WALK, 4, 130, 6, false, "chicken", "rabbit", "frog"),
+            new Scene("run_two_legs", What.RUN, 4, 70, 9, false, "piglin", "zombie", "villager"),
+            new Scene("run_four_legs", What.RUN, 4, 70, 9, false, "wolf", "cow", "spider"),
             new Scene("eat_two_legs", What.EAT, 3, 110, 6, false, "zombie", "villager", "piglin"),
             new Scene("eat_four_legs", What.EAT, 3, 110, 6, false, "wolf", "cow", "spider"),
             new Scene("fight_arms", What.FIGHT, 4, 90, 7, false, "zombie", "vindicator"),
@@ -103,18 +105,19 @@ public class MotionTest implements FabricClientGameTest {
 
     private static void film(ClientGameTestContext context, TestSingleplayerContext world, Scene scene) {
         int n = scene.mobs.length;
+        boolean walks = scene.what == What.WALK || scene.what == What.RUN;
         Mob[] mobs = new Mob[n];
         Entity[] goals = new Entity[n];
         onLevel(world, level -> {
             MoveTest.field(level, scene.water ? 20 : 28, scene.water);
             for (int i = 0; i < n; i++) {
                 double x = switch (scene.what) {
-                    case WALK -> -6 - i * 4.6; // one after the other, on a slant
+                    case WALK, RUN -> -6 - i * 4.6; // one after the other, on a slant
                     case STAND, TURN -> (i - (n - 1) / 2.0) * (15.0 / n);
                     default -> (i - (n - 1) / 2.0) * (17.0 / n) - 1.6;
                 };
-                double z = scene.what == What.WALK ? scene.water ? -4 : -4 - i * 2.6 : scene.what == What.STAND ? -1.5 * (i % 2) : -1.2 * (i % 2);
-                mobs[i] = scene.what == What.TURN ? MoveTest.dummy(level, type(scene.mobs[i]), x, z) : MoveTest.parasite(level, type(scene.mobs[i]), scene.stage, x, z, scene.what == What.STAND ? 25 : scene.what == What.WALK ? -55 : -90);
+                double z = walks ? scene.water ? -4 : -4 - i * 2.6 : scene.what == What.STAND ? -1.5 * (i % 2) : -1.2 * (i % 2);
+                mobs[i] = scene.what == What.TURN ? MoveTest.dummy(level, type(scene.mobs[i]), x, z) : MoveTest.parasite(level, type(scene.mobs[i]), scene.stage, x, z, scene.what == What.STAND ? 25 : walks ? -55 : -90);
                 if (scene.water || scene.what != What.EAT && Locomotion.flies(mobs[i])) {
                     mobs[i].snapTo(mobs[i].getX(), FLOOR + 2.5, mobs[i].getZ(), mobs[i].getYRot(), 0);
                 }
@@ -126,8 +129,9 @@ public class MotionTest implements FabricClientGameTest {
                 }
                 switch (scene.what) {
                     case STAND, TURN -> mobs[i].setNoAi(true);
-                    case WALK -> {
+                    case WALK, RUN -> {
                         mobs[i].removeFreeWill();
+                        mobs[i].setAggressive(scene.what == What.RUN);
                         goals[i] = EntityTypes.MARKER.create(level, EntitySpawnReason.COMMAND);
                         goals[i].setPos(16, mobs[i].getY(), scene.water ? -2 : 3.5);
                         if (mobs[i].getAttribute(Attributes.MOVEMENT_SPEED) != null) { // so that they stay in line
@@ -161,7 +165,7 @@ public class MotionTest implements FabricClientGameTest {
             int now = tick;
             onLevel(world, level -> {
                 for (int i = 0; i < n; i++) {
-                    if (scene.what == What.WALK) {
+                    if (walks) {
                         Locomotion.approach(mobs[i], goals[i], 0.8);
                     } else if (scene.what == What.FIGHT && goals[i] instanceof Mob prey) {
                         Infection.cure(prey);

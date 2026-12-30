@@ -68,6 +68,9 @@ public enum Gait {
 
     /** The legs stand on the ground. */
     final boolean stands;
+    /** Whether they can run, and whether the front legs go together and the hind legs too when they do. */
+    final boolean runs = !this.name().equals("HEAVE");
+    final boolean gallops = this.name().equals("LUMBER") || this.name().equals("PROWL");
     private final float bend;
     private final float peck;
 
@@ -133,6 +136,8 @@ public enum Gait {
         float limp = (s.seed & 1) == 0 ? 1 : -1; // one leg is always worse than the other
         float own = 0.85F + (s.seed * 0x9E3779B9 >>> 24) / 255F * 0.35F;
 
+        float run = s.run * s.ease;
+
         float pitch = (this.bend + this.peck * nod) * eat;
         float roll = 5 * Mth.sin(Mth.PI * s.bites) * eat;
         float yaw = 8 * Mth.sin(Mth.PI * s.bites + 0.8F) * eat;
@@ -147,30 +152,41 @@ public enum Gait {
                 pitch += own * ((8 + 4.5F * Mth.sin(2 * g + 0.8F) + 9 * weak) * go + 3 * Mth.sin(f * 0.061F) * still);
                 up = (0.035F * Mth.cos(g) * Mth.cos(g) - 0.035F * weak) * go + 0.006F * Mth.sin(f * 0.061F);
                 back = 0.3F * eat;
+                pitch += 15 * s.run + 4 * run * Mth.sin(2 * g + 0.8F); // falls forward from one step into the next
+                yaw += 7 * run * Mth.cos(g);
+                up += 0.045F * run * Mth.cos(g) * Mth.cos(g);
             }
             case LUMBER -> {
                 roll += own * (7 * Mth.sin(g) * go + 2.6F * Mth.sin(f * 0.041F) * still);
                 yaw += own * (6.5F * Mth.cos(g) * go + 2.6F * Mth.sin(f * 0.027F) * still);
                 pitch += own * ((2 + 4.5F * Mth.sin(2 * g)) * go + 2.3F * Mth.sin(f * 0.053F) * still);
                 up = 0.034F * Mth.cos(g) * Mth.cos(g) * go + 0.01F * Mth.sin(f * 0.053F) - 0.04F * eat;
+                pitch += 7 * run * Mth.sin(g); // comes down on its front legs and throws itself up from the hind ones
+                up += 0.05F * run * (1 + Mth.cos(g));
             }
             case PROWL -> {
                 roll += own * (6 * Mth.sin(g) * go + 2.4F * Mth.sin(f * 0.043F) * still);
                 yaw += own * (10 * Mth.cos(g) * go + 4 * Mth.sin(f * 0.033F) * still);
                 pitch += own * (4 * Mth.sin(2 * g) * go + 2.6F * Mth.sin(f * 0.057F) * still) - 4 * s.rage * (1 - eat);
                 up = 0.03F * Mth.cos(g) * Mth.cos(g) * go - 0.05F * s.rage + 0.01F * Mth.sin(f * 0.057F) - 0.04F * eat;
+                pitch += 9 * run * Mth.sin(g);
+                up += 0.07F * run * (1 + Mth.cos(g));
             }
             case SCUTTLE -> {
                 roll += own * (5 * Mth.sin(g) * go + 3.2F * Mth.sin(f * 0.059F) * still);
                 yaw += own * (8 * Mth.sin(g * 0.5F) * go + 5 * Mth.sin(f * 0.037F) * still);
                 pitch += own * (3 * Mth.sin(g + 1) * go + 4 * Mth.sin(f * 0.048F + 1) * still);
                 up = 0.035F * Mth.sin(g) * Mth.sin(g) * go + 0.05F * Mth.sin(f * 0.055F) * still;
+                pitch += 6 * s.run;
+                yaw += 7 * run * Mth.sin(g * 0.5F);
+                up += 0.05F * run * Mth.sin(g) * Mth.sin(g);
             }
             case HOP -> {
                 roll += own * (4.5F * Mth.sin(g) * go + 2.6F * Mth.sin(f * 0.049F) * still);
                 yaw += own * (5 * Mth.cos(g) * go + 3 * Mth.sin(f * 0.031F) * still);
                 pitch += own * (3.4F * Mth.sin(2 * g) * go + 2 * Mth.sin(f * 0.063F) * still) - 26 * s.heave;
-                up = 0.04F * Mth.cos(g) * Mth.cos(g) * go;
+                pitch += 12 * s.run;
+                up = (0.04F * go + 0.08F * run) * Mth.cos(g) * Mth.cos(g);
                 stretch = 0.12F * s.heave;
             }
             case FLOAT -> {

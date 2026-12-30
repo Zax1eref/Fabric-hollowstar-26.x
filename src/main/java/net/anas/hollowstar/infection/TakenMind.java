@@ -21,9 +21,12 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.armadillo.Armadillo;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.animal.panda.Panda;
+import net.minecraft.world.entity.animal.parrot.Parrot;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
@@ -68,7 +71,7 @@ final class TakenMind {
             if (!Locomotion.dives(mob) && !flies) {
                 goals.addGoal(0, new FloatGoal(mob));
             }
-            goals.addGoal(1, new HuntGoal(mob, 1.25));
+            goals.addGoal(1, new HuntGoal(mob, mob instanceof Rabbit || mob instanceof Bee || mob instanceof Parrot ? 2.2 : 1.25)); // below that a rabbit rests between two leaps
             if (mob instanceof PathfinderMob walker) {
                 goals.addGoal(5, swims ? new RandomSwimmingGoal(walker, 1, 40)
                         : flies ? new WaterAvoidingRandomFlyingGoal(walker, 1)

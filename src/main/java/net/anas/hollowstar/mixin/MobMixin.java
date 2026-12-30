@@ -6,10 +6,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.anas.hollowstar.ModSounds;
 import net.anas.hollowstar.apex.Apex;
 import net.anas.hollowstar.infection.Infection;
+import net.anas.hollowstar.infection.Locomotion;
 import net.anas.hollowstar.moves.Moves;
 import net.anas.hollowstar.outbreak.Hunts;
 import net.anas.hollowstar.outbreak.Outbreak;
 import net.anas.hollowstar.outbreak.Phase;
+import net.anas.hollowstar.taint.Taint;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
@@ -18,18 +20,28 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 @Mixin(Mob.class)
 abstract class MobMixin {
+    /** How something comes into the world by itself, without anybody who made or called it. */
+    @Unique
+    private static final Set<EntitySpawnReason> WILD = EnumSet.of(EntitySpawnReason.NATURAL, EntitySpawnReason.SPAWNER, EntitySpawnReason.JOCKEY, EntitySpawnReason.PATROL, EntitySpawnReason.REINFORCEMENT);
+
     /** A mob in the middle of a special move does not think about anything else. */
     @Inject(method = "serverAiStep", at = @At("HEAD"), cancellable = true)
     private void hollowstar$perform(CallbackInfo ci) {
@@ -43,7 +55,12 @@ abstract class MobMixin {
     @ModifyVariable(method = "setSpeed", at = @At("HEAD"), argsOnly = true)
     private float hollowstar$slow(float speed) {
         Mob self = (Mob) (Object) this;
-        return speed > Infection.FASTEST && Infection.isParasite(self) && !self.isInWater() ? Infection.FASTEST : speed;
+        if (!Infection.isParasite(self) || self.isInWater()) {
+            return speed;
+        }
+        MoveControl<?> control = self.getMoveControl();
+        boolean own = control.getClass() != MoveControl.class && !(control instanceof FlyingMoveControl) && !Locomotion.swims(self); // turtles and frogs, see MoveControlMixin for all others
+        return Math.min(own ? Infection.hurry(self, speed) : speed, Infection.fastest(self));
     }
 
     /** Even a mob that never made a sound has something to say now. */
@@ -64,14 +81,18 @@ abstract class MobMixin {
         }
     }
 
-    /** The longer the world is ill, the more of what is born is ill too. */
+    /** The longer the world is ill, the more of what is born is ill too. Once the infection has broken out, nothing healthy is born on ground that is taken. */
     @Inject(method = "finalizeSpawn", at = @At("RETURN"))
     private void hollowstar$born(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group, CallbackInfoReturnable<SpawnGroupData> cir) {
-        if (reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION) {
-            Phase phase = Outbreak.phase(level.getLevel());
-            if (level.getRandom().nextFloat() < phase.born && level.getDifficulty() != Difficulty.PEACEFUL && Hunts.reaches(level.getLevel(), phase)) {
-                Infection.born((Mob) (Object) this);
-            }
+        boolean generated = reason == EntitySpawnReason.CHUNK_GENERATION;
+        if (!generated && !WILD.contains(reason) || level.getDifficulty() == Difficulty.PEACEFUL) {
+            return;
+        }
+        Mob self = (Mob) (Object) this;
+        Phase phase = Outbreak.phase(level.getLevel());
+        boolean rotten = !generated && phase.reached(Phase.OUTBREAK) && Taint.stage(level.getLevel(), self.blockPosition().below()) > 0; // new land is clean
+        if (rotten || (generated || reason == EntitySpawnReason.NATURAL) && level.getRandom().nextFloat() < phase.born && Hunts.reaches(level.getLevel(), phase)) {
+            Infection.born(self);
         }
     }
 

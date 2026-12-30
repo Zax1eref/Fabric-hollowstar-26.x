@@ -18,6 +18,8 @@ import net.anas.hollowstar.outbreak.Hunts;
 import net.anas.hollowstar.outbreak.Outbreak;
 import net.anas.hollowstar.outbreak.Pace;
 import net.anas.hollowstar.outbreak.Phase;
+import net.anas.hollowstar.taint.Creep;
+import net.anas.hollowstar.taint.Taint;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -37,12 +39,14 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,6 +65,7 @@ public class InfectionTest implements FabricClientGameTest {
     static final int FLOOR = 150;
     static final BlockState GROUND = Blocks.GRASS_BLOCK.defaultBlockState();
     private static final int PEN = 9;
+    private static final List<String> RUNNERS = List.of("infected_cow", "infected_pig", "infected_zombie", "infected_spider", "sheep", "villager", "wolf", "creeper", "husk", "piglin", "hoglin", "frog", "turtle", "camel", "sniffer", "iron_golem", "vindicator");
     static final List<String> FAILURES = new ArrayList<>();
 
     @Override
@@ -133,6 +138,12 @@ public class InfectionTest implements FabricClientGameTest {
             }
             if (only == null || "infection-speed".equals(only)) {
                 speed(context, world);
+            }
+            if (only == null || "infection-village".equals(only)) {
+                village(context, world);
+            }
+            if (only == null || "infection-ground".equals(only)) {
+                ground(context, world);
             }
             onLevel(world, InfectionTest::clear);
         }
@@ -866,9 +877,104 @@ public class InfectionTest implements FabricClientGameTest {
         });
     }
 
-    /** Nothing that hunts on its feet or wings may be so fast that the eye loses it. A player who sprints makes 5.6 blocks per second. */
+    /** Villagers run from anything taken, and iron golems go for it, whatever it once was. */
+    private static void village(ClientGameTestContext context, TestSingleplayerContext world) {
+        world.getServer().runCommand("time set 5000");
+        for (EntityType<? extends Mob> type : List.of(EntityTypes.COW, EntityTypes.SHEEP, EntityTypes.VILLAGER, EntityTypes.CREEPER, EntityTypes.SPIDER)) {
+            String name = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+            Mob[] mobs = new Mob[4];
+            onLevel(world, level -> {
+                clear(level);
+                mobs[0] = Infection.turn(spawn(level, type, 0, 0, 0), 1);
+                mobs[0].setNoAi(true);
+                sturdy(mobs[0]);
+                mobs[1] = spawn(level, EntityTypes.VILLAGER, 4, 0, 0);
+                mobs[2] = spawn(level, EntityTypes.WANDERING_TRADER, 0, 4, 0);
+            });
+            boolean ran = until(context, world, 200, level -> mobs[1].distanceTo(mobs[0]) > 7 && mobs[2].distanceTo(mobs[0]) > 7);
+            check(ran, "a villager is " + mobs[1].distanceTo(mobs[0]) + " and a trader " + mobs[2].distanceTo(mobs[0]) + " blocks away from a taken " + name);
+            onLevel(world, level -> mobs[3] = spawn(level, EntityTypes.IRON_GOLEM, -12, 0, -90));
+            check(until(context, world, 300, level -> mobs[0].getHealth() < 1000), "an iron golem leaves a taken " + name + " alone");
+        }
+        Mob[] mobs = new Mob[3];
+        onLevel(world, level -> { // one that is too far away to see anything
+            clear(level);
+            mobs[0] = Infection.turn(spawn(level, EntityTypes.SHEEP, 14, 0, 90), 1);
+            sturdy(mobs[0]);
+            mobs[1] = spawn(level, EntityTypes.VILLAGER, 18, 0, 90);
+            mobs[1].setNoAi(true);
+            sturdy(mobs[1]);
+            mobs[2] = spawn(level, EntityTypes.IRON_GOLEM, -14, 0, -90);
+        });
+        check(until(context, world, 300, level -> mobs[1].getHealth() < 1024), "a taken sheep does not attack a villager");
+        check(until(context, world, 400, level -> mobs[0].getHealth() < 1000), "an iron golem 28 blocks away does not come to help");
+    }
+
+    /** What lies and walks on the ground, and what is born on it. */
+    private static void ground(ClientGameTestContext context, TestSingleplayerContext world) {
+        BlockPos below = new BlockPos(0, FLOOR, 0);
+        onLevel(world, level -> {
+            clear(level);
+            Outbreak.set(level.getServer(), Phase.QUIET);
+            for (int x : new int[]{0, 8}) {
+                Mob dead = spawn(level, EntityTypes.COW, x, 0, 0);
+                (x == 0 ? Infection.turn(dead, 1) : dead).hurtServer(level, level.damageSources().generic(), 1000);
+            }
+            check(count(level, Carcass.class) == 2, "there are " + count(level, Carcass.class) + " bodies");
+        });
+        context.waitTicks(300);
+        onLevel(world, level -> {
+            check(Taint.stage(level, below) == Taint.WHOLE, "the ground below a taken body is at stage " + Taint.stage(level, below));
+            check(Taint.stage(level, below.offset(8, 0, 0)) == 0, "a healthy body spoils the ground");
+            clear(level);
+            for (BlockPos pos : BlockPos.betweenClosed(-20, FLOOR, -20, 20, FLOOR, 20)) {
+                Taint.set(level, pos, pos.getX() < 0 ? 1 : 0);
+            }
+            for (int i = 0; i < 40; i++) {
+                Mob cow = spawn(level, EntityTypes.COW, i < 20 ? -10 : 10, i % 20 - 10, 0);
+                cow.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
+            }
+        });
+        context.waitTicks(400);
+        onLevel(world, level -> {
+            long left = all(level, Cow.class).stream().filter(cow -> cow.getX() < 0 && Infection.canTake(cow)).count();
+            long right = all(level, Cow.class).stream().filter(cow -> cow.getX() > 0 && Infection.canTake(cow)).count();
+            System.out.println("[infection] after 20 seconds on ground of stage 1 " + left + " of 20 cows are healthy, beside it " + right);
+            check(left <= 8 && right == 20, "of 20 cows " + left + " are healthy on taken ground and " + right + " beside it");
+            clear(level);
+        });
+        world.getServer().runCommand("gamemode creative @p"); // nothing is born for somebody who only watches
+        world.getServer().runCommand("setblock 60 " + FLOOR + " 0 stone");
+        world.getServer().runCommand("tp @p 60.5 " + (FLOOR + 1) + " 0.5");
+        for (Phase phase : List.of(Phase.INCUBATION, Phase.OUTBREAK)) {
+            for (MobCategory category : List.of(MobCategory.MONSTER, MobCategory.CREATURE)) {
+                int[] born = new int[3];
+                world.getServer().runCommand("time set " + (category == MobCategory.MONSTER ? 18000 : 6000));
+                context.waitTicks(5); // until the light has followed
+                onLevel(world, level -> {
+                    clear(level);
+                    Outbreak.set(level.getServer(), phase);
+                    for (int i = 0; i < 4000 && count(level, Mob.class) < 60; i++) {
+                        NaturalSpawner.spawnCategoryForPosition(category, level, new BlockPos(level.getRandom().nextInt(30) - 15, FLOOR + 1, level.getRandom().nextInt(30) - 15));
+                    }
+                });
+                context.waitTicks(3);
+                onLevel(world, level -> all(level, Mob.class).forEach(mob -> born[mob.getX() > 0 ? 2 : Infection.isParasite(mob) ? 0 : 1]++));
+                System.out.println("[infection] in phase " + phase + ", " + category + ": " + born[0] + " taken and " + born[1] + " healthy ones born on taken ground, " + born[2] + " beside it");
+                check(born[0] + born[1] > 5, "nothing is born");
+                check(phase == Phase.OUTBREAK ? born[1] == 0 : born[1] > 0, "in phase " + phase + " " + born[1] + " healthy ones are born on taken ground");
+            }
+        }
+        onLevel(world, level -> {
+            clear(level);
+            Creep.clean(level, below, 40);
+            player(level).setGameMode(GameType.SPECTATOR);
+        });
+    }
+
+    /** Nothing that hunts on its feet or wings may be so fast that the eye loses it, but on land it has to run. A player who walks makes 4.3 blocks per second and one who sprints 5.6. */
     private static void speed(ClientGameTestContext context, TestSingleplayerContext world) {
-        double fastest = 10; // on legs it is less than 6, the wither flies as it always did
+        double fastest = 10.5; // only the larva, and the wither flies as it always did
         onLevel(world, level -> Outbreak.set(level.getServer(), Phase.FALLEN_VILLAGES));
         List<EntityType<? extends Mob>> types = new ArrayList<>();
         onLevel(world, level -> types.addAll(hosts(level)));
@@ -925,6 +1031,8 @@ public class InfectionTest implements FabricClientGameTest {
                 String name = BuiltInRegistries.ENTITY_TYPE.getKey(row.get(i)).getPath();
                 report.add(String.format(java.util.Locale.ROOT, "%05.1f %s (moves %.1f)", best[i], name, acting[i]));
                 check(acting[i] <= 20, String.format(java.util.Locale.ROOT, "%s moves %.1f blocks per second", name, acting[i]));
+                check(row.get(i) != ModEntities.PARASITES.get(ParasiteKind.LARVA) || best[i] > 8, "a larva is slow");
+                check(!RUNNERS.contains(name) || best[i] > 4.6 && best[i] < 6, String.format(java.util.Locale.ROOT, "%s runs %.1f blocks per second", name, best[i]));
                 check(best[i] <= fastest, String.format(java.util.Locale.ROOT, "%s runs %.1f blocks per second:%s", name, best[i], fast[i]));
             }
         }

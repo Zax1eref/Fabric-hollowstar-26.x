@@ -16,17 +16,21 @@
     "EntityTypeMixin",
     "EnvironmentAttributeSystemBuilderMixin",
     "FishingHookMixin",
+    "IronGolemMixin",
     "ItemEntityMixin",
     "LevelChunkMixin",
     "LivingEntityMixin",
     "MobAccessor",
     "MobMixin",
+    "MoveControlMixin",
     "PlayerChunkSenderMixin",
     "PlayerMixin",
     "ServerPlayerMixin",
     "SoundEventMixin",
     "ThrownEggMixin",
-    "VexMixin"
+    "VexMixin",
+    "VillagerHostilesSensorMixin",
+    "WanderingTraderMixin"
   ],
   "client": [
     "client.AvatarRendererMixin",

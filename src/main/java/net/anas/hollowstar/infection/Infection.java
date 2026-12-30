@@ -12,6 +12,7 @@ import net.anas.hollowstar.apex.Chrysalis;
 import net.anas.hollowstar.brood.Brood;
 import net.anas.hollowstar.entity.Parasite;
 import net.anas.hollowstar.entity.ParasiteKind;
+import net.anas.hollowstar.entity.ai.HuntGoal;
 import net.anas.hollowstar.hive.HiveHeart;
 import net.anas.hollowstar.item.MindHeartItem;
 import net.anas.hollowstar.mind.Descent;
@@ -43,9 +44,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ambient.AmbientCreature;
+import net.minecraft.world.entity.animal.bee.Bee;
+import net.minecraft.world.entity.animal.parrot.Parrot;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -80,8 +85,16 @@ public final class Infection {
     private static final long BORN = 0;
     private static final Identifier GROWTH = HollowStar.id("infection");
     private static final Identifier HARDENED = HollowStar.id("hardened");
-    /** What a parasite asks of its legs at most, about 3.5 blocks per second: somebody who walks gets away. */
-    public static final float FASTEST = 0.28F;
+    /** What a parasite asks of its legs at most while it looks for somebody, about 3.5 blocks per second. */
+    private static final float WALKS = 0.28F;
+    /** And as soon as it has found them, about 5.3 blocks per second: who walks is caught, who sprints just gets away. */
+    private static final float RUNS = 0.345F;
+    /** A larva has to be faster than what it wants to live in: about 10 blocks per second. What hops only pushes itself off once per leap and is not faster than others that way. */
+    private static final float SCURRIES = 0.47F;
+    /** Bees and parrots are carried through the air by so little that this makes 5 blocks per second. */
+    private static final float FLUTTERS = 1.15F;
+    /** Blocks. Villagers run from anything taken that is closer than this. */
+    public static final float DREADED = 12;
     /** The most that the body of a parasite is seen to turn in one tick, in degrees. */
     public static final float TURN = 20;
     private static final double[] HASTE = {1.05, 1.1, 1.18, 1.22};
@@ -150,6 +163,31 @@ public final class Infection {
             return false;
         }
         return !other.isInWater() || hunter.isInWater() || hunter instanceof Apex || Locomotion.swims(hunter);
+    }
+
+    // ------------------------------------------------------------ running
+
+    /** The most that it asks of its legs now. */
+    public static float fastest(Mob mob) {
+        if ((mob instanceof Bee || mob instanceof Parrot) && !mob.onGround()) {
+            return FLUTTERS;
+        }
+        return !hunts(mob) ? WALKS : isLarva(mob) || mob instanceof Rabbit || mob instanceof AbstractCubeMob ? SCURRIES : RUNS;
+    }
+
+    /** Those that think with a brain, such as piglins, forget their target every tick, so their goals are asked as well. */
+    private static boolean hunts(Mob mob) {
+        return mob.isAggressive() || mob.getTarget() != null
+                || mob.getGoalSelector().getAvailableGoals().stream().anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof HuntGoal);
+    }
+
+    /** Whoever hunts runs, however slow its kind once was. What slows it down, such as a potion, still does. The small Hollow keep the pace they were made with. */
+    public static float hurry(Mob mob, float speed) {
+        AttributeInstance legs = mob.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed <= 0 || legs == null || !(mob instanceof Parasite || mob.hasAttached(ModAttachments.STAGE)) || isBoss(mob) || mob.isInWater() || fastest(mob) == WALKS) {
+            return speed;
+        }
+        return Math.max(speed, fastest(mob) * (float) Math.min(1, legs.getValue() / legs.getBaseValue()));
     }
 
     // ------------------------------------------------------------ getting in

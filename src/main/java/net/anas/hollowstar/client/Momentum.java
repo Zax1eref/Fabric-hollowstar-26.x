@@ -33,6 +33,13 @@ final class Momentum {
     private static final float CALM = 0.22F;
     /** The widest part of a step in one tick, in radians. Many legs that step faster than this look like twice as many. */
     private static final float CADENCE = 0.45F;
+    /** So much faster do legs go when they run. */
+    private static final float SPRINT = 0.15F;
+    /** Blocks per tick: up to the first it walks, from the second on it runs. */
+    private static final float WALKS = 0.185F;
+    private static final float RUNS = 0.245F;
+    /** How far the legs swing at a run, in radians. */
+    private static final float BOUND = 1;
     /** How fast loose things wave on land and in the water. */
     private static final float ASHORE = 0.4F;
     private static final float AFLOAT = 0.6F;
@@ -93,6 +100,7 @@ final class Momentum {
     private final Spring crane = new Spring(0.2F, 0.5F);
     private final Spring eat = new Spring(0.09F, 0.5F);
     private final Spring rage = new Spring(0.05F, 0.4F);
+    private final Spring run = new Spring(0.12F, 0.55F);
     // the trunk
     private final Spring lean = new Spring(0.2F, 0.44F);
     private final Spring bank = new Spring(0.16F, 0.4F);
@@ -103,7 +111,7 @@ final class Momentum {
     private final Spring stretch = new Spring(0.26F, 0.4F);
     private final Spring grow = new Spring(0.26F, 0.36F);
     private final Spring[] all = {this.trail, this.swing, this.heave, this.fore, this.foreLate, this.lift, this.liftLate, this.sweep, this.sweepLate, this.fold,
-            this.bite, this.crane, this.eat, this.rage, this.lean, this.bank, this.twist, this.rise, this.back, this.rear, this.stretch, this.grow};
+            this.bite, this.crane, this.eat, this.rage, this.run, this.lean, this.bank, this.twist, this.rise, this.back, this.rear, this.stretch, this.grow};
 
     private int tick = Integer.MIN_VALUE;
     private float flow;
@@ -168,6 +176,9 @@ final class Momentum {
         float now = entity.level().getGameTime() + partialTick;
         state.flow = Mth.lerp(partialTick, this.oldFlow, this.flow);
         state.loose = entity instanceof Player ? 0 : 1;
+        state.ease = Sculpt.ease(entity);
+        state.run = state.loose * Math.clamp(this.run.at(partialTick), 0, 1);
+        state.gallop = Gait.of(entity.getType()).gallops ? state.run : 0;
         if (state.loose == 0) {
             state.gait = state.walkAnimationPos * STEP;
             state.stride = Math.min(1, state.walkAnimationSpeed * 1.25F);
@@ -176,8 +187,8 @@ final class Momentum {
             float pace = Mth.lerp(partialTick, this.oldPace, this.pace);
             state.gait = Mth.lerp(partialTick, this.oldWalked, this.walked);
             float hurry = Gait.of(entity.getType()) == Gait.SWIM ? 0 : Mth.lerp(partialTick, this.oldHurry, this.hurry); // water slows everything down
-            state.stride = Math.min(1, pace * 3.2F) * (0.75F + 0.25F * pace) * Math.min(1, CALM * Sculpt.ease(entity) / Math.max(0.001F, hurry));
-            state.step = step(pace);
+            state.stride = Math.min(1, pace * 3.2F) * (0.75F + 0.25F * pace) * Math.min(1, CALM * state.ease / Math.max(0.001F, hurry));
+            state.step = step(pace, state.run);
         }
         state.rolled = Mth.lerp(partialTick, this.oldRolled, this.rolled);
         state.attack = this.blow >= this.length ? 0 : (this.blow + partialTick) / this.length;
@@ -203,20 +214,21 @@ final class Momentum {
     }
 
     /** Slow walkers take wide steps too, or their legs would only tremble. */
-    private static float step(float pace) {
-        return Math.min(1, pace * 3.2F) * (0.42F + 0.4F * pace);
+    private static float step(float pace, float run) {
+        return Mth.lerp(run, Math.min(1, pace * 3.2F) * (0.42F + 0.4F * pace), BOUND);
     }
 
     /**
      * The game moves all legs as if they were as long as those of a cow. Here a body goes as far with one step as its legs
-     * reach, so the feet stay where they are put down: long legs swing slowly and wide.
+     * reach, so the feet stay where they are put down: long legs swing slowly and wide. Who runs is in the air for a third of the way.
      */
     private void walk(LivingEntity entity) {
         this.oldWalked = this.walked;
         this.oldPace = this.pace;
         this.pace = entity.isPassenger() || !entity.isAlive() ? 0 : entity.walkAnimation.speed();
         float way = (float) Math.min(1, Math.sqrt(Mth.square(entity.getX() - entity.xo) + Mth.square(entity.getZ() - entity.zo)));
-        float swung = Math.min(CADENCE, way * Mth.PI / (2 * this.leg * Mth.sin(Math.max(0.3F, step(this.pace)))));
+        float run = Math.clamp(this.run.now, 0, 1);
+        float swung = Math.min(CADENCE + SPRINT * run, way * Mth.PI / (2 * this.leg * Mth.sin(Math.max(0.3F, step(this.pace, run))) * (1 + 0.5F * run)));
         this.walked += swung;
         this.oldHurry = this.hurry;
         this.hurry += (swung - this.hurry) * 0.3F;
@@ -287,6 +299,8 @@ final class Momentum {
         this.bank.goal = this.swing.goal * -0.22F;
         this.twist.goal = this.rise.goal = this.back.goal = this.rear.goal = this.stretch.goal = this.grow.goal = 0;
         Performance performance = Moves.performance(entity);
+        boolean legs = Gait.of(entity.getType()).runs && performance == null && !entity.isInWater() && !entity.isPassenger() && entity.isAlive();
+        this.run.goal = legs ? Math.clamp(((float) moved.horizontalDistance() - WALKS) / (RUNS - WALKS), 0, 1) : 0;
         if (performance != null) {
             this.perform(performance, entity.level().getGameTime());
         }

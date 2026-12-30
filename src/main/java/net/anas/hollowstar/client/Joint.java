@@ -42,6 +42,7 @@ final class Joint {
     /** Legs of spiders, which reach out to the side. */
     private final boolean aside;
     private final float step;
+    private final float leap;
     private final float phase;
     private final Matrix4f in;
     private final Matrix4f out;
@@ -59,6 +60,7 @@ final class Joint {
         this.arm = name.endsWith("_arm");
         this.aside = aside;
         this.step = this.arm ? name.startsWith("left") ? 0 : Mth.PI : Limb.step(name);
+        this.leap = Limb.leap(name);
         this.phase = (name.hashCode() * 0x9E3779B9 >>> 20) / 4096F * Mth.TWO_PI;
         this.in = aside ? new Matrix4f(0, right ? -1 : 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1) : new Matrix4f();
         this.out = this.in.invert(new Matrix4f());
@@ -238,9 +240,9 @@ final class Joint {
         float idle = Mth.sin(s.flow * 0.045F + this.phase);
         float by;
         if (this.arm) { // the hand goes forward
-            by = Math.min(-0.06F, -0.42F - 0.1F * idle - 0.3F * s.stride * (0.5F + 0.5F * Mth.sin(s.gait + this.step)) - 0.7F * Math.max(0, s.fold) - 0.3F * s.eat + 0.35F * Math.max(0, s.fore));
+            by = Math.min(-0.06F, -0.42F - 0.1F * idle - 0.3F * s.stride * (0.5F + 0.5F * Mth.sin(s.gait + this.step)) - 0.4F * s.run - 0.7F * Math.max(0, s.fold) - 0.3F * s.eat + 0.35F * Math.max(0, s.fore));
         } else { // bends while the foot is in the air
-            float raise = Math.max(0, Mth.sin(s.gait + this.step)) * Math.min(1, 2 * s.step);
+            float raise = Math.max(0, Mth.sin(s.gait + this.step + s.gallop * this.leap)) * Math.min(1, 2 * s.step) * (1 + 0.4F * s.run);
             by = (this.aside ? 0.95F : 0.24F) + 0.06F * idle + (this.aside ? 0.4F : 0.95F) * raise + 0.45F * Math.max(0, s.fold);
         }
         this.bend(by * grown * s.loose);

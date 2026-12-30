@@ -39,7 +39,7 @@ final class Limb {
     }
 
     /** What all parts of one limb share. */
-    private record Chain(String name, Role role, int length, float phase, float side, float step, boolean onLeg, float forward) {
+    private record Chain(String name, Role role, int length, float phase, float side, float step, float leap, boolean onLeg, float forward) {
     }
 
     private static final Set<String> TENDRILS = Set.of("tentacle", "root", "lip", "throat", "tongue", "vein", "marrow", "reacher", "coil", "sinew", "gut", "sting", "stinger", "feeler", "bow_string");
@@ -147,7 +147,7 @@ final class Limb {
         String leg = place.hostLeg != null ? place.hostLeg : role == Role.HOST_LEG ? base : null;
         float step = leg != null ? step(leg) : (side > 0 ? Mth.PI : 0) + from.z * 0.4F;
         // things that reach forward can get at a meal
-        Chain chain = new Chain(base, role, length, phase, side, step, place.hostLeg != null, Math.clamp(0.75F - from.z * 0.06F, 0.25F, 1));
+        Chain chain = new Chain(base, role, length, phase, side, step, leg != null ? leap(leg) : leap(side <= 0), place.hostLeg != null, Math.clamp(0.75F - from.z * 0.06F, 0.25F, 1));
         return new Limb(chain, 0, place.at, pose, end(json, place.at), new Vector3f());
     }
 
@@ -156,6 +156,20 @@ final class Limb {
         boolean right = leg.contains("right");
         boolean front = leg.contains("front") || leg.contains("mid") && !leg.contains("middle");
         return right == front ? Mth.PI : 0;
+    }
+
+    /** How much later it moves that leg in a gallop: the hind legs push off nearly together, and the front legs catch the body. */
+    static float leap(String leg) {
+        return leap(leg.contains("right"));
+    }
+
+    private static float leap(boolean right) {
+        return right ? -0.3F : 0.3F - Mth.PI;
+    }
+
+    /** What takes a leg that the game has already moved from the walk to the gallop. */
+    private static float gallop(ParasiteRenderState s, float step, float leap) {
+        return s.gallop == 0 ? 0 : s.step * (Mth.cos(s.gait + step + s.gallop * leap) - Mth.cos(s.gait + step));
     }
 
     private static int length(JsonObject json, String base) {
@@ -244,22 +258,22 @@ final class Limb {
         float swing = s.huge ? 0 : s.stride;
         switch (this.chain.role) {
             case LEG -> {
-                float g = s.gait + this.chain.step;
+                float g = s.gait + this.chain.step + s.gallop * this.chain.leap;
                 float raise = Math.max(0, Mth.sin(g)) * Math.min(1, 2 * s.step);
                 if (this.index == 0 && !this.chain.onLeg) { // forward in the air and back on the ground
                     back = Mth.cos(g) * s.step + 0.05F * Mth.sin(f * 0.045F + ph) - 0.25F * s.fold;
-                    up = 0.4F * raise + 0.05F * Math.max(0, Mth.sin(f * 0.037F + ph * 2)) + 0.3F * s.fold + 0.25F * s.lift;
+                    up = (0.4F + 0.2F * s.run) * raise + 0.05F * Math.max(0, Mth.sin(f * 0.037F + ph * 2)) + 0.3F * s.fold + 0.25F * s.lift;
                     x = -s.pitch;
                     y = -s.yaw;
                     z = -s.roll;
                 } else if (this.index > 1) {
-                    bend = (this.index == 2 ? 0.6F : 0.4F) * raise + 0.45F * s.fold + 0.05F * Mth.sin(f * 0.05F + ph - this.index);
+                    bend = (this.index == 2 ? 0.6F : 0.4F) * (1 + 0.5F * s.run) * raise + 0.45F * s.fold + 0.05F * Mth.sin(f * 0.05F + ph - this.index);
                 }
             }
             case ARM -> {
                 if (this.index == 0) {
                     back = -0.95F * s.fore + 0.35F * s.trail + 0.5F * Mth.cos(s.gait + turn) * swing + 0.2F * Mth.sin(f * 0.061F + ph) - 0.22F * s.rage
-                            - eat * (0.45F + 0.4F * Mth.cos(bite * 0.5F + turn));
+                            + s.run * (0.35F * s.ease * Mth.cos(s.gait + turn) - 0.25F) - eat * (0.45F + 0.4F * Mth.cos(bite * 0.5F + turn));
                     up = 0.95F * s.lift + 0.16F * s.rage + 0.16F * Mth.sin(f * 0.047F + ph * 1.7F) - 0.35F * s.heave - eat * (0.1F + 0.3F * Mth.sin(bite * 0.5F + turn));
                     in = 0.9F * Math.max(0, s.fore) * Math.max(0, s.fold) + 0.12F * Mth.sin(f * 0.053F + ph * 0.6F) + 0.25F * eat;
                     y = -0.4F * s.swing + 0.8F * s.sweep;
@@ -314,7 +328,7 @@ final class Limb {
             case FINGER -> bend = Math.clamp(0.14F * Mth.sin(f * 0.083F + ph - this.index * 0.6F) + 0.3F * s.fold - 0.2F * s.rage + 0.35F * eat * Mth.sin(bite * 0.5F + ph), -0.8F * this.rest - 0.12F, 1.2F);
             case HEAD -> { // lolls, nods with the steps and goes for the meat
                 float nod = ParasiteRenderState.nod(s.bites + ph * 0.06F);
-                x = 0.1F * Mth.sin(f * 0.055F + ph * 1.4F) + 0.09F * s.stride * Mth.sin(2 * s.gait + ph) - 0.5F * s.crane + eat * (0.22F + 0.26F * nod);
+                x = 0.1F * Mth.sin(f * 0.055F + ph * 1.4F) + 0.09F * s.stride * Mth.sin(2 * s.gait + ph) - 0.5F * s.crane - 0.22F * (s.run - s.gallop) + eat * (0.22F + 0.26F * nod);
                 y = 0.15F * Mth.sin(f * 0.033F + ph * 0.7F) - 0.25F * s.swing + 0.4F * s.sweepLate + 0.22F * eat * Mth.sin(bite * 0.5F + 0.8F);
                 z = 0.16F * Mth.sin(f * 0.041F + ph) + 0.1F * s.stride * Mth.sin(s.gait + ph);
             }
@@ -324,7 +338,7 @@ final class Limb {
             }
             case HOST_LEG -> {
                 if (this.index == 0) {
-                    x = -s.pitch;
+                    x = gallop(s, this.chain.step, this.chain.leap) - s.pitch;
                     y = -s.yaw;
                     z = -s.roll;
                 }
@@ -359,7 +373,7 @@ final class Limb {
     static float armX(ParasiteRenderState s, boolean left, float phase) {
         float turn = left ? 0 : Mth.PI;
         return 0.1F * Mth.sin(s.flow * 0.053F + phase) - 0.75F * s.pitch + 0.35F * s.trail - 1.05F * s.fore - 0.5F * Math.max(0, s.lift) - s.eat * (0.55F + 0.4F * Mth.cos(s.bites * Mth.PI + turn))
-                + 0.42F * s.stride * Mth.cos(s.gait + turn) + 0.12F * s.stride * Mth.sin(s.gait * 2 + turn);
+                + 0.42F * s.stride * Mth.cos(s.gait + turn) + 0.12F * s.stride * Mth.sin(s.gait * 2 + turn) + s.run * (0.6F * s.ease * Mth.cos(s.gait + turn) - 0.3F);
     }
 
     static float armZ(ParasiteRenderState s, boolean left) {
@@ -396,7 +410,7 @@ final class Limb {
             float own = s.seed * 0.7F + this.phase;
             float f = s.flow;
             if (this.name.contains("leg")) {
-                this.part.xRot -= s.pitch;
+                this.part.xRot += gallop(s, step(this.name), leap(this.name)) - s.pitch;
                 this.part.yRot -= s.yaw;
                 this.part.zRot -= s.roll;
             } else if (this.name.endsWith("_arm")) {
@@ -412,7 +426,7 @@ final class Limb {
             } else { // a head too heavy for its neck
                 float nod = ParasiteRenderState.nod(s.bites);
                 float loose = 0.35F + 0.65F * s.loose;
-                this.part.xRot += loose * (0.07F * Mth.sin(f * 0.057F + own) + 0.09F * s.stride * Mth.sin(2 * s.gait + 0.6F)) - 0.5F * s.crane + s.eat * (0.24F + 0.24F * nod);
+                this.part.xRot += loose * (0.07F * Mth.sin(f * 0.057F + own) + 0.09F * s.stride * Mth.sin(2 * s.gait + 0.6F)) - 0.5F * s.crane - 0.22F * (s.run - s.gallop) + s.eat * (0.24F + 0.24F * nod);
                 this.part.yRot += loose * 0.09F * Mth.sin(f * 0.031F + own) - 0.2F * s.swing + 0.35F * s.sweepLate + 0.24F * s.eat * Mth.sin(s.bites * Mth.PI + 0.8F);
                 this.part.zRot += loose * (0.13F * Mth.sin(f * 0.043F + own) + 0.09F * s.stride * Mth.sin(s.gait + 1)) - 0.4F * s.roll;
             }

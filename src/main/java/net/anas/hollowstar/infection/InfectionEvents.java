@@ -44,6 +44,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -61,6 +62,8 @@ public final class InfectionEvents {
     private static final int KILL = 10;
     private static final int KILL_PERSON = 25;
     private static final int SAMPLE_COOLDOWN = 10;
+    /** Blocks from which iron golems come to help. By themselves they only see 16. */
+    private static final double CALLS = 32;
 
     private InfectionEvents() {
     }
@@ -129,6 +132,10 @@ public final class InfectionEvents {
         if (taken > 0 && attacker != null && victim instanceof ServerPlayer player && Infection.isParasite(attacker)) {
             PlayerInfection.bitten(player, attacker, share);
             return;
+        }
+        if (taken > 0 && victim instanceof AbstractVillager && !Infection.isParasite(victim) && attacker instanceof Mob mob && Infection.isParasite(mob)) {
+            victim.level().getEntitiesOfClass(IronGolem.class, victim.getBoundingBox().inflate(CALLS), golem -> golem.getTarget() == null && !Infection.isParasite(golem) && !Infection.isTurning(golem))
+                    .forEach(golem -> golem.setTarget(mob));
         }
         if (taken > 0 && attacker != null && Infection.isParasite(attacker) && !Infection.isLarva(attacker) && Infection.canTake(victim)
                 && victim.getRandom().nextFloat() < (attacker.is(ModTags.SPREADS_FAST) ? SPREAD_FAST : SPREAD) * share) {

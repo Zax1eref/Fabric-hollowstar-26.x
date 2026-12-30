@@ -31,6 +31,11 @@ public class ParasiteRenderState extends LivingEntityRenderState {
     public float stride;
     /** How far the legs swing to the front and to the back, in radians. */
     public float step;
+    /** From 0 to 1: how much it runs instead of walking, and how much of that is a gallop on four legs. */
+    public float run;
+    public float gallop;
+    /** Below 1 for bodies that reach far, see {@link Sculpt#ease}. */
+    public float ease = 1;
     /** Several bodies in one: its arms do not swing with the steps, and the trunk takes one step for `tread` rounds of the gait. */
     public boolean huge;
     public float tread = 1;

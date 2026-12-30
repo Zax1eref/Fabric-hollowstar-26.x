@@ -4,6 +4,8 @@ import net.anas.hollowstar.ModEntities;
 import net.anas.hollowstar.ModItems;
 import net.anas.hollowstar.ModSounds;
 import net.anas.hollowstar.infection.Infection;
+import net.anas.hollowstar.taint.Creep;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -40,6 +42,8 @@ public class Carcass extends Entity {
     public static final int BITE = 15;
     private static final int MEAL = 60;
     private static final int BURNS_FOR = 50;
+    /** Ticks after which a block below it gets worse. */
+    private static final int ROTS = 20;
     /** Without a parasite this close nothing is left behind, so normal play is not littered with bodies. */
     private static final double RANGE = 32;
 
@@ -125,6 +129,8 @@ public class Carcass extends Entity {
                 this.discard();
             } else if (++this.age > LIFETIME) {
                 this.discard();
+            } else if (this.infected && this.onGround() && this.age % ROTS == 0) {
+                Creep.rot(level, BlockPos.containing(this.getRandomX(0.6), this.getY() - 0.2, this.getRandomZ(0.6)));
             }
         }
     }

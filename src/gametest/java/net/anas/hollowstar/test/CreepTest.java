@@ -321,13 +321,17 @@ public class CreepTest implements FabricClientGameTest {
             onLevel(world, level -> {
                 sick[0] = PlayerInfection.get(player(level));
                 say("10 seconds on rotten ground: " + sick[0] + "%");
-                check(sick[0] > 0 && sick[0] < 2, "10 seconds on rotten ground bring " + sick[0]);
+                check(sick[0] >= PlayerInfection.TAKES_HOLD && sick[0] < 16, "10 seconds on rotten ground bring " + sick[0]);
                 PlayerInfection.set(player(level), 0);
                 player(level).setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.CHITIN_BOOTS));
             });
             context.waitTicks(60);
             onLevel(world, level -> check(PlayerInfection.get(player(level)) == 0, "it gets through chitin: " + PlayerInfection.get(player(level))));
-            check(until(context, world, 1500, level -> List.of(cows).stream().anyMatch(cow -> cow.isRemoved() || Infection.isTurning(cow) || Infection.isParasite(cow))), "60 cows stand on rotten ground and nothing happens");
+            onLevel(world, level -> {
+                long healthy = List.of(cows).stream().filter(Infection::canTake).count();
+                say(healthy + " of 60 cows are healthy after 13 seconds on rotten ground");
+                check(healthy < 15, healthy + " of 60 cows stand on rotten ground and nothing happens");
+            });
         }
     }
 

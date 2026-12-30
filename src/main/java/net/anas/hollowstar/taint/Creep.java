@@ -74,9 +74,11 @@ public final class Creep {
     private static final Phase SPORED = Phase.PACKS;
     private static final int CLEARING = 1800;
 
-    /** Percent for every second that a player stands on ground that is wholly taken: the body can no longer win. */
+    /** Percent for every second that a healthy player stands on taken ground, for each of its stages, and once it has taken hold. */
+    private static final float CLINGS = 0.6F;
     private static final float SEEPS = 0.16F;
-    private static final int MOB_TAKEN = 120;
+    /** How likely it gets into a mob in one second, for each stage of the ground. */
+    private static final float MOB_TAKEN = 0.1F;
 
     private static final int[][] STEPS = new int[14][];
 
@@ -207,10 +209,11 @@ public final class Creep {
 
     /** How often one block wakes up in one tick. */
     private static double rate(ServerLevel level) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL || !level.getGameRules().get(GameRules.MOB_GRIEFING)) {
-            return 0;
-        }
-        return PACE[Outbreak.phase(level).number()] / STRIDE / Outbreak.DAY * level.getGameRules().get(SPEED) / 100;
+        return isStopped(level) ? 0 : PACE[Outbreak.phase(level).number()] / STRIDE / Outbreak.DAY * level.getGameRules().get(SPEED) / 100;
+    }
+
+    private static boolean isStopped(ServerLevel level) {
+        return level.getDifficulty() == Difficulty.PEACEFUL || !level.getGameRules().get(GameRules.MOB_GRIEFING) || level.getGameRules().get(SPEED) == 0;
     }
 
     private static void tick(ServerLevel level) {
@@ -436,6 +439,14 @@ public final class Creep {
         }
     }
 
+    /** Something taken lies dead on this block. It begins in any phase of the world, but only creeps on from there when the world is ready for it. */
+    public static void rot(ServerLevel level, BlockPos pos) {
+        int stage = Taint.stage(level, pos);
+        if (stage < Taint.WHOLE && !isStopped(level) && !Descent.isOver(level) && Taint.canTake(level.getBlockState(pos)) && !isWarm(level, pos)) {
+            Taint.set(level, pos, stage + 1);
+        }
+    }
+
     /** Takes up to so many blocks around these places at once. The first ones are the worst. */
     public static int soak(ServerLevel level, Collection<BlockPos> from, int amount) {
         RandomSource random = level.getRandom();
@@ -500,22 +511,24 @@ public final class Creep {
             return;
         }
         for (ServerPlayer player : level.players()) {
-            if (stands(level, player)) {
+            int stage = below(level, player);
+            if (stage > 0 && PlayerInfection.get(player) < PlayerInfection.TAKES_HOLD) {
+                PlayerInfection.expose(player, CLINGS * stage);
+            } else if (stage == Taint.WHOLE) {
                 PlayerInfection.seep(player, SEEPS);
             }
         }
-        if (time % 100 == 7) {
-            List<Mob> taken = new ArrayList<>();
-            for (Entity entity : level.getAllEntities()) {
-                if (entity instanceof Mob mob && level.getRandom().nextInt(MOB_TAKEN) == 0 && Infection.canTake(mob) && stands(level, mob)) {
-                    taken.add(mob);
-                }
+        List<Mob> taken = new ArrayList<>();
+        for (Entity entity : level.getAllEntities()) {
+            if (entity instanceof Mob mob && Infection.canTake(mob) && level.getRandom().nextFloat() < MOB_TAKEN * below(level, mob)) {
+                taken.add(mob);
             }
-            taken.forEach(Infection::infect);
         }
+        taken.forEach(Infection::infect);
     }
 
-    private static boolean stands(ServerLevel level, LivingEntity somebody) {
-        return somebody.onGround() && !somebody.isSpectator() && !somebody.getItemBySlot(EquipmentSlot.FEET).is(ModTags.CHITIN_ARMOR) && Taint.stage(level, somebody.getOnPos()) == Taint.WHOLE;
+    /** How far the ground is taken that somebody touches with their feet. */
+    private static int below(ServerLevel level, LivingEntity somebody) {
+        return somebody.onGround() && !somebody.isSpectator() && !somebody.getItemBySlot(EquipmentSlot.FEET).is(ModTags.CHITIN_ARMOR) ? Taint.stage(level, somebody.getOnPos()) : 0;
     }
 }
