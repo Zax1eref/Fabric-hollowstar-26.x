@@ -139,6 +139,9 @@ public class InfectionTest implements FabricClientGameTest {
             if (only == null || "infection-speed".equals(only)) {
                 speed(context, world);
             }
+            if (only == null || "infection-nearer".equals(only)) {
+                nearer(context, world);
+            }
             if (only == null || "infection-village".equals(only)) {
                 village(context, world);
             }
@@ -875,6 +878,98 @@ public class InfectionTest implements FabricClientGameTest {
                 level.setBlock(pos, GROUND, Block.UPDATE_CLIENTS);
             }
         });
+    }
+
+    /** Whatever hunts something far away turns to what shows up beside it. */
+    private static void nearer(ClientGameTestContext context, TestSingleplayerContext world) {
+        onLevel(world, level -> Outbreak.set(level.getServer(), Phase.FALLEN_VILLAGES));
+        List<EntityType<? extends Mob>> types = new ArrayList<>();
+        onLevel(world, level -> types.addAll(hosts(level)));
+        types.addAll(ModEntities.PARASITES.values());
+        types.addAll(ModEntities.BROODS.values());
+        types.addAll(ModEntities.APEXES.values());
+        types.remove(EntityTypes.ENDER_DRAGON); // it chooses after every dive
+        types.remove(ModEntities.PARASITES.get(ParasiteKind.LARVA)); // it wants a host, not prey
+        String some = System.getenv("SHOWCASE_MOBS");
+        types.removeIf(type -> some != null && !List.of(some.split(",")).contains(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()));
+        List<String> idle = new ArrayList<>();
+        int turned = 0;
+        for (int from = 0; from < types.size(); from += 9) {
+            List<EntityType<? extends Mob>> row = types.subList(from, Math.min(types.size(), from + 9));
+            Mob[] hunters = new Mob[row.size()];
+            List<Mob> near = new ArrayList<>();
+            onLevel(world, level -> {
+                clear(level);
+                BlockPos.betweenClosed(-20, FLOOR, -20, 20, FLOOR, 20).forEach(pos -> level.setBlock(pos, GROUND, Block.UPDATE_CLIENTS)); // a creeper was here
+                for (int i = 0; i < row.size(); i++) {
+                    pig(level, 14, i * 4 - 16);
+                    Mob one = spawn(level, row.get(i), -12, i * 4 - 16, -90);
+                    hunters[i] = Infection.isParasite(one) ? one : Infection.turn(one, 1);
+                    sturdy(hunters[i]);
+                }
+            });
+            context.waitTicks(30);
+            LivingEntity[] before = new LivingEntity[row.size()];
+            onLevel(world, level -> {
+                for (int i = 0; i < hunters.length; i++) {
+                    before[i] = prey(hunters[i]);
+                    near.add(pig(level, hunters[i].getX() - 3.5 - hunters[i].getBbWidth() / 2, hunters[i].getZ() - 0.5));
+                }
+            });
+            boolean[] did = new boolean[row.size()];
+            int[] changes = new int[row.size()];
+            LivingEntity[] last = before.clone();
+            for (int t = 0; t < 60; t++) {
+                context.waitTick();
+                onLevel(world, level -> {
+                    for (int i = 0; i < hunters.length; i++) {
+                        LivingEntity now = prey(hunters[i]);
+                        did[i] |= near.contains(now);
+                        changes[i] += now != null && now != last[i] ? 1 : 0;
+                        last[i] = now == null ? last[i] : now;
+                    }
+                });
+            }
+            for (int i = 0; i < hunters.length; i++) {
+                String name = BuiltInRegistries.ENTITY_TYPE.getKey(row.get(i)).getPath();
+                if (before[i] == null) {
+                    idle.add(name + (did[i] ? "+" : "-"));
+                    continue;
+                }
+                turned += did[i] ? 1 : 0;
+                check(did[i], name + " does not care about what is closer");
+                check(changes[i] <= 3, name + " changes its mind " + changes[i] + " times in 3 seconds");
+            }
+        }
+        System.out.println("[infection] nearer: " + turned + " of " + types.size() + " turned, had no prey before (+ found the near one): " + idle);
+        Mob[] apex = new Mob[1];
+        onLevel(world, level -> {
+            clear(level);
+            player(level).setGameMode(GameType.SURVIVAL);
+        });
+        world.getServer().runCommand("effect give @p resistance 30 4 true");
+        world.getServer().runCommand("tp @p 14.5 " + (FLOOR + 1) + " 0.5");
+        onLevel(world, level -> apex[0] = spawn(level, ModEntities.APEXES.values().iterator().next(), -8, 0, -90));
+        check(until(context, world, 100, level -> apex[0].getTarget() == player(level)), "a large one does not hunt a player");
+        onLevel(world, level -> pig(level, apex[0].getX() - 4, 0));
+        context.waitTicks(25);
+        onLevel(world, level -> {
+            check(apex[0].getTarget() == player(level), "a large one leaves a player for a pig");
+            player(level).setGameMode(GameType.SPECTATOR);
+        });
+    }
+
+    private static Mob pig(ServerLevel level, double x, double z) {
+        Mob pig = spawn(level, EntityTypes.PIG, x, z, 90);
+        pig.setNoAi(true);
+        sturdy(pig);
+        return pig;
+    }
+
+    /** Those that think with a brain do not show their target. */
+    private static LivingEntity prey(Mob hunter) {
+        return hunter.getTarget() != null ? hunter.getTarget() : hunter.getGoalSelector().getAvailableGoals().stream().map(goal -> goal.getGoal())
+                .filter(net.anas.hollowstar.entity.ai.HuntGoal.class::isInstance).map(goal -> ((net.anas.hollowstar.entity.ai.HuntGoal) goal).prey()).filter(java.util.Objects::nonNull).findFirst().orElse(null);
     }
 
     /** Villagers run from anything taken, and iron golems go for it, whatever it once was. */

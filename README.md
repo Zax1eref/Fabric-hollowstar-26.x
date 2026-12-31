@@ -2,6 +2,11 @@
 
 A cosmic horror mod about parasites from outer space, for Fabric on Minecraft 26.3.
 
+## v0.24.1: the closest one
+
+- Whatever hunts looks around twice per second and turns to prey that is clearly closer than the one it is after, less than about 70 % of the distance. It used to stay with the first one until that was dead or gone. The large Hollow and The Xenyx still do not leave a player for an animal, only for a closer player.
+- A taken evoker no longer hunts the vexes it calls.
+
 ## v0.24.0: villages fight back
 
 - Whoever in a village sees a parasite first runs to the bell and rings it. Everybody who hears it runs into a house and stays there until the last parasite within 32 blocks is gone.

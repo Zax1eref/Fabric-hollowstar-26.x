@@ -53,6 +53,7 @@ import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
@@ -61,6 +62,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -157,7 +159,7 @@ public final class Infection {
         if (other == hunter || !other.isAlive() || isParasite(other) || isTurning(other) || !other.canBeSeenAsEnemy()) {
             return false;
         }
-        if (other.hasEffect(ModEffects.KIN)) {
+        if (other.hasEffect(ModEffects.KIN) || other instanceof Vex vex && vex.getOwner() == hunter) { // an evoker needs its own
             return false;
         }
         if (other instanceof Player) {
@@ -167,6 +169,20 @@ public final class Infection {
             return false;
         }
         return !other.isInWater() || hunter.isInWater() || hunter instanceof Apex || Locomotion.swims(hunter);
+    }
+
+    /** The nearest prey that it sees, if that is clearly closer than what it hunts now, or it would run to and fro between two. */
+    public static LivingEntity closest(Mob hunter, LivingEntity prey) {
+        double near = hunter.distanceToSqr(prey) / 2;
+        boolean people = prey instanceof Player && (hunter instanceof Apex || hunter instanceof HiveMind); // the great ones do not leave a player for a cow
+        return hunter.level().getEntitiesOfClass(LivingEntity.class, hunter.getBoundingBox().inflate(Math.sqrt(near)),
+                        other -> hunter.distanceToSqr(other) < near && (!people || other instanceof Player) && isPrey(hunter, other)).stream()
+                .sorted(Comparator.comparingDouble(hunter::distanceToSqr)).filter(hunter.getSensing()::hasLineOfSight).findFirst().orElse(prey);
+    }
+
+    /** Whether it looks around for something closer in this tick. */
+    public static boolean looksAround(Mob hunter) {
+        return (hunter.tickCount + hunter.getId()) % 10 == 0;
     }
 
     // ------------------------------------------------------------ running
@@ -516,6 +532,9 @@ public final class Infection {
             }
             sharpen(mob);
             harden(mob);
+        }
+        if (looksAround(mob) && mob.getTarget() != null && !(mob instanceof EnderDragon)) { // the dragon chooses again after every dive
+            mob.setTarget(closest(mob, mob.getTarget()));
         }
         March.tick(level, mob);
         if (stage >= MAX_STAGE && !(mob instanceof HiveMind)) {

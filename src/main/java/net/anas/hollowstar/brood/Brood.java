@@ -455,7 +455,7 @@ public class Brood extends Monster {
         if (this.tickCount % 10 != 0) {
             return;
         }
-        if (this.getTarget() == null || !this.getTarget().isAlive()) { // it has no eyes, so nothing that stands in between helps
+        if (this.getTarget() == null || !this.getTarget().isAlive() || Act.gap(this, this.getTarget()) >= FEELS) { // it has no eyes, so nothing that stands in between helps
             this.setTarget(level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(FEELS), other -> Infection.isPrey(this, other)).stream()
                     .min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null));
         }

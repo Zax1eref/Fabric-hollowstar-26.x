@@ -67,6 +67,10 @@ public class HuntGoal extends Goal {
         return Infection.isPrey(this.mob, other);
     }
 
+    public @Nullable LivingEntity prey() {
+        return this.prey;
+    }
+
     @Override
     public boolean canContinueToUse() {
         return this.prey != null && this.unseen < 100 && this.wants(this.prey) && this.mob.distanceToSqr(this.prey) < Mth.square(this.range() * 1.5);
@@ -96,6 +100,10 @@ public class HuntGoal extends Goal {
     public void tick() {
         if (this.prey == null || !(this.mob.level() instanceof ServerLevel level)) {
             return;
+        }
+        if (Infection.looksAround(this.mob)) {
+            this.prey = Infection.closest(this.mob, this.prey);
+            this.mob.setTarget(this.prey);
         }
         this.unseen = this.mob.getSensing().hasLineOfSight(this.prey) ? 0 : this.unseen + 1;
         this.mob.getLookControl().setLookAt(this.prey, 30, 30);
