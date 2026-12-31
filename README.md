@@ -2,6 +2,11 @@
 
 A cosmic horror mod about parasites from outer space, for Fabric on Minecraft 26.3.
 
+## v0.26.1: a larva does not bite its host
+
+- A larva no longer bites the body it wants, neither before it jumps on nor while it digs itself in. Since v0.24.1 it did that whenever a player was near.
+- While it digs, it bites nobody else either.
+
 ## v0.26.0: take it home, if you dare
 
 ### Infected blocks are items

@@ -11,6 +11,7 @@ import net.anas.hollowstar.entity.Parasite;
 import net.anas.hollowstar.entity.ParasiteKind;
 import net.anas.hollowstar.entity.RisenPlayer;
 import net.anas.hollowstar.infection.Infection;
+import net.anas.hollowstar.infection.PlayerInfection;
 import net.anas.hollowstar.infection.ModAttachments;
 import net.anas.hollowstar.meteor.Meteors;
 import net.anas.hollowstar.moves.Moves;
@@ -115,6 +116,9 @@ public class InfectionTest implements FabricClientGameTest {
                 changing(context, world);
                 walls(context, world);
             }
+            if (rules || "infection-larva".equals(only)) {
+                prey(context, world);
+            }
             if (hosts) {
                 everyMob(context, world);
             }
@@ -207,6 +211,55 @@ public class InfectionTest implements FabricClientGameTest {
             check(held.values().stream().allMatch(n -> n >= 11 && n <= 13), "larvae hold on for " + held.values().stream().map(n -> n * 5).toList() + " ticks instead of 60");
             check(all(level, Cow.class).stream().allMatch(Infection::isTurning), "some larvae did not infect their host");
         });
+    }
+
+    /** With somebody to hunt right next to them they still take the cows without a bite, and bite nobody while they dig. */
+    private static void prey(ClientGameTestContext context, TestSingleplayerContext world) {
+        Map<Parasite, Cow> dig = new LinkedHashMap<>();
+        for (boolean holds : new boolean[]{true, false}) {
+            dig.clear();
+            onLevel(world, level -> {
+                clear(level);
+                ServerPlayer player = player(level);
+                player.connection.teleport(0.5, FLOOR + 1, 0.5, 0, 20);
+                player.setGameMode(GameType.SURVIVAL);
+                player.setHealth(player.getMaxHealth());
+                PlayerInfection.set(player, 0);
+                for (int i = 0; i < 6; i++) {
+                    double x = Math.cos(i * Math.PI / 3);
+                    double z = Math.sin(i * Math.PI / 3);
+                    double far = holds ? 1.6 : 6;
+                    Cow cow = (Cow) spawn(level, EntityTypes.COW, 0.5 + x * far, 0.5 + z * far, 0);
+                    cow.setNoAi(true);
+                    Parasite larva = spawn(level, ModEntities.PARASITES.get(ParasiteKind.LARVA), 0.5 + x * (far + 3), 0.5 + z * (far + 3), 90);
+                    larva.setTarget(player);
+                    if (holds) {
+                        larva.latchOnto(cow);
+                    }
+                    dig.put(larva, cow);
+                }
+            });
+            if (!holds) {
+                world.getServer().runCommand("effect give @p resistance 30 4 true"); // those that find no cow go for the player
+            }
+            float[] worst = {0, 0, 0};
+            for (int i = 0; i < 50; i++) {
+                context.waitTicks(holds ? 1 : 4);
+                onLevel(world, level -> dig.forEach((larva, cow) -> {
+                    worst[0] = Math.max(worst[0], cow.getMaxHealth() - cow.getHealth());
+                    worst[1] = Math.max(worst[1], player(level).getMaxHealth() - player(level).getHealth());
+                    worst[2] = Math.max(worst[2], larva.isPassenger() ? 1 : 0);
+                }));
+            }
+            onLevel(world, level -> {
+                System.out.printf(java.util.Locale.ROOT, "[infection] larvae %s: cows lost up to %.1f, the player %.1f%n", holds ? "that dig" : "that look for a host", worst[0], worst[1]);
+                check(worst[2] > 0, "no larva held on");
+                check(worst[0] == 0, "a larva bites the body it wants" + (holds ? " while it digs in" : ""));
+                check(!holds || worst[1] == 0 && PlayerInfection.get(player(level)) == 0, "a larva bites the player while it digs into a cow");
+                player(level).setGameMode(GameType.SPECTATOR);
+                PlayerInfection.set(player(level), 0);
+            });
+        }
     }
 
     private static void medicine(TestSingleplayerContext world) {

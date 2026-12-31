@@ -46,6 +46,7 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A larva or a mob that a larva has taken over. The stage decides its look, size, health and damage.
@@ -217,6 +218,17 @@ public class Parasite extends Monster {
     @Override
     public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
         return super.isInvulnerableTo(level, source) || this.burrowed > 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+    }
+
+    /** A larva never bites what it could live in. {@link TakeHostGoal} finds those. */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        super.setTarget(this.kind == ParasiteKind.LARVA && Infection.canTake(target) ? null : target);
+    }
+
+    @Override
+    public boolean isWithinMeleeAttackRange(LivingEntity target) {
+        return !(this.kind == ParasiteKind.LARVA && this.getVehicle() instanceof Mob) && super.isWithinMeleeAttackRange(target); // its head is inside of somebody
     }
 
     private void enter(Mob host) {
