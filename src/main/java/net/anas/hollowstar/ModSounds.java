@@ -198,7 +198,7 @@ public final class ModSounds {
     private static final String ANY = "any";
     private static final Map<String, Voice> VOICES = new HashMap<>();
     private static final Set<String> BONY = Set.of("skeleton", "stray", "bogged", "parched", "wither_skeleton", "skeleton_horse", "spider", "cave_spider", "silverfish",
-            "endermite", "armadillo", "goat", "sheep", "turtle", "creaking", "iron_golem", "copper_golem", "shulker", "chicken", "larva", "hugger", "burrower", "stalker", "healer", "flyer", "tendril");
+            "endermite", "armadillo", "goat", "sheep", "turtle", "creaking", "iron_golem", "copper_golem", "shulker", "chicken", "larva", "hugger", "burrower", "stalker", "healer", "flyer", "tendril", "ribtrap");
 
     private ModSounds() {
     }

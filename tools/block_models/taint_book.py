@@ -1588,6 +1588,15 @@ BOOK = [
 ]
 
 
+# Blocks that are a flat picture in the hand, for those whose picture there has another name than any texture of the block.
+FLAT = r'.*(_door|_sign|candle|_chain|lantern|campfire|dripstone|sulfur_spike)|bell|brewing_stand|cauldron|comparator|repeater|hopper|flower_pot|resin_clump|sniffer_egg|turtle_egg|sea_pickle|leaf_litter|pink_petals|wildflowers'
+FLAT_AS = {'pointed_dripstone': 'pointed_dripstone_up_tip', 'sulfur_spike': 'pointed_dripstone_up_tip', 'campfire': 'lantern', 'soul_campfire': 'lantern'}
+
+
+def flat(name):
+    return FLAT_AS.get(name, name.replace('_door', '_trapdoor'))
+
+
 def painter(name):
     return next((f for r, f in BOOK if re.fullmatch(r, name)), missing)
 

@@ -30,9 +30,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 
 /**
  * Blocks that are taken. They stay what they are, with their shape and everything they do, but something grows in them.
@@ -73,6 +75,21 @@ public final class Taint {
         LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
         TaintMap map = chunk == null ? null : chunk.getAttached(ModAttachments.TAINT);
         return map == null ? 0 : map.get(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** The taken block closest to a place that is as it should be, no further away than this. */
+    public static @Nullable BlockPos closest(ServerLevel level, BlockPos from, int reach, int up, Predicate<BlockPos> suits) {
+        // most land is healthy, and there is no block to look at then
+        if (ChunkPos.rangeClosed(ChunkPos.containing(from.offset(-reach, 0, -reach)), ChunkPos.containing(from.offset(reach, 0, reach)))
+                .map(at -> level.getChunkSource().getChunkNow(at.x(), at.z())).noneMatch(chunk -> chunk != null && chunk.hasAttached(ModAttachments.TAINT))) {
+            return null;
+        }
+        for (BlockPos pos : BlockPos.withinBoxByManhattanDistance(from, reach, up, reach)) {
+            if (stage(level, pos) > 0 && suits.test(pos)) {
+                return pos.immutable();
+            }
+        }
+        return null;
     }
 
     /** The same for a block that may just have been broken. */

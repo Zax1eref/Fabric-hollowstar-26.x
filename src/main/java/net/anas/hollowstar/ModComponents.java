@@ -13,7 +13,7 @@ public final class ModComponents {
     public static final DataComponentType<Integer> FUEL = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, HollowStar.id("fuel"),
             DataComponentType.<Integer>builder().persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
-    /** Something grows in this food. */
+    /** Something grows in this food or block. */
     public static final DataComponentType<Unit> ROTTEN = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, HollowStar.id("rotten"),
             DataComponentType.<Unit>builder().persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC).build());
 

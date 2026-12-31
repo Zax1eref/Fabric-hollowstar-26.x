@@ -4,14 +4,19 @@ import net.anas.hollowstar.HollowStar;
 import net.anas.hollowstar.ModParticles;
 import net.anas.hollowstar.ModSounds;
 import net.anas.hollowstar.client.InfectedSkins;
+import net.anas.hollowstar.food.Rot;
+import net.anas.hollowstar.mixin.client.SkullBlockRendererAccessor;
 import net.anas.hollowstar.mixin.client.SpriteSourcesAccessor;
 import net.anas.hollowstar.taint.Taint;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.PlayerSkinRenderCache;
 import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.UvMapping;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -20,14 +25,20 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.SkullBlock;
+import org.jspecify.annotations.Nullable;
 
 /** Shows which blocks are taken. */
 public final class TaintClient {
     /** The chest, bell or pot that is being drawn at the moment, and its stage. Only used by the thread that draws. */
     private static BlockPos drawn = BlockPos.ZERO;
     private static int stage;
+    /** The head that is being drawn, if it is an item. */
+    private static @Nullable RenderType skull;
     /** So many blocks around the player are looked at in one tick. */
     private static final int LOOKS = 40;
 
@@ -40,6 +51,8 @@ public final class TaintClient {
         ClientTickEvents.END_LEVEL_TICK.register(TaintClient::stir);
         ModelLoadingPlugin.register(plugin -> plugin.modifyBlockModelAfterBake().register((model, context) ->
                 BuiltInRegistries.BLOCK.getKey(context.state().getBlock()).getNamespace().equals("minecraft") ? new InfectedBlockModel(model) : model));
+        ModelLoadingPlugin.register(plugin -> plugin.modifyItemModelAfterBake().register((model, context) ->
+                BuiltInRegistries.ITEM.getValue(context.itemId()) instanceof BlockItem item && Rot.canHold(item) ? new InfectedItemModel(model, item.getBlock()) : model));
     }
 
     /** Flies over what is rotten, drops from ceilings, and now and then a sound as if something turned over in the ground. */
@@ -66,13 +79,41 @@ public final class TaintClient {
     }
 
     public static void draw(BlockEntityRenderState state, Runnable renderer) {
-        drawn = state.blockPos;
-        stage = drawn == null ? 0 : TaintView.stage(drawn);
+        draw(state.blockPos, state.blockPos == null ? 0 : TaintView.stage(state.blockPos), null, renderer);
+    }
+
+    static void draw(BlockPos pos, int taken, @Nullable RenderType head, Runnable renderer) {
+        drawn = pos;
+        stage = taken;
+        skull = head;
         try {
             renderer.run();
         } finally {
             stage = 0;
+            skull = null;
         }
+    }
+
+    public static RenderType skull(RenderType healthy) {
+        return skull == null ? healthy : skull;
+    }
+
+    /** A head looks as if its owner had been taken. `owner` is the one whose skin it has, if there is one. Null if it does not change. */
+    public static @Nullable RenderType skull(SkullBlock.Type type, @Nullable Object owner, int stage) {
+        if (stage == 0 || !(type instanceof SkullBlock.Types known)) {
+            return null;
+        }
+        EntityType<?> mob = switch (known) {
+            case SKELETON -> EntityTypes.SKELETON;
+            case WITHER_SKELETON -> EntityTypes.WITHER_SKELETON;
+            case PLAYER -> EntityTypes.PLAYER;
+            case ZOMBIE -> EntityTypes.ZOMBIE;
+            case CREEPER -> EntityTypes.CREEPER;
+            case PIGLIN -> EntityTypes.PIGLIN;
+            case DRAGON -> EntityTypes.ENDER_DRAGON;
+        };
+        Identifier texture = owner instanceof PlayerSkinRenderCache.RenderInfo player ? player.playerSkin().body().texturePath() : SkullBlockRendererAccessor.hollowstar$skins().get(type);
+        return SkullBlockRenderer.getSkullRenderType(type, InfectedSkins.dead(texture, mob, stage));
     }
 
     /** The texture for a part of the block entity that is being drawn. */

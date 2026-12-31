@@ -62,6 +62,9 @@ public final class Moves {
     public static Vec3 holds(LivingEntity mob, Entity prey) {
         Performance performance = performance(mob);
         Stance stance = performance == null ? Stance.GULP : performance.stance();
+        if (mob instanceof Brood brood && brood.kind() == BroodKind.RIBTRAP) { // both halves are round it
+            return mob.position().add(prey.getVehicleAttachmentPoint(mob)).add(0, 0.2, 0);
+        }
         Vec3 at = switch (stance) {
             case DIVE -> mob.position().add(0, -prey.getBbHeight() * 0.9, 0);
             case LEAP -> mob.position().add(0, Math.max(0, (mob.getBbHeight() - prey.getBbHeight()) / 2), 0);

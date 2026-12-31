@@ -1,6 +1,6 @@
 # name | group | what it does | what to do
 # a/b/c is the number for stage 2, 3 and 4
-larva | own | Jumps on a body and digs itself in within 3 seconds. | Kill it before it is inside. Keep it away from animals.
+larva | own | Crawls and swims. Jumps on a body and digs itself in within 3 seconds. | Kill it before it holds on. Nothing hurts it while it digs.
 hive_heart | own | Roots and teeth come up where you stand, and its ribs snap shut on those who come close. | Cut every blood knot first. Then use fire.
 hive_mind | own | Six arms, one for each kin. Its eye makes you ill, and it learns your face. | Look away. Strike the side whose arm you want gone.
 
@@ -16,6 +16,9 @@ healer | pure | Heals the others through a vein and throws needles. | Kill it be
 flyer | pure | Dives through you and drops face huggers. Shoots its own ribs. | Stand under a roof. Use a bow when it turns.
 queen | pure | Gives birth all the time, and sweeps everything behind her away. | Fire. Kill her first, the young never end.
 tendril | pure | An arm of an old hive. It comes out of the ground, holds you and throws you. | Walk 9 blocks around it. It dies with the heart.
+sunface | pure | A flower round a hive. Its face follows you, and it spits its teeth from 24 blocks away. | Fire. It cannot follow you behind a wall.
+ribtrap | pure | A rib cage that lies open round a hive. It shuts on whoever steps in, and chews. | Look where you walk. Tap sneak to get out, or burn it.
+lungbloom | pure | Breathes in and pulls you closer. Then it breathes out a fog that makes you ill. | Walk away while it breathes in, or burn it.
 cow | farm | Charges in a straight line, straight through doors. | Step aside, or let it run into a wall.
 pig | farm | Its belly swells and bursts, and 2/3/4 larvae come out. | Get 5 blocks away.
 sheep | farm | The bone wool stands up and flies off as a fan of spines. | Stand behind something.

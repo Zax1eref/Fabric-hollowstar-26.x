@@ -111,6 +111,19 @@ final class PlantShapes {
         }
     }
 
+    /** The whole plant on its own, as large as it gets. Returns its texture. */
+    static TextureAtlasSprite item(QuadEmitter out, Plants.Rule rule, BlockState state) {
+        Pen pen = new Pen(out, rule.shape(), 0);
+        int last = rule.kind() == Plants.Kind.JOINT ? 0 : rule.kind() == Plants.Kind.GROUND && rule.by() != null ? rule.step(state) : rule.shape().steps - 1;
+        pen.on(Direction.SOUTH, Direction.UP, 0.5F, 0, 0.5F).draw(3, last, rule.look(0));
+        if (rule.kind() == Plants.Kind.JOINT) {
+            for (Direction way : AROUND) {
+                pen.at(way.getOpposite(), way, Direction.DOWN).draw(3, 1, rule.look(0));
+            }
+        }
+        return pen.sprite;
+    }
+
     /** What grows out of the free sides of trunks, leaves and fruit. */
     static void grow(QuadEmitter out, BlockAndTintGetter level, BlockPos pos, BlockState state, Plants.Rule rule, int stage) {
         Direction.Axis trunk = state.hasProperty(BlockStateProperties.AXIS) ? state.getValue(BlockStateProperties.AXIS) : null;

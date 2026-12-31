@@ -35,7 +35,8 @@ public enum ShotKind {
     SKULL(0, 0.45F, ModParticles.SHADE, ModSounds.SHATTER),
     SCALE(0.015, 0.35F, null, ModSounds.SHATTER),
     PEARL(0.045, 0.8F, ModParticles.BLOOD, ModSounds.PEARL),
-    TIMBER(0.045, 0.7F, null, ModSounds.TIMBER);
+    TIMBER(0.045, 0.7F, null, ModSounds.TIMBER),
+    TOOTH(0.012, 0.3F, ModParticles.BLOOD, ModSounds.BONE_HIT);
 
     /** Blocks per tick and tick. */
     public final double gravity;

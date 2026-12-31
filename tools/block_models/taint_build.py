@@ -1,6 +1,7 @@
 """Paints the infected look of every block of the game.
 
-    python tools/block_models/taint_build.py <folder with the game's textures/block> <assets/hollowstar> [sheet folder] [name,name]
+    python tools/block_models/taint_build.py <folder with the game's textures/block> <assets/hollowstar> [name,name]
+    python tools/block_models/taint_build.py <folder with the game's textures/item> <assets/hollowstar>    those that are flat in the hand
 """
 import json
 import os
@@ -34,7 +35,7 @@ def moves(meta):
 def one(job):
     name, src, out = job
     base = first(f'{src}/{name}.png')
-    painter = book.painter(name)
+    painter = book.painter(book.flat(name) if src.rstrip('/').endswith('item') else name)
     if painter is None:
         return name, None, None
     if name in book.HOSTS:
@@ -66,23 +67,26 @@ def names(src):
     return sorted(f[:-4] for f in os.listdir(src) if f.endswith('.png'))
 
 
-def build(src, assets=None, only=None):
-    out = assets and f'{assets}/textures/infected/block'
+def build(src, assets=None, only=None, kind='block'):
+    out = assets and f'{assets}/textures/infected/{kind}'
     if out:
         os.makedirs(out, exist_ok=True)
     jobs = [(n, src, out) for n in names(src) if not only or re.fullmatch(only, n)]
     with ProcessPoolExecutor(8) as pool:
         done = list(pool.map(one, jobs, chunksize=12))
-    if out and not only:  # what the game has to know about the sheets: how large a look is, how many there are, and the colour of the biome
+    if out and (not only or kind == 'item'):  # what the game has to know about the sheets: how large a look is, how many there are, and the colour of the biome
         index = {}
         for name, _, sheet in done:
             if sheet is not None:
                 h, w = sheet.shape[0] // 3, first(f'{src}/{name}.png').shape[1]
-                index[f'block/{name}'] = [w, h, sheet.shape[1] // w] + ([sum(v << s for v, s in zip(book.TINT[name], (16, 8, 0))), int(bool(re.fullmatch('.*(leaves|water).*', name)))] if name in book.TINT else [])
-        write_index(assets, 'block', index)
+                index[f'{kind}/{name}'] = [w, h, sheet.shape[1] // w] + ([sum(v << s for v, s in zip(book.TINT[name], (16, 8, 0))), int(bool(re.fullmatch('.*(leaves|water).*', name)))] if name in book.TINT else [])
+        write_index(assets, kind, index)
     return done
 
 
 if __name__ == '__main__':
-    done = build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    if sys.argv[1].rstrip('/').endswith('item'):
+        done = build(sys.argv[1], sys.argv[2], book.FLAT, 'item')
+    else:
+        done = build(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     print(sum(l is not None for _, _, l in done), 'textures,', sum(l.shape[1] // max(1, first(f'{sys.argv[1]}/{n}.png').shape[1]) * 3 for n, _, l in done if l is not None), 'looks; left alone:', ' '.join(n for n, _, l in done if l is None))

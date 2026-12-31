@@ -2,6 +2,37 @@
 
 A cosmic horror mod about parasites from outer space, for Fabric on Minecraft 26.3.
 
+## v0.26.0: take it home, if you dare
+
+### Infected blocks are items
+
+- A block that is broken where something grows in it now stays infected: at stage 1 half of them, after that all of them. It looks in your inventory, in your hand and on the ground as it looks in the world. Break it with silk touch or without, both work.
+- Every block of the game that can be infected can be had, more than 1,000 of them. They have a tab of their own in creative mode, **Hollow Star Infected Blocks**, and the middle mouse button picks them up infected.
+- Put one down and the infection goes on from there. Healthy and infected blocks do not stack with each other.
+- What you craft or cut out of infected blocks is infected. A furnace gives something clean, and fire cleans them once they are placed.
+- Ores still give their living parts, and food still rots as before.
+
+### Plants that guard the hive
+
+Three plants grow on every hive and up to 6 blocks around it, on its flesh and on infected ground: up to 3 at a young hive, 12 at the oldest. They come slowly out of the ground, never leave their place, and grow back while the heart lives. When it dies, they die.
+
+| Name | Health | What it does | How to survive it |
+|---|---|---|---|
+| Sunface | 46 to 120 | A flower with a face that turns to you. It spits its teeth from up to 24 blocks away. | It cannot follow you behind a wall. |
+| Ribtrap | 60 to 156 | A rib cage that lies open on the ground. It shuts on whoever steps in, and chews. | Look where you walk. Tap sneak to get out. |
+| Lungbloom | 50 to 130 | Breathes in and pulls you closer, then breathes out a fog that infects. | Walk away while it breathes in. A mask helps. |
+
+- Fire does two and a half times the damage to them.
+- Each has a spawn egg, a voice of its own and a page in the journal, and can be summoned: `/summon hollowstar:sunface`, `hollowstar:ribtrap`, `hollowstar:lungbloom`.
+- Hives that exist already grow them too.
+
+## v0.25.0: guards with a head on their shoulders
+
+- Villagers with a flamethrower no longer walk into infected ground to burn it. They start at its edge, burn what is closest first, and what is below their own feet before everything else. On the way to a parasite they burn the ground in front of them.
+- They go on until nothing is left: within 24 blocks of them, up to 48 blocks from their workplace or bell, also below grass, on walls and tree trunks and on the surface of water. Their fire goes 10 blocks deep and 10 blocks up a tree, so it does not grow back from there.
+- Villagers and wandering traders walk around infected ground if there is another way, and step off it when it reaches them.
+- A cleric also cures iron golems before they turn.
+
 ## v0.24.1: the closest one
 
 - Whatever hunts looks around twice per second and turns to prey that is clearly closer than the one it is after, less than about 70 % of the distance. It used to stay with the first one until that was dead or gone. The large Hollow and The Xenyx still do not leave a player for an animal, only for a closer player.
@@ -239,7 +270,7 @@ The infection no longer stops at craters and hives. It creeps from block to bloc
 ### What it does to a block
 
 - Every block of the game that can be infected has an infected look of its own, in 3 stages: stained, half taken, wholly taken. Planks grow gums and teeth, leaves turn to lungs, water turns to blood. Heads look as if their owners had been taken.
-- An infected block stays what it was. Doors open, chests keep what is in them, and you can break it. What you break or build anew is clean.
+- An infected block stays what it was. Doors open, chests keep what is in them, and you can break it. Since v0.26.0 it is still infected when you pick it up.
 - Whoever stands on it gets infected, the sooner the further the ground is (since v0.23.0). On ground that is wholly taken an infection never stops to rise. Clothes that protect against infection protect here too.
 - Animals and villagers that stand on it are taken without any larva.
 - Flies hang over rotten ground, and blood drips from rotten ceilings.
@@ -260,7 +291,7 @@ It leaks out of the rim of every meteor crater and from under every hive.
 
 | What | What it does |
 |---|---|
-| Shovel, pickaxe, axe | Breaking a block takes the infection with it. |
+| Shovel, pickaxe, axe | Breaking a block takes the infection with it, into your bag. |
 | Fire | Cleans the blocks it touches. |
 | Campfire, lava | Nothing within 3 blocks can be infected while it burns. A ring of campfires around a house keeps out the spores too. Water puts campfires out. |
 | Flamethrower | Burns the infection out of a block and leaves the block. It does not set your house on fire while there is something to clean. |

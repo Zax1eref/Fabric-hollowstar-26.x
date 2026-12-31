@@ -116,7 +116,8 @@ def drops():
            'stalker': [pool(item('minecraft:string', (1, 3), looting=True)), pool(item('larva_sample'), *chance(0.2))], 'bulwark': [pool(item('chitin_plate', (2, 4), looting=True))],
            'healer': [pool(item('infected_tissue', (2, 4), looting=True)), pool(item('minecraft:golden_apple'), *chance(0.05, 0.02))], 'flyer': [pool(item('mutated_bone', (1, 2), looting=True))],
            'queen': [pool(item('apex_core')), pool(item('venom_sac', (2, 4), looting=True)), pool(item('larva_sample', (1, 3))), pool(item('chitin_plate', (2, 5), looting=True))],
-           'tendril': [pool(item('mutated_bone', (1, 3), looting=True))]}
+           'tendril': [pool(item('mutated_bone', (1, 3), looting=True))], 'sunface': [pool(item('mutated_bone'), *chance(0.6))],
+           'ribtrap': [pool(item('mutated_bone', (1, 2), looting=True))], 'lungbloom': [pool(item('venom_sac'), *chance(0.6))]}
     for kind, pools in own.items():
         table(f'entities/{kind}', pools)
     # The star itself. The heart is not chance.

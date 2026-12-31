@@ -111,6 +111,12 @@ BROODS = {
         '    ..    ', '   .ff.   ', '  .fggf.  ', '  .fgff.  ', '  .ffgf.  ', '  .fgff.  ', '  .ffgf.  ', '   .ff.   ', '    ..    ')),
     'tendril': ('#4b3a3e #7a5c5c #a88480 #cdaaa0', '#a8620c #e8a21c #ffe27a', (
         ' b  b  b  ', ' f  f  f b', ' f  f  f f', ' ff f ff f', '  ffffff f', '  f.gg.ff ', '  fg..gf  ', '   f.gf   ', '    ff    ')),
+    'sunface': ('#5d4c4b #86726c #a8948a #dccdbd', '#8f1626 #d23344 #ff8080', (
+        'b  b  b  b', ' b bbbb b ', '  b    b  ', 'bb ..   bb', ' b ..  .b ', 'bb  ... bb', '  b ... b ', ' b bbbb b ', 'b   ff   b')),
+    'ribtrap': ('#3a1420 #64283a #95485a #bd7078', '#8f1626 #d23344 #ff8080', (
+        'b        b', 'b b    b b', 'b b b  b b', ' bb b bb b', ' b bffb bb', '  bfggfb b', ' bbfggfbb ', '   ffff   ', '    ff    ')),
+    'lungbloom': ('#64283a #95485a #bd7078 #dba09a', '#6e2c34 #b46f68 #e0a094', (
+        ' g  gg  g ', '  g gg g  ', ' gg....gg ', '   g..g   ', '    bb    ', ' ff bb ff ', 'fff bb fff', 'fff bb fff', ' f      f ')),
 }
 
 

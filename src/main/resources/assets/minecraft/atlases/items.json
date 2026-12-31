@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "type": "hollowstar:infected",
+      "prefixes": [
+        "item/"
+      ]
+    }
+  ]
+}

@@ -39,6 +39,8 @@ final class Flames {
     private static final float HURTS = 3.5F;
     private static final float HURTS_PARASITES = 7;
     private static final int RAYS = 3;
+    /** So far down and up guards burn it out, or it would come back from there. */
+    private static final int ROOTS = 10;
 
     /** When somebody last burned the infection out of a block. For so many ticks after that nothing around it catches fire. */
     private static final Map<LivingEntity, Long> CLEANING = new WeakHashMap<>();
@@ -73,7 +75,8 @@ final class Flames {
         }
         RandomSource random = level.getRandom();
         for (int i = 0; i < RAYS; i++) {
-            BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(stray(look, random, 0.13).scale(REACH)), ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, user));
+            BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(stray(look, random, 0.13).scale(REACH)),
+                    user instanceof Player ? ClipContext.Block.OUTLINE : ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, user)); // a guard cannot aim between blades of grass
             if (hit.getType() == HitResult.Type.BLOCK) {
                 touch(level, user, hit, random);
             }
@@ -97,6 +100,10 @@ final class Flames {
     private static void touch(ServerLevel level, LivingEntity user, BlockHitResult hit, RandomSource random) {
         BlockPos pos = hit.getBlockPos();
         if (user instanceof Player player && (!level.mayInteract(player, pos) || !player.mayBuild())) {
+            return;
+        }
+        if (!(user instanceof Player) && (Taint.burn(level, pos, random.nextInt(3) == 0) || Taint.burn(level, pos.above(), false))) {
+            BlockPos.betweenClosed(pos.offset(-1, -ROOTS, -1), pos.offset(1, ROOTS, 1)).forEach(root -> Taint.set(level, root, 0));
             return;
         }
         if (!level.getFluidState(pos).isEmpty()) {

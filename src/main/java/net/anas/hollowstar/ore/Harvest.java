@@ -55,6 +55,6 @@ public final class Harvest {
 
     static ItemStack turned(ItemStack drop) {
         Item part = TURNED.get(drop.getItem());
-        return part == null ? drop : new ItemStack(part, drop.is(Items.GOLD_NUGGET) ? (drop.getCount() + NUGGETS - 1) / NUGGETS : drop.getCount());
+        return part == null ? Rot.infected(drop) : new ItemStack(part, drop.is(Items.GOLD_NUGGET) ? (drop.getCount() + NUGGETS - 1) / NUGGETS : drop.getCount());
     }
 }

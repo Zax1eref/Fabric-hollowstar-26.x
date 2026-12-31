@@ -178,6 +178,11 @@ public final class ModItems {
                     parameters.holders().lookupOrThrow(Registries.ITEM).get(Rot.CAN_ROT).ifPresent(foods -> foods.forEach(food -> output.accept(Rot.infected(new ItemStack(food)))));
                 })
                 .build());
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HollowStar.id("infected_blocks"), FabricCreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.hollowstar.infected_blocks"))
+                .icon(() -> Rot.infected(new ItemStack(Items.GRASS_BLOCK)))
+                .displayItems((parameters, output) -> BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(Rot::canHold).forEach(block -> output.accept(Rot.infected(block))))
+                .build());
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HollowStar.id("spawn_eggs"), FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.hollowstar.spawn_eggs"))
                 .icon(() -> ModEntities.spawnEgg(ParasiteKind.COW, Infection.MAX_STAGE))

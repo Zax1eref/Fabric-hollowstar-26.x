@@ -579,6 +579,9 @@ public final class Act {
     }
 
     private void turn(Vec3 way, float most) {
+        if (this.mob instanceof Brood brood && brood.kind() == BroodKind.RIBTRAP) {
+            return; // it lies there, it has no front
+        }
         float yaw = (float) Math.toDegrees(Math.atan2(way.z, way.x)) - 90;
         this.mob.setYRot(Mth.approachDegrees(this.mob.getYRot(), yaw, most));
         this.mob.setYHeadRot(this.mob.getYRot());

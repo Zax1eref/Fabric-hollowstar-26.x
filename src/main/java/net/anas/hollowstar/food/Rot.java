@@ -28,6 +28,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -47,7 +48,7 @@ import java.util.List;
 /**
  * Food that something grows in. It keeps its name and still fills the stomach, but it looks at whoever wants to eat it, and it does not
  * agree with anybody. It comes from infected plants, from chests that are taken and from the ground it was left on. Only fire cleans it:
- * what comes out of a furnace is healthy.
+ * what comes out of a furnace is healthy. Blocks that are broken where something grows in them are the same, and infect the place they are put.
  */
 public final class Rot {
     /** What it can grow in. The pictures and the words for every kind are made by tools/item_models/food.py. */
@@ -102,9 +103,22 @@ public final class Rot {
         return true;
     }
 
-    /** The same stack, with something in it. */
+    /** Whether this is a block that can be carried around while something grows in it. */
+    public static boolean canHold(ItemStack stack) {
+        return !stack.is(CAN_ROT) && canHold(stack.getItem()) && Taint.canTake(((BlockItem) stack.getItem()).getBlock().defaultBlockState());
+    }
+
+    /** The same before the tags are known. Seeds, string and redstone are not blocks, they only become one. */
+    public static boolean canHold(Item item) {
+        return item instanceof BlockItem placed && BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("minecraft") && BuiltInRegistries.ITEM.getKey(item).equals(BuiltInRegistries.BLOCK.getKey(placed.getBlock()));
+    }
+
+    /** The same stack, with something in it: food, or a block that is as much taken as the one it comes from. */
     public static ItemStack infected(ItemStack stack) {
-        infect(stack);
+        if (!is(stack) && !infect(stack) && canHold(stack)) {
+            stack.set(DataComponents.ITEM_NAME, Component.translatable("item.hollowstar.infected_block", stack.getItem().getName(stack)));
+            stack.set(ModComponents.ROTTEN, Unit.INSTANCE);
+        }
         return stack;
     }
 

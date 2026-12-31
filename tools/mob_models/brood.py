@@ -2,7 +2,7 @@
 Everything stands on y = 24 and looks along -z."""
 from anatomy import *  # noqa: F401,F403
 from anatomy import V, curve, frame_y, unit
-from apex import CLOT, DARK, GRISTLE, HOLE, LIPS, MEAT, PALE, VEIL, WAX, bone, bones, corpse, face, hand, singer, wrapped  # noqa: F401
+from apex import CLOT, DARK, GRISTLE, HOLE, LIPS, MEAT, PALE, VEIL, WAX, bone, bones, corpse, face, hand, rings, singer, wrapped  # noqa: F401
 from flesh import *  # noqa: F401,F403
 from hive import SLOW, lobe, meat, pipe, vessel  # noqa: F401
 from items import AMBER
@@ -603,4 +603,121 @@ def tendril():
     return m
 
 
-BROOD_ORDER = ['hugger', 'burrower', 'flyer', 'spitter', 'bloater', 'stalker', 'screamer', 'healer', 'bulwark', 'queen', 'tendril']
+# ================================================================ the ones that grow round a hive
+def upright_(part, tilt=0):
+    """The turn that makes something look along -z again, whatever it hangs on. `tilt` lowers the head."""
+    return to_euler(part.world()[:3, :3].T @ euler(tilt, 0, 0))
+
+
+@brood
+def sunface():
+    """A sunflower. The petals are fingers, the seeds are teeth, and it never turns to the sun."""
+    m = Model('stage1', seed=1321)
+    b = m.root('body', (0, 24, 0))
+    for i in range(7):  # it holds on to the ground
+        a = 2 * PI * i / 7 + .3
+        o = V(np.sin(a), 0, -np.cos(a))
+        limb(b, 'grip', curve([o * 1.2 + V(0, -4, 0), o * 4.5 + V(0, -4.6, 0), o * (8 + i % 3), o * (9.5 + i % 3) + V(0, 1.5, 0)], 4), [2.4, 2, 1.7, 1.3], lambda j, n: corpse(i + j, .2) if j < 3 else bone(.1, 1, .5))
+    S = curve([(0, 1, 0), (1.6, -9, 1.5), (-1.4, -20, 2.6), (.8, -31, 1.8), (0, -38, -1.4)], 9)
+    # The names of the parts matter: the game swings a 'root' or a 'stalk' like a tentacle, see Limb.java
+    p = limb(b, 'column', S, [4.4, 4.1, 3.9, 3.7, 3.5, 3.4, 3.3, 3.3, 3.2], lambda j, n: gut(j) if j % 3 == 1 else vessel(MEAT), sway=1.3, speed=.035, joint=vessel(MEAT), hinge=[('attack', 'x', -5)])
+    for k, (j, x) in enumerate(((3, 1), (5, -1))):  # two leaves of skin, with the hand still at the end
+        q = p[j].child('leaf', (x * 1.5, 1, 0), (0, x * -20, x * -58)).anim('sway', 'z', 5, .04, k * 2)
+        q.box(-2.5, 0, 0, 5, 9, 0, membrane(PALE, .06))
+        r = q.child('leaf', (0, 8.8, 0), (14, 0, x * -26)).anim('sway', 'z', 6, .04, k * 2 - .8)
+        r.box(-3.5, 0, 0, 7, 7, 0, membrane(PALE, .1))
+        hand(r, (0, 5.5, 0), (8, 0, 0), .8, corpse(k + 3, .14), 16, phase=k)
+    h = p[-1].child('neck', (0, 5, 0), upright_(p[-1], 8)).anim('look', 'x', .8).anim('aggro', 'x', -7).anim('sway', 'z', 4, .031)
+    h.mid(9, 9, 3, torn(1), at=(0, 0, 2.6)).mid(6, 6, 3, gut(2), at=(0, 0, 4.4))
+    for ring_, (n, r, l, w, out) in enumerate(((15, 6.4, 10, 2, 16), (15, 5.8, 7, 2, -12))):  # fingers, two rows of them
+        for i in range(n):
+            a = 2 * PI * (i + .5 * ring_) / n
+            f = h.child('ray', (np.sin(a) * r, -np.cos(a) * r, 1.2 - 1.2 * ring_), (0, 0, np.degrees(a) + 180))
+            g = f.child('finger', (0, 0, 0), (out, 0, 0)).anim('sway', 'x', 4, .05, i * 1.7 + ring_).anim('aggro', 'x', 14 - 8 * ring_).anim('attack', 'x', -34)
+            e = l - (i * 5) % 3
+            g.box(-w / 2, 0, -w / 2, w, int(round(e * .55)), w, corpse(i + 9 * ring_, .06))
+            g.child('finger', (0, e * .52, 0), (-20, 0, 0)).anim('sway', 'x', 6, .05, i * 1.7 - .6).anim('attack', 'x', -18).box(-w / 2, 0, -w / 2, w, int(round(e * .5)), w, bone(.12, 1, .42), -.15)
+    h.box(-6, -7, -1.5, 12, 14, 4, face(3)).box(-7, -5, -1.2, 14, 10, 3, face(4, False))
+    for x in SIDES:  # nothing is left in its eyes but a point that follows you
+        e = h.child('socket', (x * 3, -2.8, -1.6), (0, 0, x * 8))
+        e.mid(4, 4, 1, lambda f: f.fill(HOLE)).mid(3, 6, 1, lambda f: f.fill(HOLE))
+        e.child('white', (0, .3, -.4)).anim('sway', 'px', .5, .031).anim('sway', 'py', .4, .043, 1).mid(1, 1, 1, solid(WAX, .3))
+        for j in range(2):
+            e.child('tear', (x * (j - .6) * 1.1, 2.6, -.4)).box(-.5, 0, 0, 1, 5 - 2 * j, 0, membrane(CLOT, .1))
+    q = h.child('mouth', (0, 2.6, -1.7)).anim('pulse', 'x', .05, .05)
+    q.mid(8, 7, 1, lambda f: f.fill(HOLE)).mid(6, 9, 1, lambda f: f.fill(HOLE))
+    for r, n, l in ((4.2, 11, 3),):  # teeth all the way round, like seeds
+        for i in range(n):
+            a = 2 * PI * i / n
+            spike(q, (np.sin(a) * r, -np.cos(a) * r * 1.05, -.5), (-np.sin(a) * .9, np.cos(a) * .9, -.55), l, 1.4, 0, 1, .2)
+    return m
+
+
+@brood
+def ribtrap():
+    """A chest that was opened, and grows. Both halves lie flat on the ground until somebody stands on the heart."""
+    m = Model('stage1', seed=1322)
+    b = m.root('body', (0, 24, 0))
+    b.child('bed', (0, -.6, 0)).mid(9, 3, 26, gut(0)).mid(12, 2, 20, torn(2, MEAT)).mid(7, 3, 30, gut(1))
+    for i in range(9):  # the spine is below, and shows
+        b.child('knuckle', (0, -2.2, -13.2 + 3.3 * i), ((i * 37) % 13 - 6, 0, 0)).mid(3, 2, 2, bone(.4, .9, .3))
+    h = lobe(b, 'heart', (0, -4, .5), 3.4, (1, .85, 1.25), meat(CLOT), late=.2, amount=.12)
+    for k, (x, z) in enumerate(((1, -1), (-1, -1), (1, 1), (-1, 1))):
+        limb(h, 'vessel', curve([(x * 1.5, 0, z * 2.5), (x * 3.4, 1.5, z * 5.5), (x * 1.6, 3, z * 9)], 4), [1.5, 1.3, 1.1, 1], vessel(CLOT))
+    for x in SIDES:
+        s = b.child('half', (x * 2.6, -1.4, 0)).anim('aggro', 'z', x * -78).anim('attack', 'z', x * 12).anim('sway', 'z', 1.5, .04, x)
+        lo = 0 if x > 0 else -17
+        s.box(lo, -1, -11, 17, 1, 22, gut(3 + int(x), LUNG)).box(lo + (0 if x > 0 else 4), -.7, -14, 13, 1, 28, torn(4))
+        for i in range(7):
+            z = -12.6 + 4.2 * i
+            k = 1 - .05 * abs(i - 3)
+            R = curve([(0, -1.2, z), (x * 9 * k, -3.2, z * 1.05), (x * 18 * k, -3.6, z * 1.03), (x * 25 * k, -8, z * .92), (x * 27 * k, -14, z * .8)], 6)
+            limb(s, 'rib', R, [2.6, 2.4, 2.2, 1.9, 1.6, 1.1], bones(.24), sway=.6, speed=.04, phase=i)
+        for i in range(5):  # hair that feels steps, like that of a flytrap
+            s.child('hair', (x * (5 + (i * 7) % 9), -1, -9 + 4.5 * i), (180 + 12 * (i % 3 - 1), 0, x * 9)).anim('sway', 'x', 7, .05, i).box(-.5, 0, 0, 1, 5 + i % 3, 0, membrane(DARK, .1))
+    return m
+
+
+@brood
+def lungbloom():
+    """Two lungs that went on breathing. What they breathe out is not air."""
+    m = Model('stage1', seed=1323)
+    b = m.root('body', (0, 24, 0))
+    for i in range(6):
+        a = 2 * PI * i / 6 + .5
+        o = V(np.sin(a), 0, -np.cos(a))
+        limb(b, 'grip', curve([o + V(0, -3, 0), o * 5 + V(0, -3.4, 0), o * (9 + i % 2 * 2) + V(0, .8, 0)], 3), [2.6, 2.1, 1.5], lambda j, n: gut(i + j))
+    p = limb(b, 'pipe', curve([(0, 1, 0), (-.8, -9, 1), (.8, -20, 1.6), (0, -29, -.4)], 8), [4.6, 4.4, 4.2, 4, 4, 4, 4.2, 4.6], rings(), sway=1.2, speed=.035, joint=vessel(GRISTLE), hinge=[('attack', 'x', 5)])
+    for x in SIDES:  # a lung on each side
+        c = p[4].child('bronchus', (x * 1.6, 1.6, 0), (0, 0, x * -62))
+        c.box(-1.5, 0, -1.5, 3, 6, 3, rings())
+        g = c.child('lung', (0, 5.5, 0), upright_(c)).anim('pulse', 'x', .13, .05, .4 * x)
+        for i, (px, y, z, w, h, d) in enumerate(((3, -3, 0, 7, 8, 8), (4, 2.5, .5, 9, 8, 10), (3.6, 7.5, 0, 9, 6, 9), (2.6, -7, 0, 4, 4, 5), (5.4, 4.5, 2.6, 6, 8, 5))):
+            g.child('lobe', (x * px, y, z), ((i * 31) % 17 - 8, (i * 47) % 40 - 20, x * ((i * 23) % 15 - 7))).anim('pulse', 'x', .05, .05, i * .4).mid(w, h, d, alveoli(i))
+        for i in range(3):  # what drips out of it
+            g.child('drip', (x * (1.5 + 2.4 * i), 10, (i - 1) * 2)).anim('sway', 'x', 5, .05, i).box(-.5, 0, 0, 1, 4 + 2 * (i % 2), 0, membrane(CLOT, .15))
+    h = p[-1].child('neck', (0, 4, 0), upright_(p[-1], -38)).anim('look', 'x', .4).anim('sway', 'z', 4, .033)
+    h.mid(7, 7, 4, vessel(GRISTLE)).mid(9, 5, 3, gut(5, LIPS)).mid(5, 9, 3, gut(6, LIPS))
+    h.child('hole', (0, 0, -1.7)).mid(5, 5, 1, lambda f: f.fill(HOLE))
+    for i in range(6):  # tongues, open like a lily
+        a = 2 * PI * i / 6 + .5
+        t = h.child('ray', (np.sin(a) * 3, -np.cos(a) * 3, -1.2), (0, 0, np.degrees(a) + 180))
+        u = t.child('blade', (0, 0, 0), (-38, 0, 0)).anim('sway', 'x', 5, .05, i).anim('aggro', 'x', -14).anim('attack', 'x', 40)
+        u.box(-2, 0, -.5, 4, 6, 1, solid(LIPS, .12)).box(-.5, .3, -.8, 1, 5, 1, solid(CLOT, .1))
+        v = u.child('blade', (0, 5.8, 0), (32, 0, 0)).anim('sway', 'x', 7, .05, i - .7).anim('attack', 'x', 26)
+        v.box(-1.5, 0, -.5, 3, 5, 1, solid(LIPS, .2))
+        v.child('blade', (0, 4.8, 0), (40, 0, 0)).anim('sway', 'x', 9, .05, i - 1.4).box(-1, 0, -.5, 2, 4, 1, solid(LIPS, .28))
+    return m
+
+
+def alveoli(i=0):
+    """A lung from outside: bubbles with threads of blood between them."""
+    def paint(f):
+        w = np.sin(f.i * 1.9 + 2.4 * f.noise(f.P, 3.2, 100 + i)) * np.sin(f.j * 2.1 + 2.4 * f.noise(f.P, 3.2, 101 + i))
+        f.fill(LUNG, bias=.12 + .2 * w)
+        f.fill(CLOT, np.abs(w) < .09)
+        f.fill(NECRO, f.noise(f.P, 5, 104 + i) > .62, .05)
+    return paint
+
+
+BROOD_ORDER = ['hugger', 'burrower', 'flyer', 'spitter', 'bloater', 'stalker', 'screamer', 'healer', 'bulwark', 'queen', 'tendril', 'sunface', 'ribtrap', 'lungbloom']

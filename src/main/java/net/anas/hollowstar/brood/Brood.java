@@ -104,6 +104,7 @@ public class Brood extends Monster {
     public static final double FEELS = 9;
     private static final int WAITS = 160;
     private static final int RISES = 14;
+    private static final int GROWS = 50;
     /** Planks are 3 and stone is 6. */
     private static final float SOFT = 3.5F;
 
@@ -142,7 +143,7 @@ public class Brood extends Monster {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, kind.health(WEAKEST)).add(Attributes.ATTACK_DAMAGE, kind.damage(WEAKEST))
                 .add(Attributes.MOVEMENT_SPEED, kind.speed).add(Attributes.FLYING_SPEED, kind.speed).add(Attributes.FOLLOW_RANGE, 32)
                 .add(Attributes.STEP_HEIGHT, heavy ? 1.1 : 0.6).add(Attributes.ARMOR, heavy ? 10 : 4)
-                .add(Attributes.KNOCKBACK_RESISTANCE, kind == BroodKind.TENDRIL ? 1 : heavy ? 0.8 : 0);
+                .add(Attributes.KNOCKBACK_RESISTANCE, kind.body == BroodKind.Body.STANDS ? 1 : heavy ? 0.8 : 0);
     }
 
     @Override
@@ -150,7 +151,10 @@ public class Brood extends Monster {
         BroodKind.Body body = this.kind.body;
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, (other, level) -> Infection.isPrey(this, other)));
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12));
+        if (this.kind == BroodKind.RIBTRAP) {
+            return; // it lies there and does not move
+        }
+        this.goalSelector.addGoal(7, this.kind == BroodKind.SUNFACE ? new LookAtPlayerGoal(this, Player.class, 32, 1) : new LookAtPlayerGoal(this, Player.class, 12));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         if (body == BroodKind.Body.STANDS) {
             return;
@@ -277,11 +281,14 @@ public class Brood extends Monster {
                 this.setPos(wearer.position().add(face(wearer, 1))); // its own place always comes too late
             }
             this.oldUp = this.up;
-            this.up = Mth.approach(this.up, this.isBuried() ? 0 : 1, 1F / RISES);
+            this.up = Mth.approach(this.up, this.isBuried() ? 0 : 1, this.tickCount <= 1 ? 1 : 1F / (this.kind.isPlant() ? GROWS : RISES));
             return;
         }
         if (this.tickCount % 20 == 0 && this.isAlive()) { // also in the middle of a move, when it does not think
             this.heal(this.hide.mend(this.getMaxHealth(), MENDS));
+        }
+        if (this.kind.isPlant()) {
+            this.setAggressive(this.kind == BroodKind.RIBTRAP ? Moves.isBusy(this) : this.getTarget() != null); // the trap is shut as long as this is true
         }
         if (this.kind.body == BroodKind.Body.CLIMBS) {
             this.entityData.set(CLIMBING, this.horizontalCollision && this.wearer() == null);
@@ -299,6 +306,11 @@ public class Brood extends Monster {
             case HEALER -> this.smell(level);
             case TENDRIL -> this.feel(level);
             default -> {
+                if (this.isBuried() && this.tickCount > RISES) {
+                    this.bury(false);
+                    this.playSound(ModSounds.BURROW, 0.8F, 0.6F);
+                    level.sendParticles(Infection.crumbs(), this.getX(), this.getY() + 0.2, this.getZ(), 30, 0.5, 0.1, 0.5, 0.06);
+                }
             }
         }
     }
@@ -514,7 +526,7 @@ public class Brood extends Monster {
             damage *= 0.25F;
         }
         if (source.is(DamageTypeTags.IS_FIRE)) {
-            damage *= this.kind == BroodKind.BLOATER ? 2.5F : 1.5F; // what is in the bag burns well
+            damage *= this.kind == BroodKind.BLOATER || this.kind.isPlant() ? 2.5F : 1.5F; // what is in the bag burns well
         }
         float left = this.hide.soften(source, damage);
         boolean hurt = super.hurtServer(level, source, left);
@@ -576,7 +588,7 @@ public class Brood extends Monster {
 
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return this.kind != BroodKind.TENDRIL && this.kind != BroodKind.QUEEN;
+        return this.kind.body != BroodKind.Body.STANDS && this.kind != BroodKind.QUEEN;
     }
 
     /** While it sits on somebody it only bites with what is inside. */
@@ -604,10 +616,15 @@ public class Brood extends Monster {
 
     @Override
     public boolean canUsePortal(boolean ignorePassenger) {
-        return this.kind != BroodKind.TENDRIL && super.canUsePortal(ignorePassenger);
+        return this.kind.body != BroodKind.Body.STANDS && super.canUsePortal(ignorePassenger);
     }
 
     // ------------------------------------------------------------ what it sounds like
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return this.kind.isPlant() ? 300 : super.getAmbientSoundInterval(); // there are many of them in one place
+    }
 
     @Override
     protected SoundEvent getAmbientSound() {

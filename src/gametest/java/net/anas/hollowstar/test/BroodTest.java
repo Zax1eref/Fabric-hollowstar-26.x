@@ -83,6 +83,9 @@ public class BroodTest implements FabricClientGameTest {
         if (only == null || only.equals("brood-moves")) {
             moves(context);
         }
+        if (only == null || only.equals("brood-plants")) {
+            plants(context);
+        }
         if (only == null || only.equals("brood-looks")) {
             looks(context);
         }
@@ -119,7 +122,7 @@ public class BroodTest implements FabricClientGameTest {
                         }
                     }
                     check(came.keySet().stream().allMatch(kind -> phase.reached(kind.first)), "too early in " + phase + ": " + came);
-                    check(!came.containsKey(BroodKind.QUEEN) && !came.containsKey(BroodKind.TENDRIL), "a queen or an arm comes just like that");
+                    check(came.keySet().stream().noneMatch(kind -> kind == BroodKind.QUEEN || kind.body == BroodKind.Body.STANDS), "a queen, an arm or a plant comes just like that");
                     say(phase + ": " + came);
                 }
                 StringBuilder all = new StringBuilder();
@@ -183,7 +186,7 @@ public class BroodTest implements FabricClientGameTest {
             // a meteor brings them too
             onLevel(world, level -> Outbreak.set(level.getServer(), Phase.FALLEN_VILLAGES));
             boolean[] fell = new boolean[1];
-            for (int i = 0; i < 5 && !fell[0]; i++) {
+            for (int i = 0; i < 12 && !fell[0]; i++) { // only one larva in four is something else
                 onLevel(world, level -> clear(level));
                 world.getServer().runCommand("execute as @p at @p run hollowstar meteor");
                 fell[0] = until(context, world, 260, level -> !all(level, Brood.class).isEmpty());
@@ -348,6 +351,128 @@ public class BroodTest implements FabricClientGameTest {
         }
     }
 
+    // ------------------------------------------------------------ what grows round a hive
+
+    private static List<Brood> guards(ServerLevel level) {
+        return all(level, Brood.class).stream().filter(b -> b.kind().isPlant() && b.isAlive()).toList();
+    }
+
+    private static void plants(ClientGameTestContext context) {
+        try (TestSingleplayerContext world = context.worldBuilder().create()) {
+            world.getConnection().waitForChunksRender();
+            calm(world);
+            BlockPos[] home = new BlockPos[1];
+            HiveHeart[] heart = new HiveHeart[1];
+            onLevel(world, level -> {
+                Outbreak.set(level.getServer(), Phase.HIVE_LORDS);
+                home[0] = new BlockPos(player(level).getBlockX(), FLAT, player(level).getBlockZ() - 24);
+            });
+            for (int age = 1; age <= HiveHeart.OLDEST; age++) {
+                int a = age;
+                onLevel(world, level -> {
+                    clear(level);
+                    flatten(level, home[0], 34); // it does not eat what another one has left
+                    heart[0] = Hives.found(level, home[0], a);
+                });
+                context.waitTicks(4);
+                onLevel(world, level -> {
+                    List<Brood> plants = guards(level);
+                    int most = new int[]{3, 5, 8, 12}[a - 1];
+                    say("a hive of age " + a + " has " + plants.stream().map(b -> b.kind().id + " at " + Math.round(Math.sqrt(b.distanceToSqr(heart[0])))).toList());
+                    check(plants.size() > most / 2 && plants.size() <= most, "it has " + plants.size() + " plants");
+                    check(plants.stream().map(Brood::kind).distinct().count() == 3, "one of the three kinds is missing");
+                    check(a > 1 || plants.stream().allMatch(Brood::isBuried), "they do not grow, they are there at once");
+                    for (Brood plant : plants) {
+                        check(plants.stream().allMatch(other -> other == plant || other.distanceToSqr(plant) > 12), plant.kind() + " grows in another");
+                        check(plant.isPersistenceRequired(), plant.kind() + " goes away by itself");
+                        check(level.noCollision(plant, plant.getBoundingBox().deflate(0.35, 0.1, 0.35)), plant.kind() + " stands in a wall");
+                    }
+                });
+            }
+            context.waitTicks(10);
+            shot(context, "plants_rising");
+            context.waitTicks(80);
+            world.getServer().runCommand("time set 12000");
+            context.getInput().pressKey(options -> options.keyToggleGui);
+            onLevel(world, level -> {
+                check(guards(level).stream().noneMatch(Brood::isBuried), "some stay in the ground");
+                player(level).getAbilities().flying = true;
+                player(level).onUpdateAbilities();
+            });
+            for (int side = 0; side < 4; side++) {
+                view(world, home[0], 31, 10, 1, 90 * side + 20);
+                context.waitTicks(20);
+                world.getConnection().waitForChunksRender(false, 1200);
+                shot(context, "plants_hive_" + side);
+            }
+
+            // a parasite walks between them, nothing happens to it; a player does not get far
+            Mob[] kin = new Mob[1];
+            for (BroodKind kind : List.of(BroodKind.SUNFACE, BroodKind.RIBTRAP, BroodKind.LUNGBLOOM)) {
+                Brood[] one = new Brood[1];
+                float[] was = new float[1];
+                onLevel(world, level -> {
+                    one[0] = put(level, kind, home[0].offset(70, 0, 0), 0); // so far away that the heart does not strike too
+                    kin[0] = Infection.take(villager(level, one[0].blockPosition()), 2);
+                    kin[0].setNoAi(true);
+                });
+                context.waitTicks(60);
+                onLevel(world, level -> {
+                    check(kin[0].isAlive() && kin[0].getHealth() == kin[0].getMaxHealth() && !Moves.isBusy(one[0]), kind + " attacks its own: " + kin[0].getHealth() + " of " + kin[0].getMaxHealth() + ", target " + one[0].getTarget() + ", last hurt by " + kin[0].getLastDamageSource());
+                    kin[0].discard();
+                    Vec3 at = one[0].position().add(0, 0, kind == BroodKind.RIBTRAP ? 0 : kind == BroodKind.SUNFACE ? 9 : 5);
+                    ServerPlayer player = survivor(level, home[0], 0);
+                    player.connection.teleport(at.x, FLAT, at.z, kind == BroodKind.RIBTRAP ? 0 : 180, -4);
+                    player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100); // to see all of it
+                    player.setHealth(100);
+                    was[0] = player.getHealth();
+                });
+                for (int i = 0; i < 6 && kind != BroodKind.RIBTRAP; i++) {
+                    context.waitTicks(9);
+                    shot(context, "plants_" + kind.id + "_" + i);
+                }
+                boolean hit = until(context, world, 200, level -> player(level).getHealth() < was[0] || PlayerInfection.get(player(level)) > 0);
+                onLevel(world, level -> say(kind.id + " takes " + (was[0] - player(level).getHealth()) + " health and gives " + PlayerInfection.get(player(level)) + " % infection"));
+                check(hit, kind + " does nothing to a player");
+                if (kind == BroodKind.RIBTRAP) {
+                    check(until(context, world, 100, level -> player(level).getVehicle() == one[0]), "it does not shut on a player");
+                    context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+                    context.waitTicks(12);
+                    shot(context, "plants_ribtrap_shut");
+                    context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+                    for (int i = 0; i < 8; i++) {
+                        context.getInput().holdKeyFor(options -> options.keyShift, 2);
+                        context.waitTicks(2);
+                    }
+                    onLevel(world, level -> check(player(level).getVehicle() == null && player(level).isAlive(), "sneaking does not help against it"));
+                }
+                onLevel(world, level -> {
+                    PlayerInfection.set(player(level), 0);
+                    player(level).setGameMode(GameType.CREATIVE);
+                    one[0].discard();
+                });
+            }
+
+            // fire is what they fear, and they do not outlive the heart
+            onLevel(world, level -> {
+                Brood one = guards(level).getFirst();
+                float full = one.getHealth();
+                one.hurtServer(level, level.damageSources().onFire(), 4);
+                check(full - one.getHealth() > 8, "fire takes only " + (full - one.getHealth()));
+                heart[0].hurtServer(level, level.damageSources().genericKill(), 100_000);
+            });
+            check(until(context, world, 60, level -> guards(level).isEmpty()), "the plants outlive the heart");
+
+            // and in a hive that lives they come back
+            onLevel(world, level -> {
+                clear(level);
+                heart[0] = Hives.found(level, home[0].offset(0, 0, 60), 2);
+                guards(level).forEach(Brood::discard);
+            });
+            check(until(context, world, 2400, level -> !guards(level).isEmpty()), "nothing grows back in two minutes");
+        }
+    }
+
     // ------------------------------------------------------------ the second face
 
     private static void face(ClientGameTestContext context) {
@@ -506,7 +631,7 @@ public class BroodTest implements FabricClientGameTest {
                                 Trial t = trials.get(i);
                                 BlockPos at = home[0].offset(24 * i - 36, t.kind.body == BroodKind.Body.FLIES ? 3 : 0, -8);
                                 t.brood = put(level, t.kind, at, 0);
-                                double gap = Math.clamp(4, t.move.near() + 0.6, Math.max(0.8, t.move.far() * 0.6));
+                                double gap = t.kind == BroodKind.RIBTRAP ? -t.brood.getBbWidth() / 2 : Math.clamp(4, t.move.near() + 0.6, Math.max(0.8, t.move.far() * 0.6)); // one has to step into a trap
                                 t.prey = villager(level, new BlockPos(at.getX(), FLAT, at.getZ()));
                                 t.prey.snapTo(at.getX() + 0.5, FLAT, at.getZ() + 0.5 + t.brood.getBbWidth() / 2 + gap + 0.3, 180, 0);
                                 sturdy(t.prey);
@@ -574,7 +699,7 @@ public class BroodTest implements FabricClientGameTest {
                     clear(level);
                     flatten(level, home[0], 46);
                     t.brood = put(level, kind, home[0].offset(0, kind.body == BroodKind.Body.FLIES ? 6 : 0, -12), 0);
-                    t.prey = villager(level, home[0].offset(0, 0, kind.body == BroodKind.Body.STANDS ? -9 : 0));
+                    t.prey = villager(level, home[0].offset(0, 0, kind == BroodKind.RIBTRAP ? -12 : kind.body == BroodKind.Body.STANDS ? -9 : 0));
                     sturdy(t.prey);
                 });
                 int[] took = {-1};

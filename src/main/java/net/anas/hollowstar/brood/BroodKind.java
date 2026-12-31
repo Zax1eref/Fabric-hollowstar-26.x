@@ -34,7 +34,13 @@ public enum BroodKind {
     /** The mother of all of these. There is one at a time. */
     QUEEN("queen", 230, 14, 0.2, Body.WALKS, 1.1, 2.2F, 3.2F, Phase.HIVE_LORDS, 0),
     /** An arm of the hive itself. It grows out of old hives and nowhere else. */
-    TENDRIL("tendril", 120, 12, 0, Body.STANDS, 0.75, 1, 6, Phase.OUTBREAK, 0);
+    TENDRIL("tendril", 120, 12, 0, Body.STANDS, 0.75, 1, 6, Phase.OUTBREAK, 0),
+    /** A flower with a face that turns to whoever comes, and spits its teeth. Like the next two it only grows round a hive. */
+    SUNFACE("sunface", 46, 8, 0, Body.STANDS, 0.95, 0.9F, 3.2F, Phase.OUTBREAK, 0),
+    /** A rib cage that lies open on the ground. It shuts on those who step into it. */
+    RIBTRAP("ribtrap", 60, 7, 0, Body.STANDS, 1.1, 1.6F, 0.7F, Phase.OUTBREAK, 0),
+    /** Breathes in, and pulls you closer. Then it breathes out. */
+    LUNGBLOOM("lungbloom", 50, 6, 0, Body.STANDS, 1, 1.2F, 2.6F, Phase.OUTBREAK, 0);
 
     public enum Body {
         WALKS, CLIMBS, KEEPS_AWAY, STALKS, FLIES, STANDS
@@ -86,7 +92,12 @@ public enum BroodKind {
 
     /** Falls apart so completely that nothing is left to eat. */
     public boolean leavesBody() {
-        return this != BLOATER && this != TENDRIL;
+        return this != BLOATER && this.body != Body.STANDS;
+    }
+
+    /** One of those that guard a hive and never leave their place. */
+    public boolean isPlant() {
+        return this.body == Body.STANDS && this != TENDRIL;
     }
 
     /** One that can appear in this phase, or null if it is too early for all of them. */

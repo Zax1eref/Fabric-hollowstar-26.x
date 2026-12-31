@@ -56,7 +56,7 @@ WORDS = {
     'whisper.5': 'hungry',
     'whisper.6': 'open the door for us',
 }
-PURE = ('hugger', 'burrower', 'spitter', 'screamer', 'bloater', 'stalker', 'bulwark', 'healer', 'flyer', 'queen', 'tendril')
+PURE = ('hugger', 'burrower', 'spitter', 'screamer', 'bloater', 'stalker', 'bulwark', 'healer', 'flyer', 'queen', 'tendril', 'sunface', 'ribtrap', 'lungbloom')
 LAST = {'larva': 1, 'chrysalis': 0, 'hive_mind': 0} | dict.fromkeys(PURE, 0)  # those that do not grow up to stage 4
 MESSAGES = {
     'new': 'New in the journal: %s',

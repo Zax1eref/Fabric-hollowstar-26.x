@@ -368,7 +368,7 @@ public final class Creep {
     }
 
     /** Whether anybody could see it. Of water only the surface counts. */
-    private static boolean isOpen(ServerLevel level, BlockPos pos) {
+    public static boolean isOpen(ServerLevel level, BlockPos pos) {
         LevelChunk own = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
         if (own == null) {
             return false;

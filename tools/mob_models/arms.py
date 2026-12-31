@@ -74,6 +74,13 @@ def rib_(m, b):
     b.child('knob', (0, 1.8, 6.4)).mid(2, 2, 2, flesh(necro=.6))
 
 
+@arm('shot_tooth', 226)
+def tooth(m, b):
+    b.child('crown', (0, 0, -1)).mid(3, 3, 3, bone(.5, 1, .1)).box(-1.5, -1.5, -2.5, 1, 1, 1, bone(.8, 1, 0)).box(.5, .5, -2.5, 1, 1, 1, bone(.8, 1, 0))
+    for x in SIDES:  # with the roots it had in the jaw
+        spike(b, (x * .9, 0, .4), (x * .25, .1, 1), 5, 1.4, 0, 2, .7)
+
+
 @arm('shot_ice', 203)
 def ice(m, b):
     """Dirty ice, frozen round a finger."""

@@ -7,6 +7,7 @@ import net.anas.hollowstar.brood.BroodKind;
 import net.anas.hollowstar.infection.Infection;
 import net.anas.hollowstar.outbreak.Hunts;
 import net.anas.hollowstar.taint.Creep;
+import net.anas.hollowstar.taint.Taint;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,6 +29,8 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 /** How a hive eats its way through the land, what grows on it, and how all of it dies. */
 final class HiveGrowth {
@@ -81,6 +84,10 @@ final class HiveGrowth {
 
     /** From this age on a hive has arms. */
     private static final int ARMED = 3;
+    /** So far from its edge there are still plants. */
+    private static final int AROUND = 6;
+    /** How many plants guard a hive of each age. */
+    private static final int[] GUARDS = {3, 5, 8, 12};
     private static final List<Wave> WAVES = new ArrayList<>();
 
     private HiveGrowth() {
@@ -140,6 +147,9 @@ final class HiveGrowth {
             sprout(level, heart);
             reach(level, heart);
         }
+        for (int i = 0; i < GUARDS[heart.age() - 1]; i++) {
+            guard(level, heart);
+        }
     }
 
     /** What one beat of the heart does. */
@@ -160,6 +170,7 @@ final class HiveGrowth {
         if (random.nextInt(9) == 0) {
             sprout(level, heart);
             reach(level, heart);
+            guard(level, heart);
         }
         // the first ones grow at once, and one that was cut needs minutes to come back
         if (heart.knots.size() < heart.wantedKnots() && heart.getTarget() == null && (!heart.bound || random.nextInt(80) == 0)) {
@@ -385,7 +396,39 @@ final class HiveGrowth {
     }
 
     static List<Brood> arms(ServerLevel level, HiveHeart heart) {
-        return level.getEntitiesOfClass(Brood.class, heart.getBoundingBox().inflate(heart.reach() + 4, 12, heart.reach() + 4), brood -> brood.kind() == BroodKind.TENDRIL && brood.isAlive());
+        return rooted(level, heart, 4, kind -> kind == BroodKind.TENDRIL);
+    }
+
+    private static List<Brood> rooted(ServerLevel level, HiveHeart heart, int beyond, Predicate<BroodKind> which) {
+        return level.getEntitiesOfClass(Brood.class, heart.getBoundingBox().inflate(heart.reach() + beyond, 12, heart.reach() + beyond), brood -> which.test(brood.kind()) && brood.isAlive());
+    }
+
+    /** What grows round it has eyes and teeth, on its own flesh and on the infected ground next to it. */
+    private static void guard(ServerLevel level, HiveHeart heart) {
+        List<Brood> plants = rooted(level, heart, AROUND + 2, BroodKind::isPlant);
+        RandomSource random = level.getRandom();
+        for (int i = 0; i < 16 && plants.size() < GUARDS[heart.age() - 1]; i++) {
+            double angle = random.nextDouble() * Mth.TWO_PI;
+            double distance = Mth.lerp(random.nextDouble(), 0.7 * heart.reach(), heart.reach() + AROUND);
+            BlockPos place = heart.blockPosition().offset(Mth.floor(Math.cos(angle) * distance), 0, Mth.floor(Math.sin(angle) * distance));
+            if (!level.isLoaded(place)) {
+                continue;
+            }
+            BlockPos pos = place.atY(ground(level, place));
+            BlockState there = level.getBlockState(pos);
+            if (!isBody(level.getBlockState(pos.below())) && Taint.stage(level, pos.below()) == 0 || !isFree(level, pos) && !isPlant(level, pos, there) || !isFree(level, pos.above()) && !isPlant(level, pos.above(), level.getBlockState(pos.above()))
+                    || plants.stream().anyMatch(other -> other.blockPosition().distSqr(pos) < 20)) {
+                continue;
+            }
+            BroodKind rarest = Stream.of(BroodKind.values()).filter(BroodKind::isPlant).min(Comparator.comparingLong(kind -> plants.stream().filter(plant -> plant.kind() == kind).count())).orElseThrow();
+            Brood plant = Hunts.brood(level, rarest, pos);
+            if (plant != null) {
+                pluck(level, pos, there);
+                plant.bury(true);
+                plant.setPersistenceRequired();
+                return;
+            }
+        }
     }
 
     /** A new nerve reaches out, as far from the other knots as it can. False if there is no place for it. */
@@ -507,7 +550,7 @@ final class HiveGrowth {
         if (!heart.flesh.isEmpty()) {
             WAVES.add(new Wave(level, heart));
             Creep.heal(level, heart.blockPosition(), heart.reach() + 12);
-            arms(level, heart).forEach(arm -> arm.kill(level));
+            rooted(level, heart, AROUND + 2, kind -> kind.body == BroodKind.Body.STANDS).forEach(each -> each.kill(level));
         }
     }
 

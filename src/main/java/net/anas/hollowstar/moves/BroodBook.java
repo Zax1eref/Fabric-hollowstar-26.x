@@ -283,5 +283,53 @@ public final class BroodBook {
                 a.slam(a.ground(a.aim), 2.2, 1, 0.6);
             }
         });
+
+        // a flower throws its seeds, and these are its teeth
+        move(BroodKind.SUNFACE, "seeds", Stance.AIM, 24, 32).range(0, 24).rest(6).does(a -> {
+            if (a.every(10) && a.t / 10 < a.n(2, 2, 3)) {
+                a.face(a.prey(), 60);
+                a.fan(ShotKind.TOOTH, 3, 16, 1.1, 0.3);
+                a.cry(ModSounds.SPIT, 0.7F);
+            }
+        });
+
+        // whoever steps on the heart is inside
+        move(BroodKind.RIBTRAP, "shut", Stance.GULP, 6, 80).range(0, 0.3).rest(6).blind().does(a -> {
+            if (a.t == 0) {
+                a.cry(ModSounds.SNAP, 0.7F);
+                if (Act.gap(a.mob, a.target()) > 0.5) {
+                    a.finish();
+                } else if (!a.hurt(a.target(), 0.5) || !a.seize(a.target())) {
+                    a.finish();
+                }
+            } else if (a.caught() == null) {
+                a.finish();
+            } else if (a.every(18)) {
+                a.chew(0.3);
+            }
+        });
+
+        // first all the air goes in, and you with it
+        move(BroodKind.LUNGBLOOM, "one_breath", Stance.PULSE, 16, 50).range(0, 9).rest(10).does(a -> {
+            Vec3 from = a.mob.position().add(a.look().scale(2));
+            if (a.t < 36) {
+                a.face(a.prey(), 6);
+                a.gather(BlightKind.FOG.dust, a.mouth(), 3.5, 2);
+                for (LivingEntity prey : a.near(9)) {
+                    if (a.sees(prey) && Act.gap(a.mob, prey) > 1) { // slower than a walk, so that nobody has to stay
+                        prey.addDeltaMovement(Act.flat(a.mob.position().subtract(prey.position())).scale(0.035));
+                        prey.syncVelocity = prey.needsSync = true;
+                    }
+                }
+                if (a.t == 0) {
+                    a.cry(ModSounds.INHALE, 1.5F, 0.5F);
+                }
+            } else if (a.t == 36) {
+                a.pool(BlightKind.FOG, from, a.n(2.8, 3.2, 3.6), 7, 0);
+                a.puff(BlightKind.FOG.dust, a.mouth(), 50, 0.6, 0.12);
+                a.near(4).forEach(prey -> a.hurt(prey, 0.5));
+                a.cry(ModSounds.BURST, 0.6F);
+            }
+        });
     }
 }

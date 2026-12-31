@@ -56,7 +56,7 @@ public enum Gait {
         put(HOP, "rabbit frog chicken");
         put(FLOAT, "parrot bat bee allay vex phantom ghast happy_ghast blaze breeze wither ender_dragon apex_wings flyer hive_mind");
         put(SWIM, "cod salmon tropical_fish pufferfish squid glow_squid dolphin nautilus zombie_nautilus guardian elder_guardian tadpole");
-        put(SQUIRM, "slime magma_cube sulfur_cube shulker tendril");
+        put(SQUIRM, "slime magma_cube sulfur_cube shulker tendril sunface ribtrap lungbloom");
         put(HEAVE, "apex_people apex_beasts apex_water apex_nether apex_things");
         stride(ApexKind.PEOPLE, 2.4F, 1, 0.8F, 1, 0.72F, 0.5F);
         stride(ApexKind.BEASTS, 1, 0, 2.4F, 1, 0.3F, 0.25F);

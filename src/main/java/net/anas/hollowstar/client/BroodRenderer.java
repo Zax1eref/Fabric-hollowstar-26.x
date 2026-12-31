@@ -44,6 +44,9 @@ public class BroodRenderer extends WholeRenderer<Brood> {
         state.stage = 1;
         state.alpha = this.kind == BroodKind.STALKER ? seen(brood, partialTick) : 1;
         state.sunk = 1 - ParasiteRenderState.smooth(brood.risen(partialTick));
+        if (this.kind.isPlant()) {
+            state.sunk = Math.max(state.sunk, 0.03F); // a plant that heaves does not leave the ground
+        }
         LivingEntity wearer = brood.wearer();
         state.worn = wearer != null;
         if (wearer != null) {

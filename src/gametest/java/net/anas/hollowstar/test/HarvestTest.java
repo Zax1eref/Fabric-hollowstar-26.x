@@ -53,7 +53,7 @@ import java.util.Map;
 
 import static net.anas.hollowstar.test.InfectionTest.*;
 
-/** SHOWCASE=harvest-ores, harvest-food, harvest-living, harvest-looks: what comes out of infected blocks, and what can be done with it. */
+/** SHOWCASE=harvest-ores, harvest-food, harvest-living, harvest-looks, harvest-blocks: what comes out of infected blocks, and what can be done with it. */
 public class HarvestTest implements FabricClientGameTest {
     private static final Map<Block, Item[]> ORES = new LinkedHashMap<>();
 
@@ -95,6 +95,11 @@ public class HarvestTest implements FabricClientGameTest {
                     spreading(context, world);
                 }
                 case "harvest-living" -> living(context, world);
+                case "harvest-blocks" -> {
+                    blocks(world);
+                    pictures(context);
+                    hands(context, world);
+                }
                 default -> looks(context, world);
             }
         }
@@ -179,6 +184,149 @@ public class HarvestTest implements FabricClientGameTest {
     private static <T extends net.minecraft.world.item.crafting.AbstractCookingRecipe> ItemStack burn(ServerLevel level, RecipeType<T> how, ItemStack what) {
         SingleRecipeInput input = new SingleRecipeInput(what);
         return level.recipeAccess().getRecipeFor(how, input, level).map(r -> r.value().assemble(input)).orElse(ItemStack.EMPTY);
+    }
+
+    // ------------------------------------------------------------ blocks
+
+    private static List<ItemStack> infectedBlocks() {
+        return BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(Rot::canHold).map(Rot::infected).toList();
+    }
+
+    private static int stage(ServerLevel level, BlockPos pos) {
+        return Taint.stage(level, pos);
+    }
+
+    private static void blocks(TestSingleplayerContext world) {
+        onLevel(world, level -> {
+            ServerPlayer player = fresh(level);
+            List<ItemStack> all = infectedBlocks();
+            System.out.println("[infection] " + all.size() + " infected blocks");
+            check(all.size() > 1000 && all.stream().allMatch(b -> Rot.is(b) && b.getHoverName().getString().startsWith("Infected ")), "names: " + all.stream().map(b -> b.getHoverName().getString()).filter(n -> !n.startsWith("Infected ")).toList());
+            for (Item no : List.of(Items.STRING, Items.REDSTONE, Items.WHEAT_SEEDS, Items.LAVA_BUCKET, Items.COMMAND_BLOCK, Items.BARRIER, Items.DIAMOND, Items.CAKE, ModItems.CHITIN_PLATE)) {
+                check(!Rot.canHold(new ItemStack(no)), no + " is no infected block");
+            }
+            // mined
+            ItemStack pick = new ItemStack(Items.NETHERITE_PICKAXE);
+            ItemStack silk = pick.copy();
+            silk.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
+            for (int stage = 0; stage < 4; stage++) {
+                int sick = 0;
+                for (int i = 0; i < 30; i++) {
+                    List<ItemStack> drops = mine(level, Blocks.STONE.defaultBlockState(), stage, pick.copy());
+                    check(number(drops, Items.COBBLESTONE) == 1, "stone gave " + drops);
+                    sick += Rot.is(drops.getFirst()) ? 1 : 0;
+                }
+                System.out.println("[infection] stone in stage " + stage + ": " + sick + " of 30 infected");
+                check(stage == 0 ? sick == 0 : stage == 1 ? sick > 3 && sick < 27 : sick == 30, "stone in stage " + stage + ": " + sick);
+            }
+            for (Block block : List.of(Blocks.STONE, Blocks.DIAMOND_ORE, Blocks.GLASS, Blocks.POPPY, Blocks.CHEST, Blocks.OAK_LOG)) {
+                List<ItemStack> drops = mine(level, block.defaultBlockState(), 3, silk.copy());
+                check(drops.size() == 1 && drops.getFirst().is(block.asItem()) && Rot.is(drops.getFirst()), block + " with silk touch: " + drops);
+            }
+            // two of a kind, but never with a healthy one
+            ItemStack one = Rot.infected(new ItemStack(Items.STONE));
+            check(ItemStack.isSameItemSameComponents(one, Rot.infected(Rot.infected(new ItemStack(Items.STONE)))) && !ItemStack.isSameItemSameComponents(one, new ItemStack(Items.STONE)), "stacking");
+            var saved = ItemStack.CODEC.encodeStart(level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), one).getOrThrow();
+            check(ItemStack.isSameItemSameComponents(one, ItemStack.CODEC.parse(level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), saved).getOrThrow()), "saving: " + saved);
+            // put somewhere
+            clear(level);
+            BlockPos at = new BlockPos(3, FLOOR + 1, 0);
+            for (Item item : List.of(Items.STONE, Items.OAK_DOOR, Items.STRAW_BED, Items.SUNFLOWER, Items.CHEST, Items.POPPY)) {
+                for (boolean sick : new boolean[]{true, false}) {
+                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-2, 0, -2), at.offset(2, 2, 2))) {
+                        level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    }
+                    level.setBlock(at.below(), Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    Taint.set(level, at.below(), 0);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, sick ? Rot.infected(new ItemStack(item)) : new ItemStack(item));
+                    player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at.below()).add(0, 0.5, 0), Direction.UP, at.below(), false));
+                    List<Integer> stages = new ArrayList<>();
+                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-2, 0, -2), at.offset(2, 2, 2))) {
+                        if (!level.getBlockState(p).isAir()) {
+                            stages.add(stage(level, p));
+                        }
+                    }
+                    int parts = item == Items.OAK_DOOR || item == Items.STRAW_BED || item == Items.SUNFLOWER ? 2 : 1;
+                    check(stages.equals(java.util.Collections.nCopies(parts, sick ? 3 : 0)), item + (sick ? " infected" : " healthy") + " was put down as " + stages);
+                }
+            }
+            level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            // worked on: what is made of it is infected as well, and fire cleans it
+            CraftingMenu table = new CraftingMenu(1, player.getInventory(), ContainerLevelAccess.create(level, at));
+            table.getSlot(1).set(Rot.infected(new ItemStack(Items.OAK_LOG)));
+            table.slotsChanged(table.getSlot(1).container);
+            check(table.getSlot(0).getItem().is(Items.OAK_PLANKS) && Rot.is(table.getSlot(0).getItem()), "planks of an infected log: " + table.getSlot(0).getItem());
+            var saw = new net.minecraft.world.inventory.StonecutterMenu(2, player.getInventory(), ContainerLevelAccess.create(level, at));
+            saw.getSlot(0).set(Rot.infected(new ItemStack(Items.STONE)));
+            saw.clickMenuButton(player, 0);
+            check(!saw.getSlot(1).getItem().isEmpty() && Rot.is(saw.getSlot(1).getItem()), "cut out of infected stone: " + saw.getSlot(1).getItem());
+            saw.getSlot(0).set(new ItemStack(Items.STONE));
+            saw.clickMenuButton(player, 1);
+            check(!saw.getSlot(1).getItem().isEmpty() && !Rot.is(saw.getSlot(1).getItem()), "cut out of healthy stone: " + saw.getSlot(1).getItem());
+            ItemStack burnt = burn(level, RecipeType.SMELTING, Rot.infected(new ItemStack(Items.COBBLESTONE)));
+            check(burnt.is(Items.STONE) && !Rot.is(burnt), "burnt: " + burnt);
+        });
+    }
+
+    /** Every infected block as it looks in the inventory. */
+    private static void pictures(ClientGameTestContext context) {
+        int columns = 40;
+        int rows = 22;
+        int pages = context.computeOnClient(mc -> (infectedBlocks().size() + columns * rows - 1) / (columns * rows));
+        for (int page = 0; page < pages; page++) {
+            int first = page * columns * rows;
+            context.setScreen(() -> new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.empty()) {
+                private final List<ItemStack> all = infectedBlocks();
+
+                @Override
+                public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+                    graphics.fill(0, 0, this.width, this.height, 0xFF8B8B8B);
+                    for (int i = first; i < Math.min(this.all.size(), first + columns * rows); i++) {
+                        graphics.item(this.all.get(i), 2 + (i - first) % columns * 20, 2 + (i - first) / columns * 20);
+                    }
+                }
+            });
+            context.waitTicks(5);
+            shot(context, "blocks_" + page);
+        }
+        context.setScreen(() -> null);
+    }
+
+    /** In the hand, on the ground and in a frame. */
+    private static void hands(ClientGameTestContext context, TestSingleplayerContext world) {
+        List<Item> some = List.of(Items.GRASS_BLOCK, Items.POPPY, Items.CHEST, Items.OAK_DOOR, Items.SUNFLOWER, Items.STRAW_BED, Items.CREEPER_HEAD, Items.STONE, Items.OAK_LEAVES);
+        onLevel(world, level -> {
+            ServerPlayer player = fresh(level);
+            player.setGameMode(GameType.CREATIVE);
+            for (int i = 0; i < some.size(); i++) {
+                player.getInventory().setItem(i, Rot.infected(new ItemStack(some.get(i), i + 1)));
+                BlockPos wall = new BlockPos(i - 4, FLOOR + 2, -5);
+                level.setBlock(wall, Blocks.OAK_PLANKS.defaultBlockState(), Block.UPDATE_ALL);
+                var frame = new net.minecraft.world.entity.decoration.ItemFrame(level, wall.south(), Direction.SOUTH);
+                frame.setItem(Rot.infected(new ItemStack(some.get(i))), false);
+                level.addFreshEntity(frame);
+                ItemEntity lies = new ItemEntity(level, i - 3.5, FLOOR + 1, -2.5, Rot.infected(new ItemStack(some.get(i))), 0, 0, 0);
+                lies.setNoPickUpDelay();
+                lies.setNeverPickUp();
+                level.addFreshEntity(lies);
+            }
+        });
+        for (int i = 0; i < 3; i++) {
+            int slot = i;
+            context.runOnClient(mc -> mc.player.getInventory().setSelectedSlot(slot));
+            context.waitTicks(15);
+            shot(context, "blocks_hand_" + i);
+        }
+        context.setScreen(() -> new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+        context.waitTicks(3);
+        context.setScreen(() -> null);
+        context.setScreen(() -> new CreativeModeInventoryScreen(net.minecraft.client.Minecraft.getInstance().player, net.minecraft.client.Minecraft.getInstance().player.level().enabledFeatures(), false));
+        context.waitTicks(3);
+        context.runOnClient(mc -> ((CreativeModeInventoryScreen) mc.gui.screen()).setSelectedTab(BuiltInRegistries.CREATIVE_MODE_TAB.getValue(net.anas.hollowstar.HollowStar.id("infected_blocks"))));
+        context.waitTicks(3);
+        context.runOnClient(mc -> check(((CreativeModeInventoryScreen) mc.gui.screen()).getMenu().items.size() > 1000, "the tab has only " + ((CreativeModeInventoryScreen) mc.gui.screen()).getMenu().items.size()));
+        shot(context, "blocks_tab");
+        context.setScreen(() -> null);
     }
 
     // ------------------------------------------------------------ food

@@ -7,9 +7,11 @@ import net.anas.hollowstar.fire.FlamethrowerItem;
 import net.anas.hollowstar.hive.HiveHeart;
 import net.anas.hollowstar.infection.Infection;
 import net.anas.hollowstar.infection.ModAttachments;
+import net.anas.hollowstar.taint.Creep;
 import net.anas.hollowstar.taint.Taint;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -22,11 +24,16 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.BellBlock;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -38,7 +45,7 @@ import java.util.WeakHashMap;
 /**
  * How a village defends itself. Whoever sees a parasite first runs to the bell. The game itself sends everybody who hears
  * it into a house; one in four takes a flamethrower instead, and a cleric goes to those that a larva got into. For infected
- * ground nobody rings, it is only burned.
+ * ground nobody rings, it is only burned, from the side that is still healthy: whoever stands on it is taken as well.
  */
 public final class Watch {
     /** Blocks. As far as they see, and as far as a bell is heard. */
@@ -49,9 +56,16 @@ public final class Watch {
     private static final double RINGS = 4;
     private static final int LOOK = 20;
     private static final int PEOPLE_PER_GUARD = 4;
-    private static final double BURNS = 6;
+    private static final int BURNS = 6;
+    /** On the way to a parasite only the ground in front of their feet is burned. */
+    private static final int CLEARS = 2;
     private static final double TREATS = 2.5;
     private static final int GROUND = 12;
+    /** Those who already have a flamethrower look further, but not that far away from where they belong. */
+    private static final int GUARDED = 24;
+    private static final int AWAY = 48;
+    /** Ground on a hill or up a tree is burned from this many blocks away. */
+    private static final int BESIDE = 4;
     /** What a cleric begins with. Only players bring more. */
     public static final int SERUM = 3;
     /** As fast as villagers run from a zombie. */
@@ -90,7 +104,7 @@ public final class Watch {
             villager.stopUsingItem();
         } else if (isGuard(villager)) {
             guard(level, villager);
-        } else if (villager.getTarget() instanceof AbstractVillager patient) {
+        } else if (villager.getTarget() instanceof Mob patient) {
             heal(level, villager, patient);
         } else if (ERRANDS.get(villager) instanceof BlockPos bell) {
             ring(level, villager, bell);
@@ -109,11 +123,16 @@ public final class Watch {
         }
         if (isGuard(villager)) {
             villager.setTarget(foes.stream().min(Comparator.comparingDouble(villager::distanceToSqr)).orElse(null));
-            if (villager.getTarget() == null && (!ERRANDS.containsKey(villager) || level.getRandom().nextInt(4) == 0)) { // or it would burn a wall in front of it forever
-                BlockPos ground = ground(level, villager);
+            boolean busy = ERRANDS.containsKey(villager);
+            if (villager.getTarget() == null && (!busy || level.getRandom().nextInt(10) == 0)) { // or it would stand in front of a wall forever
+                BlockPos from = villager.blockPosition();
+                if (busy || level.getRandom().nextBoolean()) { // what is closest may be out of reach
+                    from = from.offset(level.getRandom().nextInt(2 * GUARDED + 1) - GUARDED, 0, level.getRandom().nextInt(2 * GUARDED + 1) - GUARDED);
+                }
+                BlockPos ground = ground(level, villager, from, GUARDED);
                 if (ground != null) {
                     ERRANDS.put(villager, ground);
-                } else if (!ERRANDS.containsKey(villager) && level.getRandom().nextInt(20) == 0) {
+                } else if (!busy && level.getRandom().nextInt(20) == 0) {
                     rest(villager);
                 }
             }
@@ -130,16 +149,19 @@ public final class Watch {
         }
         if (isHealer(villager)) {
             if (serum(villager) > 0) {
-                level.getEntitiesOfClass(AbstractVillager.class, villager.getBoundingBox().inflate(NEAR, LEVELS, NEAR), Infection::isSick).stream()
+                level.getEntitiesOfClass(Mob.class, villager.getBoundingBox().inflate(NEAR, LEVELS, NEAR), mob -> (mob instanceof AbstractVillager || mob instanceof IronGolem) && Infection.isSick(mob)).stream()
                         .min(Comparator.comparingDouble(villager::distanceToSqr)).ifPresent(patient -> {
                             villager.setTarget(patient);
                             hold(villager, new ItemStack(ModItems.CURATIVE_SERUM));
                         });
             }
         } else if (alarm && !foes.isEmpty() ? people.stream().filter(Watch::isGuard).count() * PEOPLE_PER_GUARD < people.size()
-                : people.stream().noneMatch(other -> isGuard(other) && other.closerThan(villager, GROUND)) && ground(level, villager) != null) {
+                : level.getRandom().nextInt(3) == 0 && people.stream().noneMatch(other -> isGuard(other) && other.closerThan(villager, GROUND)) && ground(level, villager, villager.blockPosition(), GROUND) != null) {
             hold(villager, new ItemStack(ModItems.FLAMETHROWER));
             return;
+        }
+        if (Taint.stage(level, villager.getOnPos()) > 0) {
+            stepOff(level, villager);
         }
         if (!alarm && !villager.isSleeping() && foes.stream().anyMatch(villager::hasLineOfSight) && people.stream().noneMatch(other -> !isGuard(other) && ERRANDS.containsKey(other))) {
             level.getPoiManager().findClosest(type -> type.is(PoiTypes.MEETING), villager.blockPosition(), BELLS, PoiManager.Occupancy.ANY)
@@ -160,16 +182,23 @@ public final class Watch {
         }
     }
 
-    /** Any infected ground with nothing on it. */
-    private static @Nullable BlockPos ground(ServerLevel level, Villager villager) {
-        BlockPos found = null;
-        int seen = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(villager.blockPosition().offset(-GROUND, -3, -GROUND), villager.blockPosition().offset(GROUND, 3, GROUND))) {
-            if (Taint.stage(level, pos) > 0 && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty() && level.getRandom().nextInt(++seen) == 0) {
-                found = pos.immutable();
+    /** The closest infected ground that this one can walk to. */
+    private static @Nullable BlockPos ground(ServerLevel level, Villager villager, BlockPos from, int reach) {
+        Brain<?> brain = villager.getBrain();
+        BlockPos post = brain.getMemory(MemoryModuleType.JOB_SITE).or(() -> brain.getMemory(MemoryModuleType.MEETING_POINT)).map(GlobalPos::pos).orElse(villager.blockPosition());
+        BlockPos ground = Taint.closest(level, from, reach, LEVELS, pos -> pos.closerThan(post, AWAY) && Creep.isOpen(level, pos));
+        Path way = ground == null ? null : villager.getNavigation().createPath(ground, BESIDE);
+        return way != null && way.canReach() ? ground : null;
+    }
+
+    private static void stepOff(ServerLevel level, Villager villager) {
+        for (BlockPos pos : BlockPos.withinBoxByManhattanDistance(villager.blockPosition(), GROUND, 2, GROUND)) {
+            if (Taint.stage(level, pos.below()) == 0 && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)
+                    && isEmpty(level, pos) && isEmpty(level, pos.above()) && level.getFluidState(pos).isEmpty()) {
+                go(villager, pos.immutable(), 0);
+                return;
             }
         }
-        return found;
     }
 
     // ------------------------------------------------------------ every tick
@@ -188,24 +217,31 @@ public final class Watch {
 
     private static void guard(ServerLevel level, Villager villager) {
         LivingEntity foe = villager.getTarget() instanceof Mob mob && mob.isAlive() ? mob : null;
+        boolean hits = foe != null && foe.getBoundingBox().distanceToSqr(villager.getEyePosition()) <= BURNS * BURNS && villager.hasLineOfSight(foe);
+        int reach = foe == null ? BURNS : hits ? 0 : CLEARS; // what is below their own feet comes before everything else
         BlockPos ground = ERRANDS.get(villager);
-        if (ground != null && Taint.stage(level, ground) == 0) { // the next one at once, or it would wander off
-            ground = ERRANDS.compute(villager, (one, burned) -> ground(level, one));
+        boolean burned = ground != null && Taint.stage(level, ground) == 0;
+        if (burned) {
+            ERRANDS.remove(villager);
+            ground = null;
         }
-        if (foe == null && ground == null) {
-            villager.stopUsingItem();
-            return;
+        if ((burned || villager.tickCount % 5 == 0) && !burns(level, villager, ground, reach)) {
+            BlockPos next = Taint.closest(level, villager.blockPosition(), reach, Math.max(1, reach), pos -> burns(level, villager, pos, reach));
+            if (next != null) {
+                ERRANDS.put(villager, next);
+                ground = next;
+            }
         }
-        Vec3 eye = villager.getEyePosition();
-        Vec3 aim = foe != null ? foe.getBoundingBox().getCenter() : Vec3.atBottomCenterOf(ground.above());
-        double away = foe != null ? foe.getBoundingBox().distanceToSqr(eye) : eye.distanceToSqr(aim);
-        if (away > BURNS * BURNS || foe != null && !villager.hasLineOfSight(foe)) {
+        boolean cleans = burns(level, villager, ground, reach);
+        if (!cleans && !hits) {
             villager.stopUsingItem();
-            go(villager, BlockPos.containing(aim), 2);
+            if (foe != null || ground != null) {
+                go(villager, foe != null ? foe.blockPosition() : ground, 2);
+            }
             return;
         }
         go(villager, villager.blockPosition(), 1); // here it stands
-        villager.lookAt(EntityAnchorArgument.Anchor.EYES, aim);
+        villager.lookAt(EntityAnchorArgument.Anchor.EYES, cleans ? aim(level, villager, ground) : foe.getBoundingBox().getCenter());
         ItemStack flamethrower = villager.getMainHandItem();
         if (FlamethrowerItem.fuel(flamethrower) == 0) {
             flamethrower.set(ModComponents.FUEL, FlamethrowerItem.FULL);
@@ -215,7 +251,30 @@ public final class Watch {
         }
     }
 
-    private static void heal(ServerLevel level, Villager healer, AbstractVillager patient) {
+    private static boolean burns(ServerLevel level, Villager villager, @Nullable BlockPos ground, int reach) {
+        return ground != null && Math.max(Math.abs(ground.getX() - villager.getBlockX()), Math.abs(ground.getZ() - villager.getBlockZ())) <= reach
+                && aim(level, villager, ground) instanceof Vec3 aim && aim.closerThan(villager.getEyePosition(), BURNS);
+    }
+
+    /** Where fire has to go to burn this block: on top of it if there is room, to the roots of plants, or to what is closest of it. Null if something is in the way. */
+    public static @Nullable Vec3 aim(ServerLevel level, Villager villager, BlockPos pos) {
+        Vec3 eye = villager.getEyePosition();
+        Vec3 middle = isEmpty(level, pos) && level.getFluidState(pos).isEmpty() ? Vec3.atBottomCenterOf(pos) : isEmpty(level, pos.above()) ? Vec3.atBottomCenterOf(pos.above()) : Vec3.atCenterOf(pos);
+        Vec3 nearest = new Vec3(Math.clamp(eye.x, pos.getX(), pos.getX() + 1), Math.clamp(eye.y, pos.getY(), pos.getY() + 1), Math.clamp(eye.z, pos.getZ(), pos.getZ() + 1));
+        for (Vec3 aim : List.of(middle, nearest)) {
+            BlockHitResult hit = level.clip(new ClipContext(eye, eye.lerp(aim, 0.98), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, villager));
+            if (hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(pos)) {
+                return aim;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isEmpty(ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
+    private static void heal(ServerLevel level, Villager healer, Mob patient) {
         if (!patient.isAlive() || !Infection.isSick(patient) || serum(healer) <= 0) {
             rest(healer);
         } else if (healer.closerThan(patient, TREATS)) {
